@@ -3,6 +3,7 @@
 
 #include <gsl/gsl_linalg.h>
 
-void inverse_park(gsl_vector *v_abc, gsl_vector *v_dq0, double theta);
+void inverse_park(gsl_vector *v_abc, const gsl_vector *v_dq0, const double theta);
+void vector_projection(gsl_vector *proj, const gsl_vector *a, const gsl_vector *b);
 
 #endif
