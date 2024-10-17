@@ -33,7 +33,7 @@ static char *test_inverse_park() {
     // Evaluate function to test:
     inverse_park(v_abc, v_dq0, theta_elec);
     
-    // Calculate diff to expected result:
+    // Calculate diff to expected result (absolute error):
     gsl_vector *diff  = gsl_vector_alloc(3);
     gsl_vector_memcpy(diff, v_abc);
     gsl_vector_sub(diff, v_abc_expec);
@@ -71,12 +71,19 @@ static char *test_vector_projection() {
     gsl_vector_sub(diff, e_y);
     mu_assert("error: for [1, 1], e_y != [0, 1]", gsl_blas_dnrm2(diff) < tol);
     // [0, 1]
-
+    
     // [1, 0]
 
     // ...
 
     // RANDOM TESTS:
+    
+    // Free memory:
+    gsl_vector_free(*proj);
+    gsl_vector_free(*test);
+    gsl_vector_free(*diff);
+    gsl_vector_free(*e_x);
+    gsl_vector_free(*e_y);
 
     return 0;
 }
