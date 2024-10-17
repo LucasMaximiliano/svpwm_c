@@ -17,6 +17,7 @@ R_s = 1; % Stator resistance [Ohm]
 L_s = 1; % Stator inductance [H]
 
 %%% Mechanical:
+M_N    = 1; % Nominal torque          [Nm]
 J      = 1; % Rotor moment of inertia [kg*m^2]
 C_M    = 1; % Motor constant
 Psi_pm = 1; % Permanent magnet flux linkage
