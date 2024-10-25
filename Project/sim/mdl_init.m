@@ -12,13 +12,17 @@ f     = 50;  % Frequency   [Hz]
 U_rms = 400; % RMS voltage [V]
 
 %%  Motor parameters:
+%%% Rated values:
+P_mN = 750;  % Nominal mechanical power [W]
+I_N  = 5;    % Nominal current          [A]
+M_N  = 2.39; % Nominal torque           [Nm]
+n_N  = 3000; % Nominal speed            [RPM]
+
 %%% Electrical:
-R_s = 1; % Stator resistance [Ohm]
-L_s = 1; % Stator inductance [H]
+R_s = 0.43;   % Stator resistance [Ohm]
+L_s = 0.0026; % Stator inductance [H]
 
 %%% Mechanical:
-M_N    = 1; % Nominal torque          [Nm]
-J      = 1; % Rotor moment of inertia [kg*m^2]
-C_M    = 1; % Motor constant
-Psi_pm = 1; % Permanent magnet flux linkage
-p      = 1; % Pole pair number
+J      = 1.3e-4; % Rotor moment of inertia       [kg*m^2]
+Psi_pm = 0.0569; % Permanent magnet flux linkage [Vs]
+p      = 4;      % Pole pair number
