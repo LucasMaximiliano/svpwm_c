@@ -5,11 +5,16 @@ clear all;
 
 %% General simulation parameters:
 dt    = 5e-6; % Timestep [s]
-t_end = 1;    % Duration [s]
+t_end = 5;    % Duration [s]
 
 %% Grid parameters:
 f     = 50;  % Frequency   [Hz]
 U_rms = 400; % RMS voltage [V]
+
+%%  Motor control parameters:
+%%% V/Hz control:
+t_acc   = 0.5; % Acceleration time [s]
+f_start = 0.1; % Initial frequency [Hz]
 
 %%  Motor parameters:
 %%% Rated values:
