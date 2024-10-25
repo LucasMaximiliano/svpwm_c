@@ -13,7 +13,7 @@ U_rms = 400; % RMS voltage [V]
 
 %%  Motor control parameters:
 %%% V/Hz control:
-t_acc   = 0.5; % Acceleration time [s]
+t_acc   = 3;   % Acceleration time [s]
 f_start = 0.1; % Initial frequency [Hz]
 
 %%  Motor parameters:
