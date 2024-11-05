@@ -5,7 +5,7 @@
 int tests_run = 0;
 
 static char *test_inverse_park() {
-    /* RANDOM TESTS:
+    /* RANDOM TEST:
      * v_a   = 100sin(0)
      * v_b   = 100sin(0-2pi/3)
      * v_c   = 100sin(0+2pi/3)
@@ -50,11 +50,13 @@ static char *test_inverse_park() {
 
 static char *test_vector_projection() {
     double tol = 1e-04;
-    gsl_vector *proj = gsl_vector_alloc(2);
-    gsl_vector *test = gsl_vector_alloc(2);
-    gsl_vector *diff = gsl_vector_alloc(2);
-    gsl_vector *e_x  = gsl_vector_alloc(2);
-    gsl_vector *e_y  = gsl_vector_alloc(2);
+    gsl_vector *proj   = gsl_vector_alloc(2);
+    gsl_vector *proj_x = gsl_vector_alloc(2);
+    gsl_vector *proj_y = gsl_vector_alloc(2);
+    gsl_vector *test   = gsl_vector_alloc(2);
+    gsl_vector *diff   = gsl_vector_alloc(2);
+    gsl_vector *e_x    = gsl_vector_alloc(2);
+    gsl_vector *e_y    = gsl_vector_alloc(2);
     gsl_vector_set_basis(e_x, 0);
     gsl_vector_set_basis(e_y, 1);
 
@@ -62,32 +64,70 @@ static char *test_vector_projection() {
     // [1, 1]
     gsl_vector_set(test, 0, 1);
     gsl_vector_set(test, 1, 1);
+    gsl_vector_memcpy(proj_x, e_x);
+    gsl_vector_memcpy(proj_y, e_y);
     vector_projection(proj, test, e_x);
     gsl_vector_memcpy(diff, proj);
-    gsl_vector_sub(diff, e_x);
-    mu_assert("error: for [1, 1], e_x != [1, 0]", gsl_blas_dnrm2(diff) < tol);
+    gsl_vector_sub(diff, proj_x);
+    mu_assert("error: for [1, 1], proj_x != [1, 0]", gsl_blas_dnrm2(diff) < tol);
     vector_projection(proj, test, e_y);
     gsl_vector_memcpy(diff, proj);
-    gsl_vector_sub(diff, e_y);
-    mu_assert("error: for [1, 1], e_y != [0, 1]", gsl_blas_dnrm2(diff) < tol);
+    gsl_vector_sub(diff, proj_y);
+    mu_assert("error: for [1, 1], proj_y != [0, 1]", gsl_blas_dnrm2(diff) < tol);
     // [0, 1]
-    
+    gsl_vector_set(test, 0, 0);
+    gsl_vector_set(test, 1, 1);
+    gsl_vector_set_zero(proj_x);
+    gsl_vector_memcpy(proj_y, e_y);
+    vector_projection(proj, test, e_x);
+    gsl_vector_memcpy(diff, proj);
+    gsl_vector_sub(diff, proj_x);
+    mu_assert("error: for [0, 1], proj_x != [0, 0]", gsl_blas_dnrm2(diff) < tol);
+    vector_projection(proj, test, e_y);
+    gsl_vector_memcpy(diff, proj);
+    gsl_vector_sub(diff, proj_y);
+    mu_assert("error: for [0, 1], proj_y != [0, 1]", gsl_blas_dnrm2(diff) < tol);
     // [1, 0]
+    gsl_vector_set(test, 0, 1);
+    gsl_vector_set(test, 1, 0);
+    gsl_vector_memcpy(proj_x, e_x);
+    gsl_vector_set_zero(proj_y);
+    vector_projection(proj, test, e_x);
+    gsl_vector_memcpy(diff, proj);
+    gsl_vector_sub(diff, proj_x);
+    mu_assert("error: for [1, 0], proj_x != [1, 0]", gsl_blas_dnrm2(diff) < tol);
+    vector_projection(proj, test, e_y);
+    gsl_vector_memcpy(diff, proj);
+    gsl_vector_sub(diff, proj_y);
+    mu_assert("error: for [1, 0], proj_y != [0, 0]", gsl_blas_dnrm2(diff) < tol);
 
-    // ...
+    // RANDOM TEST:
+    // Calculate projection of [-0.3307, 0.4004] to [0.4598, −0.9363]. Special use
+    // here: proj_x = [0.4598, −0.9363] and proj_y to store the analytic result.
+    gsl_vector_set(test, 0, -0.3307);
+    gsl_vector_set(test, 1,  0.4004);
+    gsl_vector_set(proj_x, 0,  0.4598);
+    gsl_vector_set(proj_x, 1, -0.9363);
+    gsl_vector_set(proj_y, 0, -0.2227);
+    gsl_vector_set(proj_y, 1,  0.4534);
+    vector_projection(proj, test, proj_x);
+    gsl_vector_memcpy(diff, proj);
+    gsl_vector_sub(diff, proj_y);
+    mu_assert("error: for [-0.3307, 0.4004], proj != [-0.2227, 0.4534]", gsl_blas_dnrm2(diff) < tol);
 
-    // RANDOM TESTS:
-    
     // Free memory:
-    gsl_vector_free(*proj);
-    gsl_vector_free(*test);
-    gsl_vector_free(*diff);
-    gsl_vector_free(*e_x);
-    gsl_vector_free(*e_y);
+    gsl_vector_free(proj);
+    gsl_vector_free(proj_x);
+    gsl_vector_free(proj_y);
+    gsl_vector_free(test);
+    gsl_vector_free(diff);
+    gsl_vector_free(e_x);
+    gsl_vector_free(e_y);
 
     return 0;
 }
 
+// Add tests to run below:
 static char* all_tests() {
     mu_run_test(test_inverse_park);
     mu_run_test(test_vector_projection);
