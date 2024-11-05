@@ -24,3 +24,16 @@ void vector_projection(gsl_vector *proj, const gsl_vector *a, const gsl_vector *
     gsl_vector_scale(proj, scalar);
     return;
 }
+
+void space_vector(gsl_vector *space_vector, const gsl_vector *v_abc) {
+    // This function transforms a 3-phase voltage system
+    // in the time domain to its space vector form.
+    double transform_entries[] = {
+        1,  cos(2*M_PI/3), cos(2*M_PI/3),
+        0, -sin(2*M_PI/3), sin(2*M_PI/3)
+    };
+    const gsl_matrix_view T_view = gsl_matrix_view_array(transform_entries, 3, 3);
+    const gsl_matrix *T = &T_view.matrix;
+    gsl_blas_dgemv(CblasNoTrans, 1, T, v_abc, 0, space_vector);
+    return;
+}
