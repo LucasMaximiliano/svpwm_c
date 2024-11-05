@@ -32,7 +32,7 @@ void space_vector(gsl_vector *space_vector, const gsl_vector *v_abc) {
         1,  cos(2*M_PI/3), cos(2*M_PI/3),
         0, -sin(2*M_PI/3), sin(2*M_PI/3)
     };
-    const gsl_matrix_view T_view = gsl_matrix_view_array(transform_entries, 3, 3);
+    const gsl_matrix_view T_view = gsl_matrix_view_array(transform_entries, 2, 3);
     const gsl_matrix *T = &T_view.matrix;
     gsl_blas_dgemv(CblasNoTrans, 1, T, v_abc, 0, space_vector);
     return;
