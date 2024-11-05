@@ -127,10 +127,79 @@ static char *test_vector_projection() {
     return 0;
 }
 
+static char *test_space_vector() {
+    double tol = 1e-04;
+    gsl_vector *v_abc        = gsl_vector_alloc(3);
+    gsl_vector *ana_solution = gsl_vector_alloc(2);
+    gsl_vector *num_solution = gsl_vector_alloc(2);
+    gsl_vector *diff         = gsl_vector_alloc(2);
+
+    // SMOKE TESTS:
+    // v_abc = [1, 0, 0] --> space_vector = [1, 0]
+    // Set input:
+    gsl_vector_set(v_abc, 0, 1);
+    gsl_vector_set(v_abc, 1, 0);
+    gsl_vector_set(v_abc, 2, 0);
+    // Set analytical solution:
+    gsl_vector_set(ana_solution, 0, 1);
+    gsl_vector_set(ana_solution, 1, 0);
+    // Calculate numerical solution:
+    space_vector(num_solution, v_abc);
+    // Calculate diff to expected result (abs. error):
+    gsl_vector_memcpy(diff, num_solution);
+    gsl_vector_sub(diff, ana_solution);
+    // Check if error is within tolerance;
+    mu_assert("error: for v_abc = [1, 0, 0], space_vector != [1, 0, 0]", gsl_blas_dnrm2(diff) < tol);
+
+    // v_abc = [0, 1, 0] --> space_vector = [-0.5, -sqrt(3)/2]
+    // Set input:
+    gsl_vector_set(v_abc, 0, 0);
+    gsl_vector_set(v_abc, 1, 1);
+    gsl_vector_set(v_abc, 2, 0);
+    // Set analytical solution:
+    gsl_vector_set(ana_solution, 0, -0.5);
+    gsl_vector_set(ana_solution, 1, -sqrt(3)/2);
+    // Calculate numerical solution:
+    space_vector(num_solution, v_abc);
+    // Calculate diff to expected result (abs. error):
+    gsl_vector_memcpy(diff, num_solution);
+    gsl_vector_sub(diff, ana_solution);
+    // Check if error is within tolerance;
+    mu_assert("error: for v_abc = [1, 0, 0], space_vector != [-0.5, sqrt(3)/2]", gsl_blas_dnrm2(diff) < tol);
+    
+    // v_abc = [0, 0, 1] --> space_vector = [-0.5, sqrt(3)/2]
+    // Set input:
+    gsl_vector_set(v_abc, 0, 0);
+    gsl_vector_set(v_abc, 1, 0);
+    gsl_vector_set(v_abc, 2, 1);
+    // Set analytical solution:
+    gsl_vector_set(ana_solution, 0, -0.5);
+    gsl_vector_set(ana_solution, 1, sqrt(3)/2);
+    // Calculate numerical solution:
+    space_vector(num_solution, v_abc);
+    // Calculate diff to expected result (abs. error):
+    gsl_vector_memcpy(diff, num_solution);
+    gsl_vector_sub(diff, ana_solution);
+    // Check if error is within tolerance;
+    mu_assert("error: for v_abc = [1, 0, 0], space_vector != [-0.5, sqrt(3)/2]", gsl_blas_dnrm2(diff) < tol);
+
+    // RANDOM TEST:
+    // ...
+
+    // Free memory:
+    gsl_vector_free(v_abc);
+    gsl_vector_free(ana_solution);
+    gsl_vector_free(num_solution);
+    gsl_vector_free(diff);
+
+    return 0;
+}
+
 // Add tests to run below:
 static char* all_tests() {
     mu_run_test(test_inverse_park);
     mu_run_test(test_vector_projection);
+    mu_run_test(test_space_vector);
     return 0;
 } 
 
