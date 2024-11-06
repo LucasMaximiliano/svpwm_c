@@ -8,13 +8,14 @@ dt    = 5e-6; % Timestep [s]
 t_end = 5;    % Duration [s]
 
 %% Grid parameters:
-f     = 50;  % Frequency   [Hz]
-U_rms = 400; % RMS voltage [V]
+f     = 50;  % Frequency                [Hz]
+theta = 0;   % Phase shift of phase 'a' [deg]
+U_rms = 24;  % RMS voltage              [V]
 
 %%  Motor control parameters:
 %%% V/Hz control:
 t_acc   = 3;   % Acceleration time [s]
-f_start = 0.1; % Initial frequency [Hz]
+f_start = 0;   % Initial frequency [Hz]
 
 %%  Motor parameters:
 %%% Rated values:
