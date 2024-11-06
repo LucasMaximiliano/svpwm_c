@@ -3,5 +3,6 @@
 *.exe
 /Project/sim/slprj
 *.slxc
+*.autosave
 *.asv
 ~$*
