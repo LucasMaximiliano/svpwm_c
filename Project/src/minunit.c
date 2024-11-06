@@ -149,7 +149,7 @@ static char *test_space_vector() {
     gsl_vector_memcpy(diff, num_solution);
     gsl_vector_sub(diff, ana_solution);
     // Check if error is within tolerance;
-    mu_assert("error: for v_abc = [1, 0, 0], space_vector != [1, 0, 0]", gsl_blas_dnrm2(diff) < tol);
+    mu_assert("error: for v_abc = [1, 0, 0], space_vector != [1, 0]", gsl_blas_dnrm2(diff) < tol);
 
     // v_abc = [0, 1, 0] --> space_vector = [-0.5, -sqrt(3)/2]
     // Set input:
@@ -165,7 +165,7 @@ static char *test_space_vector() {
     gsl_vector_memcpy(diff, num_solution);
     gsl_vector_sub(diff, ana_solution);
     // Check if error is within tolerance;
-    mu_assert("error: for v_abc = [1, 0, 0], space_vector != [-0.5, sqrt(3)/2]", gsl_blas_dnrm2(diff) < tol);
+    mu_assert("error: for v_abc = [0, 1, 0], space_vector != [-0.5, sqrt(3)/2]", gsl_blas_dnrm2(diff) < tol);
     
     // v_abc = [0, 0, 1] --> space_vector = [-0.5, sqrt(3)/2]
     // Set input:
@@ -181,10 +181,40 @@ static char *test_space_vector() {
     gsl_vector_memcpy(diff, num_solution);
     gsl_vector_sub(diff, ana_solution);
     // Check if error is within tolerance;
-    mu_assert("error: for v_abc = [1, 0, 0], space_vector != [-0.5, sqrt(3)/2]", gsl_blas_dnrm2(diff) < tol);
+    mu_assert("error: for v_abc = [0, 0, 1], space_vector != [-0.5, sqrt(3)/2]", gsl_blas_dnrm2(diff) < tol);
 
-    // RANDOM TEST:
-    // ...
+    // RANDOM TESTS:
+    // v_abc = [0.0918, 0.7266, -0.9539] --> space_vector = [0.2055, -1.4554]
+    // Set input:
+    gsl_vector_set(v_abc, 0,  0.0918);
+    gsl_vector_set(v_abc, 1,  0.7266);
+    gsl_vector_set(v_abc, 2, -0.9539);
+    // Set analytical solution:
+    gsl_vector_set(ana_solution, 0,  0.2055);
+    gsl_vector_set(ana_solution, 1, -1.4554);
+    // Calculate numerical solution:
+    space_vector(num_solution, v_abc);
+    // Calculate diff to expected result (abs. error):
+    gsl_vector_memcpy(diff, num_solution);
+    gsl_vector_sub(diff, ana_solution);
+    // Check if error is within tolerance;
+    mu_assert("error: for v_abc = [0.0918, 0.7266, -0.9539], space_vector != [0.2055, -1.4554]", gsl_blas_dnrm2(diff) < tol);
+
+    // v_abc = [-0.9921, 0.1909, -0.7236] --> space_vector = [-0.7258, -0.7920]
+    // Set input:
+    gsl_vector_set(v_abc, 0, -0.9921);
+    gsl_vector_set(v_abc, 1,  0.1909);
+    gsl_vector_set(v_abc, 2, -0.7236);
+    // Set analytical solution:
+    gsl_vector_set(ana_solution, 0, -0.7258);
+    gsl_vector_set(ana_solution, 1, -0.7920);
+    // Calculate numerical solution:
+    space_vector(num_solution, v_abc);
+    // Calculate diff to expected result (abs. error):
+    gsl_vector_memcpy(diff, num_solution);
+    gsl_vector_sub(diff, ana_solution);
+    // Check if error is within tolerance;
+    mu_assert("error: for v_abc = [-0.9921, 0.1909, -0.7236], space_vector != [-0.7258, -0.7920]", gsl_blas_dnrm2(diff) < tol);
 
     // Free memory:
     gsl_vector_free(v_abc);
