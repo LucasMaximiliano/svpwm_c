@@ -10,25 +10,30 @@ t_end = 5;    % Duration [s]
 %% Grid parameters:
 f     = 50;  % Frequency                [Hz]
 theta = 0;   % Phase shift of phase 'a' [deg]
-U_rms = 24;  % RMS voltage              [V]
-
-%%  Motor control parameters:
-%%% V/Hz control:
-t_acc   = 3;   % Acceleration time [s]
-f_start = 0;   % Initial frequency [Hz]
+U_rms = 100; % RMS voltage              [V]
 
 %%  Motor parameters:
 %%% Rated values:
-P_mN = 750;  % Nominal mechanical power [W]
-I_N  = 5;    % Nominal current          [A]
-M_N  = 2.39; % Nominal torque           [Nm]
-n_N  = 3000; % Nominal speed            [RPM]
+P_mN = 2760; % Nominal mechanical power    [W]
+I_N  = 6.3;  % Nominal current             [A]
+U_N  = 380;  % Nominal voltage (line-line) [V]
+M_N  = 8.8;  % Nominal torque              [Nm]
+f_N  = 150;  % Nominal frequency           [Hz]
+n_N  = 3000; % Nominal speed               [RPM]
 
 %%% Electrical:
-R_s = 0.43;   % Stator resistance [Ohm]
-L_s = 0.0026; % Stator inductance [H]
+R_s = 0.95;   % Stator resistance [Ohm]
+L_s = 0.0096; % Stator inductance [H]
 
 %%% Mechanical:
-J      = 1.3e-4; % Rotor moment of inertia       [kg*m^2]
-Psi_pm = 0.0569; % Permanent magnet flux linkage [Vs]
-p      = 4;      % Pole pair number
+J      = 6.2e-4; % Rotor moment of inertia       [kg*m^2]
+Psi_pm = 0.26;   % Permanent magnet flux linkage [Vs]
+p      = 3;      % Pole pair number
+
+%%  Motor control parameters:
+%%% V/Hz control:
+t_acc   = 3;   % Acceleration time      [s]
+f_start = 0;   % Initial ramp frequency [Hz]
+f_end   = f_N; % Final ramp frequency   [Hz]
+%%% Modulation:
+T_PWM = 100e-6; % Period of carrier signal [s]
