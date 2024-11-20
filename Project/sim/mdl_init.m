@@ -31,9 +31,11 @@ Psi_pm = 0.26;   % Permanent magnet flux linkage [Vs]
 p      = 3;      % Pole pair number
 
 %%  Motor control parameters:
+%%% Power electronics:
+U_dc = U_N*sqrt(2); % DC-link voltage [V]
 %%% V/Hz control:
 t_acc   = 3;   % Acceleration time      [s]
 f_start = 0;   % Initial ramp frequency [Hz]
-f_end   = f_N; % Final ramp frequency   [Hz]
+f_end   = 30;  % Final ramp frequency   [Hz]
 %%% Modulation:
 T_PWM = 100e-6; % Period of carrier signal [s]
