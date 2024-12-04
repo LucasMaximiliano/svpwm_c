@@ -5,12 +5,7 @@ clear all;
 
 %% General simulation parameters:
 dt    = 5e-6; % Timestep [s]
-t_end = 5;    % Duration [s]
-
-%% Grid parameters:
-f     = 50;  % Frequency                [Hz]
-theta = 0;   % Phase shift of phase 'a' [deg]
-U_rms = 100; % RMS voltage              [V]
+t_end = 0.4;  % Duration [s]
 
 %%  Motor parameters:
 %%% Rated values:
@@ -30,12 +25,24 @@ J      = 6.2e-4; % Rotor moment of inertia       [kg*m^2]
 Psi_pm = 0.26;   % Permanent magnet flux linkage [Vs]
 p      = 3;      % Pole pair number
 
-%%  Motor control parameters:
-%%% Power electronics:
-U_dc = U_N*sqrt(2); % DC-link voltage [V]
-%%% V/Hz control:
-t_acc   = 3;   % Acceleration time      [s]
-f_start = 0;   % Initial ramp frequency [Hz]
-f_end   = 30;  % Final ramp frequency   [Hz]
-%%% Modulation:
-T_PWM = 100e-6; % Period of carrier signal [s]
+%%   Motor control parameters:
+%%%  Power electronics:
+U_dc  = U_N*sqrt(2); % DC-link voltage [V]
+T_PWM = 100e-6;      % Period of carrier signal [s]
+%%%  V/Hz control:
+t_acc   = 3/5*t_end;   % Acceleration time      [s]
+f_start = 0;           % Initial ramp frequency [Hz]
+f_end   = 30;          % Final ramp frequency   [Hz]
+%%%  FOC control:
+%%%% Current loop:
+K_inv      = U_dc/2;  % Inverter model (PT1) gain
+Tau_inv    = T_PWM;   % Inverter model (PT1) time constant          [s]
+K_m        = 1/R_s;   % Motor model (PT1) gain
+Tau_m      = L_s/R_s; % Motor model (PT1) time constant             [s]
+K_isense   = 1;       % Current filter model (PT1) gain
+Tau_isense = 1e-3;    % Current filter model (PT1) time constant    [s]
+K_ip       = L_s/(2*(Tau_inv+Tau_isense)*K_inv); % Current controller (PI)
+                                                 % proportional gain
+K_ii       = K_ip*R_s/L_s; % Current controller (PI) integral gain
+%%%% Speed loop:
+
