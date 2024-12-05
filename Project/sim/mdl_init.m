@@ -5,7 +5,7 @@ clear all;
 
 %% General simulation parameters:
 dt    = 5e-6; % Timestep [s]
-t_end = 0.4;  % Duration [s]
+t_end = 1;    % Duration [s]
 
 %%  Motor parameters:
 %%% Rated values:
@@ -34,15 +34,16 @@ t_acc   = 3/5*t_end;   % Acceleration time      [s]
 f_start = 0;           % Initial ramp frequency [Hz]
 f_end   = 30;          % Final ramp frequency   [Hz]
 %%%  FOC control:
-%%%% Current loop:
-K_inv      = U_dc/2;  % Inverter model (PT1) gain
-Tau_inv    = T_PWM;   % Inverter model (PT1) time constant          [s]
+K_inv      = U_dc/2;  % Inverter model (PT1) gain (either U_dc/2 or 1)
+Tau_inv    = T_PWM;   % Inverter model (PT1) time constant [s]
 K_m        = 1/R_s;   % Motor model (PT1) gain
-Tau_m      = L_s/R_s; % Motor model (PT1) time constant             [s]
-K_isense   = 1;       % Current filter model (PT1) gain
-Tau_isense = 1e-3;    % Current filter model (PT1) time constant    [s]
+Tau_m      = L_s/R_s; % Motor model (PT1) time constant    [s]
+%%%% Current loop:
+K_isense   = 1;    % Current filter model (PT1) gain
+Tau_isense = 1e-3; % Current filter model (PT1) time constant [s]
 K_ip       = L_s/(2*(Tau_inv+Tau_isense)*K_inv); % Current controller (PI)
                                                  % proportional gain
 K_ii       = K_ip*R_s/L_s; % Current controller (PI) integral gain
 %%%% Speed loop:
-
+K_omegasense   = 1;    % Speed filter model (PT1) gain
+Tau_omegasense = 1e-3; % Speed filter model (PT1) time constant [s]
