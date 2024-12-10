@@ -1,7 +1,8 @@
 .DS_Store
 .vscode
 *.exe
-/Project/sim/slprj
+Project/sim/2024a/slprj
+Project/sim/2023a/slprj
 *.slxc
 *.autosave
 *.asv
