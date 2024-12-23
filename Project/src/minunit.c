@@ -48,6 +48,78 @@ static char *test_inverse_park() {
     return 0;
 }
 
+static char *test_park_to_clark() {
+    const double tol         = 1e-04;
+    gsl_vector *v_dq0        = gsl_vector_alloc(3);
+    gsl_vector *ana_solution = gsl_vector_alloc(3);
+    gsl_vector *num_solution = gsl_vector_alloc(3);
+    gsl_vector *diff         = gsl_vector_alloc(3);
+    double theta_elec;
+    
+    // SMOKE TESTS:
+    // v_dq0 = [0, 1, 0], theta = 0 --> v_alphabeta0 = [1, 0, 0]
+    // Set input:
+    gsl_vector_set(v_dq0, 0, 0);
+    gsl_vector_set(v_dq0, 1, 1);
+    gsl_vector_set(v_dq0, 2, 0);
+    theta_elec = 0;
+    // Set analytical solution:
+    gsl_vector_set(ana_solution, 0, 1);
+    gsl_vector_set(ana_solution, 1, 0);
+    gsl_vector_set(ana_solution, 2, 0);
+    // Calculate numerical solution:
+    park_to_clark(num_solution, v_dq0, theta_elec);
+    // Calculate diff to expected result (abs. error):
+    gsl_vector_memcpy(diff, num_solution);
+    gsl_vector_sub(diff, ana_solution);
+    // Check if error is within tolerance;
+    mu_assert("error: for v_dq0 = [0, 1, 0] and theta = 0, v_alphabeta0 != [1, 0, 0]", gsl_blas_dnrm2(diff) < tol);
+    // v_dq0 = [1, 0, 0], theta = pi/2 --> v_alphabeta0 = [1, 0, 0]
+    // Set input:
+    gsl_vector_set(v_dq0, 0, 1);
+    gsl_vector_set(v_dq0, 1, 0);
+    gsl_vector_set(v_dq0, 2, 0);
+    theta_elec = M_PI_2;
+    // Set analytical solution:
+    gsl_vector_set(ana_solution, 0, 1);
+    gsl_vector_set(ana_solution, 1, 0);
+    gsl_vector_set(ana_solution, 2, 0);
+    // Calculate numerical solution:
+    park_to_clark(num_solution, v_dq0, theta_elec);
+    // Calculate diff to expected result (abs. error):
+    gsl_vector_memcpy(diff, num_solution);
+    gsl_vector_sub(diff, ana_solution);
+    // Check if error is within tolerance;
+    mu_assert("error: for v_dq0 = [1, 0, 0] and theta = 0, v_alphabeta0 != [1, 0, 0]", gsl_blas_dnrm2(diff) < tol);
+    
+    // RANDOM TEST:
+    // v_dq0 = [92.3880, -32.2683, 0], theta = pi/8 --> v_alphabeta0 = [5.5433, -97.7039, 0]
+    // Set input:
+    gsl_vector_set(v_dq0, 0,  92.3880);
+    gsl_vector_set(v_dq0, 1, -32.2683);
+    gsl_vector_set(v_dq0, 2,   0);
+    theta_elec = M_PI/8;
+    // Set analytical solution:
+    gsl_vector_set(ana_solution, 0,   5.5433);
+    gsl_vector_set(ana_solution, 1, -97.7039);
+    gsl_vector_set(ana_solution, 2,   0);
+    // Calculate numerical solution:
+    park_to_clark(num_solution, v_dq0, theta_elec);
+    // Calculate diff to expected result (abs. error):
+    gsl_vector_memcpy(diff, num_solution);
+    gsl_vector_sub(diff, ana_solution);
+    // Check if error is within tolerance;
+    mu_assert("error: for v_dq0 = [92.3880, -32.2683, 0] and theta = pi/8, v_alphabeta0 != [5.5433, -97.7039, 0]", gsl_blas_dnrm2(diff) < tol);
+
+    // Free memory:
+    gsl_vector_free(v_dq0);
+    gsl_vector_free(ana_solution);
+    gsl_vector_free(num_solution);
+    gsl_vector_free(diff);
+
+    return 0;
+}
+
 static char *test_vector_projection() {
     double tol = 1e-04;
     gsl_vector *proj   = gsl_vector_alloc(2);
@@ -228,6 +300,7 @@ static char *test_space_vector() {
 // Add tests to run below:
 static char* all_tests() {
     mu_run_test(test_inverse_park);
+    mu_run_test(test_park_to_clark);
     mu_run_test(test_vector_projection);
     mu_run_test(test_space_vector);
     return 0;

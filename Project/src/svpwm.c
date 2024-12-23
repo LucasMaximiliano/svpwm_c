@@ -14,6 +14,20 @@ void inverse_park(gsl_vector *v_abc, const gsl_vector *v_dq0, const double theta
     return;
 }
 
+void park_to_clark(gsl_vector *v_alphabeta0, const gsl_vector *v_dq0, const double theta_rad) {
+    // This function implements the Park to Clark transform for an
+    // a-phase to q-axis alignment. Theta is the electric angle.
+    double transform_entries[] = {
+        sin(theta_rad), cos(theta_rad), 0,
+       -cos(theta_rad), sin(theta_rad), 0,
+        0,              0,              1
+    };
+    const gsl_matrix_view T_view = gsl_matrix_view_array(transform_entries, 3, 3);
+    const gsl_matrix *T = &T_view.matrix;
+    gsl_blas_dgemv(CblasNoTrans, 1, T, v_dq0, 0, v_alphabeta0);
+    return;
+}
+
 void vector_projection(gsl_vector *proj, const gsl_vector *a, const gsl_vector *b) {
     // This function calculates the vector projection of
     // vector a onto vector b.
