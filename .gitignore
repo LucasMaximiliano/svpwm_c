@@ -1,6 +1,7 @@
 .DS_Store
 .vscode
 *.exe
+*.dSYM
 Project/sim/2024a/slprj
 Project/sim/2023a/slprj
 *.slxc
