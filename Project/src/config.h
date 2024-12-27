@@ -7,6 +7,7 @@
 #define p 4
 
 // Inverter parameters:
-#define U_dc 400*sqrt(2) 
+#define V_dc 400*sqrt(2)
+#define T_pwm 100e-6
 
 #endif

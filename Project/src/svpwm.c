@@ -52,74 +52,77 @@ void space_vector(gsl_vector *space_vector, const gsl_vector *v_abc) {
     return;
 }
 
-void synthesize(gsl_vector *duty_cycle, const gsl_vector *v_alphabeta0, const double U_dc) {
-    // This function calculates the duty cycle for the a, b and c phases
-    // based on a desired inverter output voltage in the alpha-beta frame.
-    double phi;
-    gsl_vector *v_alphabeta = gsl_vector_alloc(2);
-    gsl_vector *v0          = gsl_vector_alloc(2);
-    gsl_vector *v1          = gsl_vector_alloc(2);
-    gsl_vector *v2          = gsl_vector_alloc(2);
-    gsl_vector *v3          = gsl_vector_alloc(2);
-    gsl_vector *v4          = gsl_vector_alloc(2);
-    gsl_vector *v5          = gsl_vector_alloc(2);
-    gsl_vector *v6          = gsl_vector_alloc(2);
-    gsl_vector *v7          = gsl_vector_alloc(2);
-    gsl_vector *proj1       = gsl_vector_alloc(2);
-    gsl_vector *proj2       = gsl_vector_alloc(2);
-
-    gsl_vector_set(v_alphabeta, 0, gsl_vector_get(v_alphabeta0, 0)); // Remove redundant 0 component in 3rd dim
-    gsl_vector_set(v_alphabeta, 1, gsl_vector_get(v_alphabeta0, 1));
-    gsl_vector_set(v0, 0,  0);                                       // 000 - zero vector (alpha-beta)
-    gsl_vector_set(v0, 1,  0);
-    gsl_vector_set(v1, 0,  U_dc*1);                                  // 001 - phase +a    (alpha-beta)
-    gsl_vector_set(v1, 1,  0);
-    gsl_vector_set(v2, 0, -U_dc*cos(M_PI/3));                        // 010 - phase +c    (alpha-beta)
-    gsl_vector_set(v2, 1,  U_dc*sin(M_PI/3));
-    gsl_vector_set(v3, 0,  U_dc*cos(M_PI/3));                        // 011 - phase -b    (alpha-beta)
-    gsl_vector_set(v3, 1,  U_dc*sin(M_PI/3));
-    gsl_vector_set(v4, 0, -U_dc*cos(M_PI/3));                        // 100 - phase +b    (alpha-beta)
-    gsl_vector_set(v4, 1, -U_dc*sin(M_PI/3));
-    gsl_vector_set(v5, 0,  U_dc*cos(M_PI/3));                        // 101 - phase -c    (alpha-beta)
-    gsl_vector_set(v5, 1, -U_dc*sin(M_PI/3));
-    gsl_vector_set(v6, 0, -U_dc*1);                                  // 110 - phase -a    (alpha-beta)
-    gsl_vector_set(v6, 1,  0);
-    gsl_vector_set(v7, 0,  0);                                       // 111 - zero vector (alpha-beta)
-    gsl_vector_set(v7, 1,  0);
-
-    phi = atan2(gsl_vector_get(v_alphabeta, 1), gsl_vector_get(v_alphabeta, 0));
-    if(0 <= phi && phi < M_PI/3) {
+void synthesize(gsl_vector *T_on, const gsl_vector *v_alphabeta0, const double V_dc, const double T_pwm) {
+    // This function calculates the duty cycle for each inverter configuration during half
+    // a switching period based on a desired output voltage in the alpha-beta frame.
+    const double V_ref   = gsl_blas_dnrm2(v_alphabeta0);
+    const double phi_ref = atan2(gsl_vector_get(v_alphabeta0, 1), gsl_vector_get(v_alphabeta0, 0));
+    const double tau     = sqrt(3)/3 * V_ref/V_dc * T_pwm;
+    
+    gsl_vector_set_zero(T_on);
+    
+    if(0 <= phi_ref && phi_ref < M_PI/3) {
         // Sector 1
-        vector_projection(proj1, v_alphabeta, v1);
-        vector_projection(proj2, v_alphabeta, v3);
-        // ...
-    } else if(M_PI/3 <= phi && phi < 2*M_PI/3) {
+        double t1 = tau * cos(phi_ref+M_PI/6);
+        double t3 = tau * cos(phi_ref-M_PI_2);
+        double t0 = (T_pwm/2.0 - t1 - t3)/2.0;
+        double t7 = (T_pwm/2.0 - t1 - t3)/2.0;
+        gsl_vector_set(T_on, 0, t0);
+        gsl_vector_set(T_on, 1, t1);
+        gsl_vector_set(T_on, 3, t3);
+        gsl_vector_set(T_on, 7, t7);
+    } else if(M_PI/3 <= phi_ref && phi_ref < 2*M_PI/3) {
         // Sector 2
-        vector_projection(proj1, v_alphabeta, v3);
-        vector_projection(proj2, v_alphabeta, v2);
-        // ...
-    } else if(2*M_PI/3 <= phi && phi < M_PI) {
+        double t3 = tau * cos(phi_ref-M_PI/6);
+        double t2 = tau * cos(phi_ref-5*M_PI/6);
+        double t0 = (T_pwm/2.0 - t3 - t2)/2.0;
+        double t7 = (T_pwm/2.0 - t3 - t2)/2.0;
+        gsl_vector_set(T_on, 0, t0);
+        gsl_vector_set(T_on, 2, t2);
+        gsl_vector_set(T_on, 3, t3);
+        gsl_vector_set(T_on, 7, t7);
+    } else if(2*M_PI/3 <= phi_ref && phi_ref < M_PI) {
         // Sector 3
-        vector_projection(proj1, v_alphabeta, v2);
-        vector_projection(proj2, v_alphabeta, v6);
-        // ...
-    } else if(M_PI <= phi && phi < 4*M_PI/3) {
+        double t2 = tau * cos(phi_ref-M_PI_2);
+        double t6 = tau * cos(phi_ref-7*M_PI/6);
+        double t0 = (T_pwm/2.0 - t2 - t6)/2.0;
+        double t7 = (T_pwm/2.0 - t2 - t6)/2.0;
+        gsl_vector_set(T_on, 0, t0);
+        gsl_vector_set(T_on, 2, t2);
+        gsl_vector_set(T_on, 6, t6);
+        gsl_vector_set(T_on, 7, t7);
+    } else if(-M_PI <= phi_ref && phi_ref < -2*M_PI/3) {
         // Sector 4
-        vector_projection(proj1, v_alphabeta, v6);
-        vector_projection(proj2, v_alphabeta, v4);
-        // ...
-    } else if(4*M_PI/3 <= phi && phi < 5*M_PI/3) {
+        double t6 = tau * cos(phi_ref-5*M_PI/6);
+        double t4 = tau * cos(phi_ref-3*M_PI_2);
+        double t0 = (T_pwm/2.0 - t6 - t4)/2.0;
+        double t7 = (T_pwm/2.0 - t6 - t4)/2.0;
+        gsl_vector_set(T_on, 0, t0);
+        gsl_vector_set(T_on, 4, t4);
+        gsl_vector_set(T_on, 6, t6);
+        gsl_vector_set(T_on, 7, t7);
+    } else if(-2*M_PI/3 <= phi_ref && phi_ref < -M_PI/3) {
         // Sector 5
-        vector_projection(proj1, v_alphabeta, v4);
-        vector_projection(proj2, v_alphabeta, v5);
-        // ...
-    } else if(5*M_PI/3 <= phi && phi < 2*M_PI) {
+        double t4 = tau * cos(phi_ref-7*M_PI/6);
+        double t5 = tau * cos(phi_ref-11*M_PI/6);
+        double t0 = (T_pwm/2.0 - t4 - t5)/2.0;
+        double t7 = (T_pwm/2.0 - t4 - t5)/2.0;
+        gsl_vector_set(T_on, 0, t0);
+        gsl_vector_set(T_on, 4, t4);
+        gsl_vector_set(T_on, 5, t5);
+        gsl_vector_set(T_on, 7, t7);
+    } else if(-M_PI/3 <= phi_ref && phi_ref < 0) {
         // Sector 6
-        vector_projection(proj1, v_alphabeta, v5);
-        vector_projection(proj2, v_alphabeta, v1);
-        // ...
+        double t5 = tau * cos(phi_ref-3*M_PI_2);
+        double t1 = tau * cos(phi_ref-M_PI/6);
+        double t0 = (T_pwm/2.0 - t5 - t1)/2.0;
+        double t7 = (T_pwm/2.0 - t5 - t1)/2.0;
+        gsl_vector_set(T_on, 0, t0);
+        gsl_vector_set(T_on, 1, t1);
+        gsl_vector_set(T_on, 5, t5);
+        gsl_vector_set(T_on, 7, t7);
     } else {
-        printf("ERROR: Synthesizer failure: Phi out of range");
+        printf("ERROR: synthesize() failure: phi_ref out of range\n");
     }
 
     return;

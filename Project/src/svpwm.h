@@ -7,6 +7,6 @@ void inverse_park(gsl_vector *v_abc, const gsl_vector *v_dq0, const double theta
 void park_to_clark(gsl_vector *v_alphabeta0, const gsl_vector *v_dq0, const double theta_rad);
 void vector_projection(gsl_vector *proj, const gsl_vector *a, const gsl_vector *b);
 void space_vector(gsl_vector *space_vector, const gsl_vector *v_abc);
-void synthesize(gsl_vector *duty_cycle, const gsl_vector *v_alphabeta0, const double U_dc);
+void synthesize(gsl_vector *T_on, const gsl_vector *v_alphabeta0, const double V_dc, const double T_pwm);
 
 #endif
