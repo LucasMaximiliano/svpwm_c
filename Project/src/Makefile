@@ -1,7 +1,7 @@
-CFLAGS  ?= -W -Wall -Wextra -Wundef -Wdouble-promotion -Wconversion
+CFLAGS  ?= -W -Wall -Wextra -Wundef -Wdouble-promotion -Wconversion -g
 LDFLAGS ?= -lgsl -lgslcblas -lm
 
-build: main.c minunit.c
+build: main.exe minunit.exe
 
 main.exe:
 	gcc main.c svpwm.c $(CFLAGS) $(LDFLAGS) -o ../bin/$@
@@ -11,6 +11,9 @@ minunit.exe:
 
 test: minunit.exe
 	../bin/minunit.exe
+
+run: main.exe
+	../bin/main.exe
 
 clean:
 	rm ../bin/*.exe
