@@ -3,7 +3,13 @@
 *.exe
 *.dSYM
 Project/sim/2024a/slprj
+Project/sim/2024a/compute_duty_cycle.c
+Project/sim/2024a/compute_duty_cycle.mexmaca64
+Project/sim/2024a/compute_duty_cycle.tlc
 Project/sim/2023a/slprj
+Project/sim/2023a/compute_duty_cycle.c
+Project/sim/2023a/compute_duty_cycle.mexmaca64
+Project/sim/2023a/compute_duty_cycle.tlc
 *.slxc
 *.autosave
 *.asv
