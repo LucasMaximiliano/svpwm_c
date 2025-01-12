@@ -57,7 +57,7 @@ void synthesize(gsl_vector *T_on, const gsl_vector *v_alphabeta0, const double V
     // a switching period based on a desired output voltage in the alpha-beta frame.
     const double V_ref   = gsl_blas_dnrm2(v_alphabeta0);
     const double phi_ref = atan2(gsl_vector_get(v_alphabeta0, 1), gsl_vector_get(v_alphabeta0, 0));
-    const double tau     = sqrt(3)/3 * V_ref/V_dc * T_pwm;
+    const double tau     = sqrt(3)/2 * V_ref/V_dc * T_pwm/2;
     
     gsl_vector_set_zero(T_on);
     

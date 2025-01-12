@@ -307,72 +307,72 @@ static char *test_synthesize() {
     gsl_vector *diff         = gsl_vector_alloc(8);
 
     // SMOKE TESTS:
-    // v_alphabeta0 = [V_dc, 0, 0] --> T_on = [0, 5e-5, 0, 0, 0, 0, 0, 0]
+    // v_alphabeta0 = [V_dc, 0, 0] --> T_on = [6.25e-6, 3.75e-5, 0, 0, 0, 0, 0, 6.25e-6]
     // Set input:
     gsl_vector_set(v_alphabeta0, 0, V_dc);
     gsl_vector_set(v_alphabeta0, 1, 0);
     gsl_vector_set(v_alphabeta0, 2, 0);
     // Set analytical solution:
-    gsl_vector_set(ana_solution, 0, 0);
-    gsl_vector_set(ana_solution, 1, 5e-5);
+    gsl_vector_set(ana_solution, 0, 6.25e-6);
+    gsl_vector_set(ana_solution, 1, 3.75e-5);
     gsl_vector_set(ana_solution, 2, 0);
     gsl_vector_set(ana_solution, 3, 0);
     gsl_vector_set(ana_solution, 4, 0);
     gsl_vector_set(ana_solution, 5, 0);
     gsl_vector_set(ana_solution, 6, 0);
-    gsl_vector_set(ana_solution, 7, 0);
+    gsl_vector_set(ana_solution, 7, 6.25e-6);
     // Calculate numerical solution:
     synthesize(num_solution, v_alphabeta0, V_dc, T_pwm);
     // Calculate diff to expected result (abs. error):
     gsl_vector_memcpy(diff, num_solution);
     gsl_vector_sub(diff, ana_solution);
     // Check if error is within tolerance;
-    mu_assert("error: for v_alphabeta0 = [V_dc, 0, 0], T_on != [0, 5e-5, 0, 0, 0, 0, 0, 0]", gsl_blas_dnrm2(diff) < tol);
+    mu_assert("error: for v_alphabeta0 = [V_dc, 0, 0], T_on != [6.25e-6, 3.75e-5, 0, 0, 0, 0, 0, 6.25e-6]", gsl_blas_dnrm2(diff) < tol);
 
-    // v_alphabeta0 = V_dc*cos(30deg) < 30deg --> T_on = [0, 2.5e-5, 0, 2.5e-5, 0, 0, 0, 0]
+    // v_alphabeta0 = 2/3*V_dc*cos(30deg) < 30deg --> T_on = [1.25e-5, 1.25e-5, 0, 1.25e-5, 0, 0, 0, 1.25e-5]
     // Set input:
-    gsl_vector_set(v_alphabeta0, 0, 3.0/4.0*V_dc);
-    gsl_vector_set(v_alphabeta0, 1, sqrt(3)/4*V_dc);
+    gsl_vector_set(v_alphabeta0, 0, 0.5*V_dc);
+    gsl_vector_set(v_alphabeta0, 1, sqrt(3)/6*V_dc);
     gsl_vector_set(v_alphabeta0, 2, 0);
     // Set analytical solution:
-    gsl_vector_set(ana_solution, 0, 0);
-    gsl_vector_set(ana_solution, 1, 2.5e-5);
+    gsl_vector_set(ana_solution, 0, 1.25e-5);
+    gsl_vector_set(ana_solution, 1, 1.25e-5);
     gsl_vector_set(ana_solution, 2, 0);
-    gsl_vector_set(ana_solution, 3, 2.5e-5);
+    gsl_vector_set(ana_solution, 3, 1.25e-5);
     gsl_vector_set(ana_solution, 4, 0);
     gsl_vector_set(ana_solution, 5, 0);
     gsl_vector_set(ana_solution, 6, 0);
-    gsl_vector_set(ana_solution, 7, 0);
+    gsl_vector_set(ana_solution, 7, 1.25e-5);
     // Calculate numerical solution:
     synthesize(num_solution, v_alphabeta0, V_dc, T_pwm);
     // Calculate diff to expected result (abs. error):
     gsl_vector_memcpy(diff, num_solution);
     gsl_vector_sub(diff, ana_solution);
     // Check if error is within tolerance;
-    mu_assert("error: for v_alphabeta0 = V_dc*cos(30deg) < 30deg, T_on != [0, 2.5e-5, 0, 2.5e-5, 0, 0, 0, 0]", gsl_blas_dnrm2(diff) < tol);
+    mu_assert("error: for v_alphabeta0 = 2/3*V_dc*cos(30deg) < 30deg, T_on != [1.25e-5, 1.25e-5, 0, 1.25e-5, 0, 0, 0, 1.25e-5]", gsl_blas_dnrm2(diff) < tol);
 
     // RANDOM TEST:
-    // v_alphabeta0 = 400 < 220deg --> T_on = [4.9e-6, 0, 0, 0, 2.624e-5, 0, 1.396e-5, 4.9e-6]
+    // v_alphabeta0 = 350 < 220deg --> T_on = [1.18e-5, 0, 0, 0, 1.72e-5, 0, 9.16e-6, 1.18e-5]
     // Set input:
-    gsl_vector_set(v_alphabeta0, 0, -400*cos(2*M_PI/9));
-    gsl_vector_set(v_alphabeta0, 1, -400*sin(2*M_PI/9));
+    gsl_vector_set(v_alphabeta0, 0, -350*cos(2*M_PI/9));
+    gsl_vector_set(v_alphabeta0, 1, -350*sin(2*M_PI/9));
     gsl_vector_set(v_alphabeta0, 2, 0);
     // Set analytical solution:
-    gsl_vector_set(ana_solution, 0, 4.900e-6);
+    gsl_vector_set(ana_solution, 0, 1.18e-5);
     gsl_vector_set(ana_solution, 1, 0);
     gsl_vector_set(ana_solution, 2, 0);
     gsl_vector_set(ana_solution, 3, 0);
-    gsl_vector_set(ana_solution, 4, 2.624e-5);
+    gsl_vector_set(ana_solution, 4, 1.72e-5);
     gsl_vector_set(ana_solution, 5, 0);
-    gsl_vector_set(ana_solution, 6, 1.396e-5);
-    gsl_vector_set(ana_solution, 7, 4.900e-6);
+    gsl_vector_set(ana_solution, 6, 9.16e-6);
+    gsl_vector_set(ana_solution, 7, 1.18e-5);
     // Calculate numerical solution:
     synthesize(num_solution, v_alphabeta0, V_dc, T_pwm);
     // Calculate diff to expected result (abs. error):
     gsl_vector_memcpy(diff, num_solution);
     gsl_vector_sub(diff, ana_solution);
     // Check if error is within tolerance;
-    mu_assert("error: for v_alphabeta0 = 400 < 220deg --> T_on = [4.9e-6, 0, 0, 0, 2.624e-5, 0, 1.396e-5, 4.9e-6]", gsl_blas_dnrm2(diff) < tol);
+    mu_assert("error: for v_alphabeta0 = 350 < 220deg --> T_on = [1.18e-5, 0, 0, 0, 1.72e-5, 0, 9.16e-6, 1.18e-5]", gsl_blas_dnrm2(diff) < tol);
 
     // Free memory:
     gsl_vector_free(v_alphabeta0);
