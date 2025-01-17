@@ -2,19 +2,24 @@
 
 \clearpage
 
-\chapter{Background and motivation} \label{chapter:background_motivation}
+\chapter{Theoretical background} \label{chapter:background_motivation}
 
 
-Example for the beginning of each chapter: 
 
-This chapter gives a brief overview of the used physical systems, their working principles and explains all necessary details which are needed to understand the systems which are used within this work.
-Furthermore, this chapter gives a short overview of the state of the art in control of electrical drive systems and highlights known problems in these methods. It is followed by a general introduction to Model Predictive Control (MPC) techniques with special focus on Finite-Set MPC (FS\mbox{-}MPC). Finally, the two major drawbacks of FS\mbox{-}MPC methods, the high calculation effort and the low time resolution compared to modulation-based methods, are explained in detail in order to clarify the motivation for this work.
-
-\section{Introduction to PID controllers}
-
-Depending on the topic, you might want to give a more detailed introduction of the problem (e.g.\ kite power) or the controller approach (e.g.\ the general control method). This section can be one to two pages long (for a thesis five to ten pages) and can be divided in subsections. If no further explanation is required, this section may be dropped: PID controllers probably do not need any further explanations.
+This chapter gives a brief overview of the theoretical background which is needed to understand this work. It begins with the dynamic modelling of the motor. There, a short review of the Clark and Park coordinate transformations is presented. This chapter also provides information on the basic functionality of 2 level voltage-source inverters and the role of modulation for their operation.
 
 
+
+\section{Motor model}
+
+
+\subsection{Clark \& Park coordinate transformations}
+
+The Clark and Park coordinate transformations are crucial for understanding the motor control scheme shown in this work. Both methods are alternative ways of representing a 3 phase system using phasors. The core difference between them is that the Clark transformation uses a reference frame attached to the stator of the motor, while the Park transformation uses a reference frame attached to the rotor of the motor, thus moving.
+
+\cite{krause_paul_c_analysis_2013}
+
+\section{Inverter model}
 
 \section{Problem Description}
 
