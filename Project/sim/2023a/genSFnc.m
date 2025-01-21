@@ -1,0 +1,10 @@
+specs = legacy_code('initialize');
+specs.SFunctionName = 'compute_duty_cycle';
+specs.OutputFcnSpec = 'void compute_duty_cycle(double y1[3], double u1[3], double u2)';
+specs.SourceFiles = {'main.c', 'svpwm.c'};
+specs.HeaderFiles = {'config.h', 'svpwm.h'};
+specs.HostLibFiles = {'libgsl.dylib', 'libgslcblas.dylib'};
+specs.SrcPaths = {'../../src'};
+specs.IncPaths = {'../../src', '/opt/homebrew/opt/gsl/include'};
+specs.LibPaths = {'/opt/homebrew/opt/gsl/lib/'};
+legacy_code('generate_for_sim', specs, '-lgsl -lgslcblas -lm');
