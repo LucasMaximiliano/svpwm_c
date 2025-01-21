@@ -58,7 +58,7 @@ void synthesize(gsl_vector *DT, const gsl_vector *v_alphabeta0, const double V_d
     gsl_vector *onTime   = gsl_vector_alloc(3);
     const double V_ref   = gsl_blas_dnrm2(v_alphabeta0);
     const double phi_ref = atan2(gsl_vector_get(v_alphabeta0, 1), gsl_vector_get(v_alphabeta0, 0));
-    const double tau     = sqrt(3)/2 * V_ref/V_dc * T_pwm/2;
+    const double tau     = sqrt(3) * V_ref/V_dc * T_pwm/2;
     
     gsl_vector_set_zero(DT);
     
