@@ -23,9 +23,9 @@ bar(harmonic_order, fft_magnitude_percent);
 xlim([0, 60]);
 xlabel('Harmonic order');
 ylabel('Amplitude (% of fundamental)');
-title('STPWM torque harmonics');
+title('SVPWM torque harmonics');
 
 %%% Save the plot
 timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/stpwm_torque_harmonics_%s.png', char(timestamp)); % Convert datetime to char
+filename  = sprintf('./plots/svpwm_torque_harmonics_%s.png', char(timestamp)); % Convert datetime to char
 exportgraphics(torque_harmonics, filename, 'Resolution', 300);
