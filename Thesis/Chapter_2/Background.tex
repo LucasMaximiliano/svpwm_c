@@ -6,20 +6,195 @@
 
 
 
-This chapter gives a brief overview of the theoretical background which is needed to understand this work. It begins with the dynamic modelling of the motor. There, a short review of the Clark and Park coordinate transformations is presented. This chapter also provides information on the basic functionality of 2 level voltage-source inverters and the role of modulation for their operation.
+This chapter gives a brief overview of the theoretical background which is needed to understand this work. It begins with the dynamic modelling of the motor. There, a short review of the Clark and Park coordinate transformations is presented. This chapter also provides information on the modelling of the power electronics used for simulation i.e., the basic functionality of 2 level voltage-source inverters and the role of modulation for their operation.
 
 
 
 \section{Motor model}
+The motor selected for simulation is an isotropic permanent magnet synchronous machine (PMSM). Its behaviour can be described by the following set of differential equations in the rotor reference frame: \textcolor{red}{!!! ADD REFERENCE TO CORDIER'S SLIDES !!!}
+
+$$
+\left\{ \begin{array}{rcl}
+\frac{\,di_{sd}}{\,dt} & = & -\frac{R_s}{L_s}i_{sd}+p\omega_ri_{sq}+\frac{1}{L_s}u_{sd} \\
+\frac{\,di_{sq}}{\,dt} & = & -\frac{R_s}{L_s}i_{sq}-p\omega_ri_{sd}+\frac{1}{L_s}u_{sq}-p\omega_r\frac{\psi_{pm}}{L_s} \\
+\frac{\,d\omega_r}{\,dt} & = & \frac{1}{J}\Big(\frac{3}{2}p\psi_{pm}i_{sq}-M_L\Big)
+\end{array} \right.
+$$
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Symbol} & \textbf{Name} & \textbf{Unit (SI)} \\ \hline
+        $i_{sd}$ & Stator current along d-axis & A \\ \hline
+        $i_{sq}$ & Stator current along q-axis & A \\ \hline
+        $u_{sd}$ & Stator voltage along d-axis & V \\ \hline
+        $u_{sq}$ & Stator voltage along q-axis & V \\ \hline
+        $R_s$ & Stator resistance & $\Omega$ \\ \hline
+        $L_s$ & Stator inductance & H \\ \hline
+        $\psi_{pm}$ & Magnetic flux linkage & Wb \\ \hline
+        $p$ & Pole pair number & - \\ \hline
+        $\omega_r$ & Mechanical speed of the motor & rad/s \\ \hline
+    \end{tabular}
+    \caption{List of variables in the motor model}
+\end{table}
+
+In order to arrive at the rotor reference frame used above, starting from the abc reference frame typically used in 3 phase systems, it is necessary to perform the Clarke and Park coordinate transformations. Both transformations are alternative ways of representing a 3 phase system using phasors. The core difference between them is that the Clarke transformation uses a reference frame attached to the stator of the motor, while the Park transformation uses a reference frame attached to the rotor of the motor, thus moving.
+
+\subsection{Clarke transformation}
+The Clarke coordinate transformation can be computed by the following matrix-vector product, as well as its corresponding inverse transformation.  \textcolor{red}{!!! ADD REFERENCE TO MATLAB DOCUMENTATION !!!}
+
+\begin{minipage}{0.5\textwidth}
+    \centering
+    Clarke transform:
+    \[
+      \begin{bmatrix}
+      		\alpha \\
+		\beta \\
+		0
+      \end{bmatrix}  = \frac{2}{3}
+      \begin{bmatrix}
+      		1 & -\frac{1}{2} & -\frac{1}{2} \\
+		0 & \frac{\sqrt{3}}{2} & -\frac{\sqrt{3}}{2} \\
+		\frac{1}{2} & \frac{1}{2} & \frac{1}{2}
+      \end{bmatrix}
+      \begin{bmatrix}
+      		a \\
+		b \\
+		c
+      \end{bmatrix}
+    \]
+    Inverse Clarke transform:
+    \[
+      \begin{bmatrix}
+      		a \\
+		b \\
+		c
+      \end{bmatrix}  =
+      \begin{bmatrix}
+      		1 & 0 & 1 \\
+		-\frac{1}{2} & \frac{\sqrt{3}}{2} & 1 \\
+		-\frac{1}{2} & -\frac{\sqrt{3}}{2} & 1
+      \end{bmatrix}
+      \begin{bmatrix}
+      		\alpha \\
+		\beta \\
+		0
+      \end{bmatrix}
+    \]
+\end{minipage}
+\hspace{0.05\textwidth}
+\begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{figure}[H]
+    	\includegraphics[width=0.7\textwidth]{Chapter_2/Graphics/Images/clarke_transform_axes.png}
+    	\caption{Phasor diagram \\ representation of the Clarke \\ transformation}
+    \end{figure}
+\end{minipage}
+
+\subsection{Park transformation}
+The Park coordinate transformation can be computed by the following matrix-vector product for an a- to q-axis alignment, as well as its corresponding inverse transformation. \textcolor{red}{!!! ADD REFERENCE TO MATLAB DOCUMENTATION !!!}
+
+\begin{minipage}{0.55\textwidth}
+    \centering
+    Park transform:
+    \[
+      \begin{bmatrix}
+      		d \\
+		q \\
+		0
+      \end{bmatrix}  = \frac{2}{3}
+      \begin{bmatrix}
+      		\sin(\theta) & \sin(\theta -\frac{2\pi}{3}) & \sin(\theta +\frac{2\pi}{3}) \\
+		\cos(\theta) & \cos(\theta -\frac{2\pi}{3}) & \cos(\theta +\frac{2\pi}{3}) \\
+		\frac{1}{2} & \frac{1}{2} & \frac{1}{2}
+      \end{bmatrix}
+      \begin{bmatrix}
+      		a \\
+		b \\
+		c
+      \end{bmatrix}
+    \]
+    Inverse Park transform:
+    \[
+      \begin{bmatrix}
+      		a \\
+		b \\
+		c
+      \end{bmatrix}  =
+      \begin{bmatrix}
+      		\sin(\theta) & \cos(\theta) & 1 \\
+		\sin(\theta -\frac{2\pi}{3}) & \cos(\theta -\frac{2\pi}{3}) & 1 \\
+		\sin(\theta +\frac{2\pi}{3}) & \cos(\theta +\frac{2\pi}{3}) & 1
+      \end{bmatrix}
+      \begin{bmatrix}
+      		d \\
+		q \\
+		0
+      \end{bmatrix}
+    \]
+\end{minipage}
+\hspace{0.05\textwidth}
+\begin{minipage}{0.45\textwidth}
+    \centering
+    \begin{figure}[H]
+    	\includegraphics[width=0.7\textwidth]{Chapter_2/Graphics/Images/park_transform_axes.png}
+	\caption{Phasor diagram \\ representation of the Park \\ transformation}
+    \end{figure}
+\end{minipage}
 
 
-\subsection{Clark \& Park coordinate transformations}
 
-The Clark and Park coordinate transformations are crucial for understanding the motor control scheme shown in this work. Both methods are alternative ways of representing a 3 phase system using phasors. The core difference between them is that the Clark transformation uses a reference frame attached to the stator of the motor, while the Park transformation uses a reference frame attached to the rotor of the motor, thus moving.
+\section{Power electronics model}
+In this work, a 2 level voltage-source inverter topology is used. Assuming a constant DC-link voltage, that is to say, abstracting away the rectifier stage, the inverter circuit diagram can be represented like this.
 
-\cite{krause_paul_c_analysis_2013}
+\begin{figure}[h]
+	\centering
+	\begin{circuitikz}
+		% Switches
+		\draw (2,2) node[spdt,xscale=-1,yscale=1,anchor=in] (Swa) {};
+	    	\draw (0,0) node[spdt,xscale=-1,yscale=-1,anchor=in] (Swb) {};
+	    	\draw (-2,-2) node[spdt,xscale=-1,yscale=-1,anchor=in] (Swc) {};
+		% Supply
+		\draw (-4,3) to[open,o-o,v=$V_{DC}$] (-4,-3);
+		\draw (-4,3) to[short,o-] (0.8,3);
+		\draw (-4,-3) to[short,o-] (0.8,-3);
+		% Pull-up
+		\draw (0.8,3) to[short] (Swa.out 1);
+		\draw (-1.18,3) to[short,*-] (Swb.out 2);
+		\draw (-3.19,3) to[short,*-] (Swc.out 2);
+		% Pull-down
+		\draw (0.8,-3) to[short] (Swa.out 2);
+		\draw (-1.18,-3) to[short,*-] (Swb.out 1);
+		\draw (-3.19,-3) to[short,*-] (Swc.out 1);
+		% Out
+		\draw (Swa.in) to[short,-o] (3,2) to[open,o-o,v=$v_a$] (3,1);
+		\draw (3,0.95) node[rground] {};
+		\draw (Swb.in) to[short,-o] (3,0) to[open,o-o,v=$v_b$] (3,-1);
+		\draw (3,-1.05) node[rground] {};
+		\draw (Swc.in) to[short,-o] (3,-2) to[open,o-o,v=$v_c$] (3,-3);
+		\draw (3,-3.05) node[rground] {};
+		% Labels
+		\draw (0.8,3.5) node[label={[font=\footnotesize]above:Leg A}] {};
+		\draw (0.8,3) node[label={[font=\footnotesize]above:(1)}] {};
+		\draw (-1.18,3.5) node[label={[font=\footnotesize]above:Leg B}] {};
+		\draw (-1.18,3) node[label={[font=\footnotesize]above:(0)}] {};
+		\draw (-3.19,3.5) node[label={[font=\footnotesize]above:Leg C}] {};
+		\draw (-3.19,3) node[label={[font=\footnotesize]above:(0)}] {};
+	\end{circuitikz}
+	\caption{Circuit diagram of a 2 level voltage-source inverter}
+\end{figure}
 
-\section{Inverter model}
+
+
+
+
+
+
+
+
+
+% Old text from template ================
 
 \section{Problem Description}
 
