@@ -12,5 +12,6 @@ Project/sim/2023a/compute_duty_cycle.mexmaca64
 Project/sim/2023a/compute_duty_cycle.tlc
 *.slxc
 *.autosave
+*.original
 *.asv
 ~$*
