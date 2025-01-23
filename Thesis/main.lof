@@ -1,14 +1,14 @@
 \babel@toc {english}{}\relax 
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {1.1}{\ignorespaces Full system block diagram of simulated electrical drive\relax }}{2}{figure.caption.5}%
-\contentsline {figure}{\numberline {1.2}{\ignorespaces An example for TikZ picture\relax }}{3}{figure.caption.6}%
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Full system block diagram of simulated electrical drive}}{2}{figure.1.1}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces An example for TikZ picture}}{3}{figure.1.2}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Phasor diagram representation of the Clarke transformation\relax }}{6}{figure.caption.8}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces Phasor diagram representation of the Park transformation\relax }}{7}{figure.caption.9}%
-\contentsline {figure}{\numberline {2.3}{\ignorespaces Circuit diagram of a 2 level voltage-source inverter\relax }}{7}{figure.caption.10}%
-\contentsline {figure}{\numberline {2.4}{\ignorespaces Measurement results: From top to bottom, voltage $u_{\{\cdot \}}$ and current $i_{\{\cdot \}}$ of the machine, with blue line for phase $\alpha $ and red line for phase $\beta $.\relax }}{9}{figure.caption.12}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Phasor diagram \\ representation of the Clarke \\ transformation}}{6}{figure.2.1}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Phasor diagram \\ representation of the Park \\ transformation}}{7}{figure.2.2}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Circuit diagram of a 2 level voltage-source inverter}}{7}{figure.2.3}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Measurement results: From top to bottom, voltage $u_{\{\cdot \}}$ and current $i_{\{\cdot \}}$ of the machine, with blue line for phase $\alpha $ and red line for phase $\beta $.}}{11}{figure.2.4}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Downloading a bibtex entry from IEEExplore.\relax }}{16}{figure.caption.13}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Downloading a bibtex entry from IEEExplore.}}{18}{figure.3.1}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
