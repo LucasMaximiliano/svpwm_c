@@ -1,31 +1,33 @@
-%%  Torque harmonics
-%%% Extract torque signal from Simulink model
-signal_element = out.M_M.getElement(1);
-torque_signal  = signal_element.Values.Data;
+%%  Current harmonics
+%%% Extract current signal from Simulink model
+current_signal = out.i_abc.Data(:, 1);
 
 %%% Perform FFT
-f_s = 1/dt;                          % Sampling frequency [Hz]
-N   = length(torque_signal);         % Number of samples
+f_s            = 1/dt;                   % Sampling frequency [Hz]
+N              = length(current_signal); % Number of samples
+current_signal = current_signal(N/2:N);  % FFT window set at steady-state
+N              = length(current_signal); % Redefine number of samples
 
-fft_result    = fft(torque_signal);
-fft_oneside   = fft_result(1:N/2);
-fft_magnitude = abs(fft_oneside) / (N/2);
+fft_result    = fft(current_signal);     % Perform FFT
+fft_abs       = abs(fft_result);         % Extract absolute values
+fft_magnitude = [fft_abs(1) / N; 2*fft_abs(2:N/2) / N];
 
 %%% Plot the harmonics
-f                     = f_s * (0:N/2-1) / N;
-f_fund                = f_N;
-harmonic_order        = f / f_fund;
-amplitude_fund        = fft_magnitude(2);
-fft_magnitude_percent = (fft_magnitude / amplitude_fund) * 100;
+f                      = f_s/N * (0:(N/2-1))';
+%f_fund                = f_N;
+%harmonic_order        = f / f_fund;
+%amplitude_fund        = fft_magnitude(2);
+%fft_magnitude_percent = (fft_magnitude / amplitude_fund) * 100;
 
-torque_harmonics = figure('Name', 'Torque harmonics analysis', 'NumberTitle', 'off');
-bar(harmonic_order, fft_magnitude_percent);
-xlim([0, 60]);
-xlabel('Harmonic order');
-ylabel('Amplitude (% of fundamental)');
-title('SVPWM torque harmonics');
+current_harmonics = figure('Name', 'Current harmonics analysis', 'NumberTitle', 'off');
+%stem(harmonic_order, fft_magnitude_percent);
+stem(f,fft_magnitude);
+%xlim([0, 60]);
+%xlabel('Harmonic order');
+%ylabel('Amplitude (% of fundamental)');
+title('SVPWM current harmonics');
 
 %%% Save the plot
 timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/svpwm_torque_harmonics_%s.png', char(timestamp)); % Convert datetime to char
-exportgraphics(torque_harmonics, filename, 'Resolution', 300);
+filename  = sprintf('./plots/svpwm_current_harmonics_%s.png', char(timestamp));
+exportgraphics(current_harmonics, filename, 'Resolution', 300);
