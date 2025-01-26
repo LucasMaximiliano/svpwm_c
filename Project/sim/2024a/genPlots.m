@@ -25,9 +25,9 @@ stem(f,fft_magnitude);
 %xlim([0, 60]);
 %xlabel('Harmonic order');
 %ylabel('Amplitude (% of fundamental)');
-title('SVPWM current harmonics');
+title('STPWM current harmonics');
 
 %%% Save the plot
 timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/svpwm_current_harmonics_%s.png', char(timestamp));
+filename  = sprintf('./plots/stpwm_current_harmonics_%s.png', char(timestamp));
 exportgraphics(current_harmonics, filename, 'Resolution', 300);
