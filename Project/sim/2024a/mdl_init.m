@@ -22,7 +22,7 @@ L_s = 0.0096; % Stator inductance [H]
 
 %%% Mechanical:
 J      = 6.2e-4; % Rotor moment of inertia       [kg*m^2]
-c_w    = 4.2e-4; % Friction coefficient          [Nms]
+c_w    = 1.2e-3; % Friction coefficient          [Nms]
 Psi_pm = 0.26;   % Permanent magnet flux linkage [Vs]
 p      = 3;      % Pole pair number
 
