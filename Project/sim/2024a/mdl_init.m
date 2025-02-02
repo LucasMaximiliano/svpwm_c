@@ -1,4 +1,4 @@
-% INITIALIZATION SCRIPT FOR SIMULATION MODEL "motor.slx"
+% INITIALIZATION SCRIPT FOR SIMULATION MODEL "motor.slx" test
 clc;
 close all;
 clear all;
