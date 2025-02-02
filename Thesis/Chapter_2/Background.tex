@@ -11,7 +11,7 @@ This chapter gives a brief overview of the theoretical background which is neede
 
 
 \section{Motor model}
-The motor selected for simulation is an isotropic permanent magnet synchronous machine (PMSM). Its behaviour can be described by the following set of differential equations in the rotor reference frame: \textcolor{red}{!!! ADD REFERENCE TO CORDIER'S SLIDES !!!}
+The motor selected for simulation is an isotropic permanent magnet synchronous machine (PMSM). Its behaviour can be described by the following set of differential equations in the rotor reference frame:
 
 $$
 \left\{ \begin{array}{rcl}
@@ -44,7 +44,7 @@ $$
 In order to arrive at the rotor reference frame used above, starting from the abc reference frame typically used in 3 phase systems, it is necessary to perform the Clarke and Park coordinate transformations. Both transformations are alternative ways of representing a 3 phase system using phasors. The core difference between them is that the Clarke transformation uses a reference frame attached to the stator of the motor, while the Park transformation uses a reference frame attached to the rotor of the motor, thus moving.
 
 \subsection{Clarke transformation}
-The Clarke coordinate transformation can be computed by the following matrix-vector product, as well as its corresponding inverse transformation.  \textcolor{red}{!!! ADD REFERENCE TO MATLAB DOCUMENTATION !!!}
+The Clarke coordinate transformation can be computed by the following matrix-vector product, as well as its corresponding inverse transformation \cite{krause_paul_c_analysis_2013}.
 
 \begin{minipage}{0.5\textwidth}
     \centering
@@ -90,13 +90,16 @@ The Clarke coordinate transformation can be computed by the following matrix-vec
     \centering
     \begin{figure}[H]
     	\includegraphics[width=0.7\textwidth]{Chapter_2/Graphics/Images/clarke_transform_axes.png}
-    	\caption{Phasor diagram \\ representation of the Clarke \\ transformation}
+    	\caption{Phasor diagram \\ representation of the Clarke \\ transformation \protect{\cite{noauthor_clarke_nodate}}}
     \end{figure}
 \end{minipage}
 
-\subsection{Park transformation}
-The Park coordinate transformation can be computed by the following matrix-vector product for an a- to q-axis alignment, as well as its corresponding inverse transformation. \textcolor{red}{!!! ADD REFERENCE TO MATLAB DOCUMENTATION !!!}
+\vspace{0.5cm}
 
+Note that, in order to represent a phasor, which is a bi-dimensional construct, only 2 parameters are necessary. That is why the result of this transformation has just 2 coordinates $\alpha$ and $\beta$, as opposed to the 3 components a, b, and c.
+
+\subsection{Park transformation}
+The Park coordinate transformation can be computed by the following matrix-vector product for an a- to q-axis alignment, as well as its corresponding inverse transformation \cite{krause_paul_c_analysis_2013}.
 \begin{minipage}{0.55\textwidth}
     \centering
     Park transform:
@@ -141,10 +144,13 @@ The Park coordinate transformation can be computed by the following matrix-vecto
     \centering
     \begin{figure}[H]
     	\includegraphics[width=0.7\textwidth]{Chapter_2/Graphics/Images/park_transform_axes.png}
-	\caption{Phasor diagram \\ representation of the Park \\ transformation}
+	\caption{Phasor diagram \\ representation of the Park \\ transformation \protect{\cite{noauthor_park_nodate}}}
     \end{figure}
 \end{minipage}
 
+\vspace{0.5cm}
+
+Here, like in the Clarke transformation above, only 2 coordinates d and q result from the operation. The variable $\theta$ represents the electric angle of the rotor.
 
 
 \section{Power electronics model}
@@ -185,7 +191,76 @@ In this work, a 2 level voltage-source inverter topology is used. Assuming a con
 		\draw (-3.19,3) node[label={[font=\footnotesize]above:(0)}] {};
 	\end{circuitikz}
 	\caption{Circuit diagram of a 2 level voltage-source inverter}
+	\label{fig:inverter-circuit}
 \end{figure}
+
+Each leg of the inverter consists of an ideal switch, meaning that there is no delay or interlock time during a change of state of the switch. Their states are each described by a boolean variable where 1 represents a connection to the positive DC-link potential and 0 represents a connection to the negative DC-link potential. The a, b and c phase voltages are accessed by tapping the output voltage of the switches, hence the labelling of the inverter legs in \cref{fig:inverter-circuit}. 
+
+By controlling when each switch changes state, it is possible to alter the shape of the a, b and c phase voltages in a process called \textbf{modulation}. There are different modulation techniques, such as pulse-width modulation (PWM). It is a prominent choice for many applications.
+
+A common implementation of this method consists of the comparison between a desired sinusoidal voltage reference for each separate phase and a triangle wave carrier signal. The result of this comparison will create a switching signal that is fed directly to the inverter leg: If the sinusoidal reference is bigger than the triangle wave carrier, then the switch state is 1; otherwise it is 0 (see \cref{fig:sine-triangle-pwm}) . 
+
+\begin{figure}[h]
+\centering
+	\begin{tikzpicture}
+    		% Upper plot: Triangle wave and sinusoidal wave
+    		\begin{axis}[
+        			width=12cm,
+        			height=6cm,
+        			xmin=0, xmax=2,
+        			ymin=-1.2, ymax=1.2,
+        			xlabel={Time (s)},
+        			ylabel={Amplitude},
+        			axis lines=middle,
+        			grid=major,
+        			title={\textbf{Carrier and Sinusoidal Signal}},
+        			legend pos=north east,
+        			xlabel style={at={(axis description cs:1,0.5)}, anchor=west},
+        			ylabel style={at={(axis description cs:0,1)}, anchor=south},
+    		]
+        			% Triangle wave carrier
+        			\addplot[blue, thick, samples=1000, domain=0:2] {
+            			4*abs(mod(x*10, 1) - 0.5) - 1
+        			};
+	        		\addlegendentry{Triangle Carrier}
+	
+        			% Sinusoidal wave
+        			\addplot[red, thick, samples=500, domain=0:2] {sin(deg(2*pi*x))};
+        			\addlegendentry{Sinusoidal Reference}
+    		\end{axis}
+
+    		% Lower plot: Switching signal
+    		\begin{axis}[
+        			width=12cm,
+        			height=4cm,
+        			at={(0,-1.5cm)},
+        			anchor=north west,
+        			xmin=0, xmax=2,
+        			ymin=-0.2, ymax=1.2,
+        			xlabel={Time (s)},
+        			ylabel={Amplitude},
+        			axis lines=middle,
+        			grid=major,
+        			title={\textbf{Switching Signal}},
+        			xlabel style={at={(axis description cs:1,0.5)}, anchor=west},
+        			ylabel style={at={(axis description cs:0,1)}, anchor=south},
+    		]
+        			% Switching signal
+        			\addplot[black, thick, samples=1000, domain=0:2] {
+            			(sin(deg(2*pi*x)) > 4*abs(mod(x*10, 1) - 0.5) - 1) ? 1 : 0
+        			};
+			\addlegendentry{Switching Signal}
+
+            		% Fundamental of the switching signal
+           	 	\addplot[black, dashed, thick, samples=1000, domain=0:2] {4/pi*0.5*sin(deg(2*pi*x))+0.5};
+            		\addlegendentry{Fundamental}
+    		\end{axis}
+	\end{tikzpicture}
+	\caption{Sine triangle pulse-width modulation}
+	\label{fig:sine-triangle-pwm}
+\end{figure}
+
+PWM is based on averaging. Even though the switching signal itself is not a perfect sine wave, a spectral analysis of it shows that the fundamental frequency component accurately represents the reference signal.
 
 
 

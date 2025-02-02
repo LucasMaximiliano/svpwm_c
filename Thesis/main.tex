@@ -4,11 +4,31 @@
 
 \documentclass[a4paper, twoside, openright,12pt]{report}
 
-%% Include packages and layout %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Include packages and layout %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \input{Include/Packages}
 \input{Include/Layout}
 \input{Include/Nomenclature}
+
+%% Define listings styles %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\lstdefinestyle{matlabstyle}{
+  language=Matlab,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{green},
+  stringstyle=\color{red},
+  frame=single,
+  breaklines=true,
+  numbers=left,
+  stepnumber=1,
+  numberstyle=\tiny\color{gray},
+  captionpos=b,
+  aboveskip=10pt,
+  belowskip=10pt,
+  morekeywords={end},
+  backgroundcolor=\color{white},
+}
 
 %% Beginning of the document %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -30,8 +50,8 @@
 
 \include{Chapter_2/Background}
 
-\include{Chapter_3/Further_Guides}
-%
+\include{Chapter_3/Implementation}
+
 %\include{Chapter_4/xxx}
 %
 %\include{Chapter_5/xxx}
