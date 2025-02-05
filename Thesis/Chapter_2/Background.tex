@@ -13,13 +13,14 @@ This chapter gives a brief overview of the theoretical background which is neede
 \section{Motor model}
 The motor selected for simulation is an isotropic permanent magnet synchronous machine (PMSM). Its behaviour can be described by the following set of differential equations in the rotor reference frame:
 
-$$
+\begin{equation}
+\label{eq:dyn-sys}
 \left\{ \begin{array}{rcl}
 \frac{\,di_{sd}}{\,dt} & = & -\frac{R_s}{L_s}i_{sd}+p\omega_ri_{sq}+\frac{1}{L_s}u_{sd} \\
 \frac{\,di_{sq}}{\,dt} & = & -\frac{R_s}{L_s}i_{sq}-p\omega_ri_{sd}+\frac{1}{L_s}u_{sq}-p\omega_r\frac{\psi_{pm}}{L_s} \\
 \frac{\,d\omega_r}{\,dt} & = & \frac{1}{J}\Big(\frac{3}{2}p\psi_{pm}i_{sq}-M_L-c_w\omega_r\Big)
 \end{array} \right.
-$$
+\end{equation}
 
 \begin{table}[h]
     \centering
@@ -44,6 +45,7 @@ $$
 In order to arrive at the rotor reference frame used above, starting from the abc reference frame typically used in 3 phase systems, it is necessary to perform the Clarke and Park coordinate transformations. Both transformations are alternative ways of representing a 3 phase system using phasors. The core difference between them is that the Clarke transformation uses a reference frame attached to the stator of the motor, while the Park transformation uses a reference frame attached to the rotor of the motor, thus moving.
 
 \subsection{Clarke transformation}
+\label{sec:clarke}
 The Clarke coordinate transformation can be computed by the following matrix-vector product, as well as its corresponding inverse transformation \cite{krause_paul_c_analysis_2013}.
 
 \begin{minipage}{0.5\textwidth}
@@ -154,6 +156,7 @@ Here, like in the Clarke transformation above, only 2 coordinates d and q result
 
 
 \section{Power electronics model}
+\label{sec:power-electronics}
 In this work, a 2 level voltage-source inverter topology is used. Assuming a constant DC-link voltage, that is to say, abstracting away the rectifier stage, the inverter circuit diagram can be represented like this.
 
 \begin{figure}[h]
@@ -327,7 +330,8 @@ PWM is based on averaging. Even though the switching signal itself is not a perf
     \draw[thick] (V1) -- (V3) -- (V2) -- (V6) -- (V4) -- (V5) -- cycle;
     
     % Draw alpha-beta-frame
-    % ...
+    \draw[->, >=triangle 60, thick, gray] (0,0) -- (1,0) node[below] {\(\alpha\)};
+    \draw[->, >=triangle 60, thick, gray] (0,0) -- (0,1) node[left] {\(\beta\)};
     
     % Draw space vectors
     \draw[->, >=triangle 60] (0,0) -- (V1);

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.9)  31 JAN 2025 14:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.9)  5 FEB 2025 21:51
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1184,6 +1184,33 @@ LaTeX Info: Redefining \labelcref on input line 2370.
 LaTeX Info: Redefining \labelcpageref on input line 2370.
 Package cleveref Info: `listings' support loaded on input line 3131.
 )
+(/usr/local/texlive/2023/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/03/12 v3.6j Customizing captions (AR)
+
+(/usr/local/texlive/2023/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/03/12 v2.4 caption3 kernel (AR)
+\caption@tempdima=\dimen326
+\captionmargin=\dimen327
+\caption@leftmargin=\dimen328
+\caption@rightmargin=\dimen329
+\caption@width=\dimen330
+\caption@indent=\dimen331
+\caption@parindent=\dimen332
+\caption@hangindent=\dimen333
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count372
+\c@continuedfloat=\count373
+Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: listings package is loaded.
+Package caption Info: longtable package is loaded.
+
+(/usr/local/texlive/2023/texmf-dist/tex/latex/caption/ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)
+Package caption Info: subfigure package is loaded.
+)
 (./TUM_color.sty
 Package: TUM_color 2019/08/20 Definitionen der offizielle TUM-Farben
 )
@@ -1194,13 +1221,13 @@ File: tikzlibraryarrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (/usr/local/texlive/2023/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.
 code.tex
 File: pgflibraryarrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\arrowsize=\dimen326
+\arrowsize=\dimen334
 ))
 (/usr/local/texlive/2023/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
 s/tikzlibraryintersections.code.tex
 (/usr/local/texlive/2023/texmf-dist/tex/generic/pgf/libraries/pgflibraryinterse
 ctions.code.tex
-\pgf@intersect@solutions=\count372
+\pgf@intersect@solutions=\count374
 ))
 (/usr/local/texlive/2023/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
 s/tikzlibraryshadows.code.tex
@@ -1292,8 +1319,8 @@ s/circuits/tikzlibrarycircuits.code.tex
 s/tikzlibrarydecorations.markings.code.tex
 (/usr/local/texlive/2023/texmf-dist/tex/generic/pgf/libraries/decorations/pgfli
 brarydecorations.markings.code.tex))
-\tikz@lib@circ@count=\count373
-\tikzcircuitssizeunit=\dimen327
+\tikz@lib@circ@count=\count375
+\tikzcircuitssizeunit=\dimen335
 )
 (/usr/local/texlive/2023/texmf-dist/tex/generic/pgf/libraries/shapes/circuits/p
 gflibraryshapes.gates.ee.code.tex))
@@ -1308,16 +1335,16 @@ s/tikzexternalshared.code.tex)))) (./Include/Layout.tex
 (/usr/local/texlive/2023/texmf-dist/tex/latex/tools/thb.sty
 File: thb.sty 2014/10/28 v2.2c Theorem extension package (FMi)
 )
-\c@satz=\count374
+\c@satz=\count376
 )
 (./Include/Nomenclature.tex
-\c@assumption=\count375
+\c@assumption=\count377
 \figureheight=\skip94
 \figurewidth=\skip95
 )
 (/usr/local/texlive/2023/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2023-01-16 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count376
+\l__color_backend_stack_int=\count378
 \l__pdf_internal_box=\box103
 )
 (./main.aux (./Cover/first_pages.aux) (./Chapter_1/Introduction.aux)
@@ -1346,16 +1373,16 @@ LaTeX Font Info:    ... okay on input line 35.
 
 (/usr/local/texlive/2023/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count377
-\scratchdimen=\dimen328
+\scratchcounter=\count379
+\scratchdimen=\dimen336
 \scratchbox=\box104
-\nofMPsegments=\count378
-\nofMParguments=\count379
+\nofMPsegments=\count380
+\nofMParguments=\count381
 \everyMPshowfont=\toks62
-\MPscratchCnt=\count380
-\MPscratchDim=\dimen329
-\MPnumerator=\count381
-\makeMPintoPDFobject=\count382
+\MPscratchCnt=\count382
+\MPscratchDim=\dimen337
+\MPnumerator=\count383
+\makeMPintoPDFobject=\count384
 \everyMPtoPDFconversion=\toks63
 ) (/usr/local/texlive/2023/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -1374,16 +1401,18 @@ Package hyperref Info: Link coloring OFF on input line 35.
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
-\c@lstlisting=\count383
+\c@lstlisting=\count385
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
 \openout2 = `Cover/first_pages.aux'.
 
  (./Cover/first_pages.tex
-<Cover/TUM_Logo_color.pdf, id=272, 742.775pt x 391.4625pt>
+<Cover/TUM_Logo_color.pdf, id=203, 742.775pt x 391.4625pt>
 File: Cover/TUM_Logo_color.pdf Graphic file (type pdf)
 <use Cover/TUM_Logo_color.pdf>
 Package pdftex.def Info: Cover/TUM_Logo_color.pdf  used on input line 15.
 (pdftex.def)             Requested size: 113.81102pt x 59.97719pt.
-<Cover/TUM_Wappen.pdf, id=274, 137.51375pt x 136.51pt>
+<Cover/TUM_Wappen.pdf, id=205, 137.51375pt x 136.51pt>
 File: Cover/TUM_Wappen.pdf Graphic file (type pdf)
 <use Cover/TUM_Wappen.pdf>
 Package pdftex.def Info: Cover/TUM_Wappen.pdf  used on input line 34.
@@ -1396,7 +1425,7 @@ al/texlive/2023/texmf-dist/fonts/enc/dvips/base/8r.enc} <./Cover/TUM_Logo_color
 .pdf> <./Cover/TUM_Wappen.pdf>] [2
 
 ]
-<Cover/TUM.pdf, id=296, 54.02504pt x 28.452pt>
+<Cover/TUM.pdf, id=228, 54.02504pt x 28.452pt>
 File: Cover/TUM.pdf Graphic file (type pdf)
 <use Cover/TUM.pdf>
 Package pdftex.def Info: Cover/TUM.pdf  used on input line 42.
@@ -1451,7 +1480,7 @@ File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 
 (./Chapter_1/Introduction.tex
 Chapter 1.
-<Chapter_2/Graphics/Images/baSystemBlockDiagram.drawio.png, id=428, 520.94624pt
+<Chapter_2/Graphics/Images/baSystemBlockDiagram.drawio.png, id=342, 520.94624pt
  x 522.95375pt>
 File: Chapter_2/Graphics/Images/baSystemBlockDiagram.drawio.png Graphic file (t
 ype png)
@@ -1485,51 +1514,51 @@ Underfull \vbox (badness 3536) has occurred while \output is active []
 
 
 ]
-<Chapter_2/Graphics/Images/clarke_transform_axes.png, id=464, 248.93pt x 256.96
+<Chapter_2/Graphics/Images/clarke_transform_axes.png, id=380, 248.93pt x 256.96
 pt>
 File: Chapter_2/Graphics/Images/clarke_transform_axes.png Graphic file (type pn
 g)
 <use Chapter_2/Graphics/Images/clarke_transform_axes.png>
 Package pdftex.def Info: Chapter_2/Graphics/Images/clarke_transform_axes.png  u
-sed on input line 92.
+sed on input line 94.
 (pdftex.def)             Requested size: 159.33473pt x 164.47736pt.
 
-Overfull \hbox (39.32364pt too wide) in paragraph at lines 49--96
+Overfull \hbox (39.32364pt too wide) in paragraph at lines 51--98
 []$[]$   $[]$ 
  []
 
 
-Overfull \hbox (2.76097pt too wide) detected at line 122
+Overfull \hbox (2.76097pt too wide) detected at line 124
 [] \OT1/cmr/m/n/12 = [] [] []
  []
 
-<Chapter_2/Graphics/Images/park_transform_axes.png, id=468, 268.00125pt x 236.8
+<Chapter_2/Graphics/Images/park_transform_axes.png, id=384, 268.00125pt x 236.8
 85pt>
 File: Chapter_2/Graphics/Images/park_transform_axes.png Graphic file (type png)
 
 <use Chapter_2/Graphics/Images/park_transform_axes.png>
 Package pdftex.def Info: Chapter_2/Graphics/Images/park_transform_axes.png  use
-d on input line 146.
+d on input line 148.
 (pdftex.def)             Requested size: 143.40028pt x 126.74847pt.
 
-Overfull \hbox (27.32362pt too wide) in paragraph at lines 102--150
+Overfull \hbox (27.32362pt too wide) in paragraph at lines 104--152
 []$   $[]$ 
  []
 
 [6 <./Chapter_2/Graphics/Images/clarke_transform_axes.png>]
-\absvshift=\dimen330
-\absvshift=\dimen331
-\absvshift=\dimen332
-\absvshift=\dimen333
+\absvshift=\dimen338
+\absvshift=\dimen339
+\absvshift=\dimen340
+\absvshift=\dimen341
  [7 <./Chapter_2/Graphics/Images/park_transform_axes.png>]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 270.
+put line 273.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [8]
 [9] [10]
-Overfull \hbox (14.49341pt too wide) in paragraph at lines 447--448
+Overfull \hbox (14.49341pt too wide) in paragraph at lines 451--452
 \T1/ptm/m/n/12 sump-tions and pro-posed so-lu-tion. Use mat-lab2tikz ([]$\T1/pc
 r/m/n/12 https : / / github . com / matlab2tikz /
  []
@@ -1560,139 +1589,146 @@ Underfull \vbox (badness 2478) has occurred while \output is active []
 
 
 ]
-<Chapter_3/Graphics/Images/cascaded_control.png, id=567, 3287.28125pt x 1007.76
+<Chapter_3/Graphics/Images/cascaded_control.png, id=483, 3287.28125pt x 1007.76
 5pt>
 File: Chapter_3/Graphics/Images/cascaded_control.png Graphic file (type png)
 <use Chapter_3/Graphics/Images/cascaded_control.png>
 Package pdftex.def Info: Chapter_3/Graphics/Images/cascaded_control.png  used o
 n input line 45.
 (pdftex.def)             Requested size: 455.24408pt x 139.54842pt.
-<Chapter_3/Graphics/Images/baCurrentControl.drawio.png, id=570, 594.22pt x 297.
+<Chapter_3/Graphics/Images/baCurrentControl.drawio.png, id=486, 594.22pt x 297.
 11pt>
 File: Chapter_3/Graphics/Images/baCurrentControl.drawio.png Graphic file (type 
 png)
 <use Chapter_3/Graphics/Images/baCurrentControl.drawio.png>
 Package pdftex.def Info: Chapter_3/Graphics/Images/baCurrentControl.drawio.png 
- used on input line 64.
-(pdftex.def)             Requested size: 455.24408pt x 227.63295pt.
+ used on input line 65.
+(pdftex.def)             Requested size: 318.66946pt x 159.33989pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [14 <./Chapter_3/Graphics/Images/cascaded_control.png>]
-<Chapter_3/Graphics/Images/baCurrentController1.drawio.png, id=582, 440.64626pt
+<Chapter_3/Graphics/Images/baCurrentController1.drawio.png, id=498, 440.64626pt
  x 298.11375pt>
 File: Chapter_3/Graphics/Images/baCurrentController1.drawio.png Graphic file (t
 ype png)
 <use Chapter_3/Graphics/Images/baCurrentController1.drawio.png>
 Package pdftex.def Info: Chapter_3/Graphics/Images/baCurrentController1.drawio.
-png  used on input line 101.
+png  used on input line 102.
 (pdftex.def)             Requested size: 227.62204pt x 153.992pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[15 <./Chapter_3/Graphics/Images/baCurrentControl.drawio.png>]
-<Chapter_3/Graphics/Images/baSpeedControl.drawio.png, id=597, 770.88pt x 290.08
+[15 <./Chapter_3/Graphics/Images/baCurrentControl.drawio.png>] [16 <./Chapter_3
+/Graphics/Images/baCurrentController1.drawio.png>]
+<Chapter_3/Graphics/Images/simCurrentController.pdf, id=529, 611.95374pt x 415.
+50995pt>
+File: Chapter_3/Graphics/Images/simCurrentController.pdf Graphic file (type pdf
+)
+<use Chapter_3/Graphics/Images/simCurrentController.pdf>
+Package pdftex.def Info: Chapter_3/Graphics/Images/simCurrentController.pdf  us
+ed on input line 163.
+(pdftex.def)             Requested size: 455.24408pt x 309.1083pt.
+<Chapter_3/Graphics/Images/baSpeedControl.drawio.png, id=532, 770.88pt x 290.08
 376pt>
 File: Chapter_3/Graphics/Images/baSpeedControl.drawio.png Graphic file (type pn
 g)
 <use Chapter_3/Graphics/Images/baSpeedControl.drawio.png>
 Package pdftex.def Info: Chapter_3/Graphics/Images/baSpeedControl.drawio.png  u
-sed on input line 117.
-(pdftex.def)             Requested size: 455.24408pt x 171.30727pt.
+sed on input line 177.
+(pdftex.def)             Requested size: 318.66946pt x 119.91331pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[16 <./Chapter_3/Graphics/Images/baCurrentController1.drawio.png>] [17 <./Chapt
-er_3/Graphics/Images/baSpeedControl.drawio.png>] [18] [19]
-Overfull \hbox (47.39098pt too wide) in paragraph at lines 213--214
-\T1/ptm/m/n/12 shown in Figs. x--y^^Q or sim-i-lar (in L[]T[]X with \T1/pcr/m/n
-/12 as shown in Figs.$\OMS/cmsy/m/n/12 ^^X$\T1/pcr/m/n/12 \ref{tag1}--\ref{tag2
-}\T1/ptm/m/n/12 ).
+[17 <./Chapter_3/Graphics/Images/simCurrentController.pdf>]
+<Chapter_3/Graphics/Images/simSpeedController.pdf, id=551, 794.01288pt x 303.29
+922pt>
+File: Chapter_3/Graphics/Images/simSpeedController.pdf Graphic file (type pdf)
+<use Chapter_3/Graphics/Images/simSpeedController.pdf>
+Package pdftex.def Info: Chapter_3/Graphics/Images/simSpeedController.pdf  used
+ on input line 207.
+(pdftex.def)             Requested size: 455.24408pt x 173.89587pt.
+ [18 <./Chapter_3/Graphics/Images/baSpeedControl.drawio.png> <./Chapter_3/Graph
+ics/Images/simSpeedController.pdf>]
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 235.
+See the caption package documentation for explanation.
+
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 290.
+See the caption package documentation for explanation.
+
+
+Overfull \hbox (14.28001pt too wide) in paragraph at lines 221--292
+[]$[]$ $[]$ 
  []
 
-[20]
-<Chapter_3/Graphics/IEEExplore.png, id=634, 590.205pt x 453.695pt>
-File: Chapter_3/Graphics/IEEExplore.png Graphic file (type png)
-<use Chapter_3/Graphics/IEEExplore.png>
-Package pdftex.def Info: Chapter_3/Graphics/IEEExplore.png  used on input line 
-245.
-(pdftex.def)             Requested size: 227.62204pt x 174.97426pt.
+[19] [20
 
-Underfull \hbox (badness 10000) in paragraph at lines 253--254
-\T1/pcr/m/n/12 / / journals . ieeeauthorcenter . ieee . org / wp-[]content / up
-loads / sites /
- []
-
-
-Underfull \hbox (badness 1147) in paragraph at lines 253--254
-\T1/pcr/m/n/12 7 / How-[]to-[]Write-[]for-[]Technical-[]Periodicals-[]and-[]Con
-ferences . pdf$[]\T1/ptm/m/n/12 , at
- []
-
-[21 <./Chapter_3/Graphics/IEEExplore.png>]
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
-61.
-
-(/usr/local/texlive/2023/texmf-dist/tex/latex/psnfss/ts1ptm.fd
-File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-) [22])
+])
 \openout2 = `Chapter_7/Conclusion.aux'.
 
-
-(./Chapter_7/Conclusion.tex
+ (./Chapter_7/Conclusion.tex
 Chapter 4.
-[23
+[21
 
 
 
 
 
-
-] [24] [25] [26
+] [22] [23] [24
 
 ])
 \openout2 = `Appendix/appendix.aux'.
 
  (./Appendix/appendix.tex
 Appendix A.
-[27
+[25
 
 
 
+
+] [26
+
+] [27
 
 ] [28
 
-] [29
-
-] [30
-
 ]
 Appendix B.
-[31
+[29
 
 
-] [32] [33] [34
+] [30]
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
+07.
+ (/usr/local/texlive/2023/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)
+[31] [32
 
 ]) (./main.lof)
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
- [35
+ [33
 
 
 
-] [36
+] [34
 
 ] (./main.lot)
 \tf@lot=\write7
 \openout7 = `main.lot'.
 
- [37
+ [35
 
-] [38
+] [36
 
 ] (./main.bbl
 ** WARNING: IEEEtran.bst: No hyphenation pattern has been
@@ -1701,41 +1737,43 @@ Appendix B.
 ** WARNING: IEEEtran.bst: No hyphenation pattern has been
 ** loaded for the language `de'. Using the pattern for
 ** the default language instead.
-) [39
+) [37
 
 ] (./main.aux (./Cover/first_pages.aux) (./Chapter_1/Introduction.aux)
 (./Chapter_2/Background.aux) (./Chapter_3/Implementation.aux)
 (./Chapter_7/Conclusion.aux) (./Appendix/appendix.aux))
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 4C7A71DAC62A447DADD0549E1DE556C3;10131.
+(rerunfilecheck)             Checksum: 3F4B12DB884FCB738500D839EA5F8C5F;6551.
  ) 
 Here is how much of TeX's memory you used:
- 60422 strings out of 476025
- 1520592 string characters out of 5790018
- 2656285 words of memory out of 5000000
- 79671 multiletter control sequences out of 15000+600000
- 583101 words of font info for 141 fonts, out of 8000000 for 9000
+ 61773 strings out of 476025
+ 1547780 string characters out of 5790018
+ 2673362 words of memory out of 5000000
+ 81020 multiletter control sequences out of 15000+600000
+ 580298 words of font info for 139 fonts, out of 8000000 for 9000
  1144 hyphenation exceptions out of 8191
- 104i,19n,106p,1892b,2283s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 104i,19n,120p,1892b,2303s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
-></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb>
-</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><
-/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></u
-sr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr
-/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr
-/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/l
-ocal/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/loca
-l/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local
-/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/t
-exlive/2023/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2
-023/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2023/texmf-
-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2023/texmf-dist/font
-s/type1/urw/times/utmr8a.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/ur
-w/times/utmri8a.pfb>
-Output written on main.pdf (51 pages, 784592 bytes).
+></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb><
+/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></
+usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></u
+sr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr
+/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/l
+ocal/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/l
+ocal/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/loc
+al/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/
+texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/t
+exlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/tex
+live/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texli
+ve/2023/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2023/
+texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2023/texmf-dist
+/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2023/texmf-dist/fonts/ty
+pe1/urw/times/utmr8a.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/urw/ti
+mes/utmri8a.pfb>
+Output written on main.pdf (49 pages, 861709 bytes).
 PDF statistics:
- 875 PDF objects out of 1000 (max. 8388607)
- 731 compressed objects within 8 object streams
- 199 named destinations out of 1000 (max. 500000)
- 656 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 819 PDF objects out of 1000 (max. 8388607)
+ 667 compressed objects within 7 object streams
+ 193 named destinations out of 1000 (max. 500000)
+ 525 words of extra memory for PDF output out of 10000 (max. 10000000)
 
