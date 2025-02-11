@@ -53,4 +53,12 @@ D.~Schröder and J.~Böcker, \emph{\BIBforeignlanguage{de}{Elektrische
   \url{http://link.springer.com/10.1007/978-3-662-62700-6}
 \BIBentrySTDinterwordspacing
 
+\bibitem{holmes_pulse_2003}
+\BIBentryALTinterwordspacing
+D.~G. Holmes and T.~A. Lipo, \emph{\BIBforeignlanguage{en}{Pulse {Width}
+  {Modulation} for {Power} {Converters}}}.\hskip 1em plus 0.5em minus
+  0.4em\relax IEEE, 2003. [Online]. Available:
+  \url{http://ieeexplore.ieee.org/xpl/bkabstractplus.jsp?bkn=5264450}
+\BIBentrySTDinterwordspacing
+
 \end{thebibliography}

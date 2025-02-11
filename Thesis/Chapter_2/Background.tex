@@ -155,6 +155,9 @@ The Park coordinate transformation can be computed by the following matrix-vecto
 Here, like in the Clarke transformation above, only 2 coordinates d and q result from the operation. The variable $\theta$ represents the electric angle of the rotor.
 
 
+
+
+
 \section{Power electronics model}
 \label{sec:power-electronics}
 In this work, a 2 level voltage-source inverter topology is used. Assuming a constant DC-link voltage, that is to say, abstracting away the rectifier stage, the inverter circuit diagram can be represented like this.
@@ -167,7 +170,7 @@ In this work, a 2 level voltage-source inverter topology is used. Assuming a con
 	    	\draw (0,0) node[spdt,xscale=-1,yscale=-1,anchor=in] (Swb) {};
 	    	\draw (-2,-2) node[spdt,xscale=-1,yscale=-1,anchor=in] (Swc) {};
 		% Supply
-		\draw (-4,3) to[open,o-o,v=$V_{DC}$] (-4,-3);
+		\draw (-4,3) to[open,o-o,v=$V_{dc}$] (-4,-3);
 		\draw (-4,3) to[short,o-] (0.8,3);
 		\draw (-4,-3) to[short,o-] (0.8,-3);
 		% Pull-up
@@ -267,211 +270,107 @@ PWM is based on averaging. Even though the switching signal itself is not a perf
 
 
 
-\section{Latex Renders (sort out later)}
-
-\begin{algorithm}
-\caption{SVPWM: Generate inverter switching signal using space-vector modulation}
-\begin{algorithmic}[1]
-\REQUIRE $v_{dq}^* , \theta_{elec}$ \COMMENT{Input: Desired output voltage in dq-frame and current motor angle}
-\ENSURE $duty\_cycle = [T_a; T_b; T_c]$ \COMMENT{Output: On-time for phase voltages in abc-frame}
-\STATE $v_{\alpha \beta}^* \gets park\_to\_clarke(v_{dq}^*, \theta_{elec})$
-% Sector 1
-\IF{$0 \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < \frac{\pi}{3}$ \COMMENT{Hexagon sector 1}}
-    \STATE $t_1 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})+\frac{\pi}{6})$
-    \STATE $t_3 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{\pi}{2})$
-    \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_1 - t_3)$
-    \RETURN $duty\_cycle = [t_1+t_3+t_7; t_3+t_7; t_7]$
-% Sector 2
-\ELSIF{$\frac{\pi}{3} \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < \frac{2\pi}{3}$ \COMMENT{Hexagon sector 2}}
-    \STATE $t_3 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{\pi}{6})$
-    \STATE $t_2 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{5\pi}{6})$
-    \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_3 - t_2)$
-    \RETURN $duty\_cycle = [t_3+t_7; t_3+t_2+t_7; t_7]$
-% Sector 3
-\ELSIF{$\frac{2\pi}{3} \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < \pi$ \COMMENT{Hexagon sector 3}}
-    \STATE $t_2 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{\pi}{2})$
-    \STATE $t_6 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{7\pi}{6})$
-    \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_2 - t_6)$
-    \RETURN $duty\_cycle = [t_7; t_2+t_6+t_7; t_6+t_7]$
-% Sector 4
-\ELSIF{$-\pi \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < -\frac{2\pi}{3}$ \COMMENT{Hexagon sector 4}}
-    \STATE $t_6 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{5\pi}{6})$
-    \STATE $t_4 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{3\pi}{2})$
-    \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_6 - t_4)$
-    \RETURN $duty\_cycle = [t_7; t_6+t_7; t_6+t_4+t_7]$
-% Sector 5
-\ELSIF{$-\frac{2\pi}{3} \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < -\frac{\pi}{3}$ \COMMENT{Hexagon sector 5}}
-    \STATE $t_4 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{7\pi}{6})$
-    \STATE $t_5 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{11\pi}{6})$
-    \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_4 - t_5)$
-    \RETURN $duty\_cycle = [t_5+t_7; t_7; t_4+t_5+t_7]$
-% Sector 6
-\ELSIF{$-\frac{\pi}{3} \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < 0$ \COMMENT{Hexagon sector 6}}
-    \STATE $t_5 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{3\pi}{2})$
-    \STATE $t_1 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{\pi}{6})$
-    \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_5 - t_1)$
-    \RETURN $duty\_cycle = [t_5+t_1+t_7; t_7; t_5+t_7]$
-\ELSE
-	\STATE $print(\text{ERROR: reference arg out of range})$
-\ENDIF
-\end{algorithmic}
-\end{algorithm}
-
-\begin{tikzpicture}
-    % Define the hexagon vertices
-    \coordinate (V1) at (0:3);         % V1
-    \coordinate (V3) at (60:3);       % V3
-    \coordinate (V2) at (120:3);     % V2
-    \coordinate (V6) at (180:3);     % V6
-    \coordinate (V4) at (240:3);     % V4
-    \coordinate (V5) at (300:3);     % V5
-
-    % Draw the hexagon
-    \draw[thick] (V1) -- (V3) -- (V2) -- (V6) -- (V4) -- (V5) -- cycle;
-    
-    % Draw alpha-beta-frame
-    \draw[->, >=triangle 60, thick, gray] (0,0) -- (1,0) node[below] {\(\alpha\)};
-    \draw[->, >=triangle 60, thick, gray] (0,0) -- (0,1) node[left] {\(\beta\)};
-    
-    % Draw space vectors
-    \draw[->, >=triangle 60] (0,0) -- (V1);
-    \draw[->, >=triangle 60] (0,0) -- (V2);
-    \draw[->, >=triangle 60] (0,0) -- (V3);
-    \draw[->, >=triangle 60] (0,0) -- (V4);
-    \draw[->, >=triangle 60] (0,0) -- (V5);
-    \draw[->, >=triangle 60] (0,0) -- (V6);
-
-    % Label vertices
-    \node[above right] at (V1) {$V_1$};
-    \node[below right] at (V1) {001};
-    
-    \node[above left] at (V3) {$V_3$};
-    \node[above right] at (V3) {011};
-    
-    \node[above left] at (V2) {$V_2$};
-    \node[above right] at (V2) {010};
-    
-    \node[above left] at (V6) {$V_6$};
-    \node[below left] at (V6) {110};
-    
-    \node[below left] at (V4) {$V_4$};
-    \node[below right] at (V4) {100};
-    
-    \node[below left] at (V5) {$V_5$};
-    \node[below right] at (V5) {101};
-
-    % Draw the reference vector and its components
-    \coordinate (Vref) at (45:2);
-    \draw[->, thick, >=triangle 60] (0,0) -- (Vref) node[pos=1, right] {$v_{dq}^*$};
-    \draw[->, thick, >=triangle 60] (0,0) -- (0.598,0);
-    \draw[dashed] (0.598,0) -- (Vref);
-    \draw[->, thick, >=triangle 60] (0,0) -- (0.816,1.414);
-    \draw[dashed] (0.816,1.414) -- (Vref);
-
-\end{tikzpicture}
-
-
 
 
 % Old text from template ================
 
-\section{Problem Description}
-
-Any new section should start with a brief introduction of the section, before a new subsection starts. Here, you could give a brief introduction (a few sentences) about your general modeling approach, e.g.: “In the following, a mathematical model of the kite is derived. Based on Newton's mechanics, the dynamic equations and equations for each force component are given.” The title of this section can also be changed e.g.\ to “System Description” or “Model Equations” or similar.
-
-\subsection{Dynamic Equations}
-
-Newton's mechanics and the following assumptions are implied:
-%\Assumption{All speeds are below the speed of light, i.e.\ $v \ll \c{c}$ where $v$ is a speed (e.g.\ the speed of the kite) and $\c{c}$ is the speed of light.}
-\Assumption{The kite is assumed as point mass with mass $m_\t{k}$.}
-\Assumption{The flat earth is assumed as inertial (unaccelerated), cartesian reference frame, in which the kite's position is described by position vector $\v{r}_\t{k}^\t{i}$.}
-\Assumption{\dots}
-For describing your model, highlight important assumptions with which the real world is abstracted in math. Thereby, it becomes clearer for which cases the model (and controller) is valid, or which limitations must be implied. You may use such assumption boxes in the text as you develop your model/controller step-by-step, or you list all implied assumptions at the beginning of the problem description.
-
-\dots\ text \dots
-
-\subsection{Gravitational Force}
-
-Text, math, assumptions, etc.
-
-\subsection{Further Subsections \dots}
-
-Text, math, assumptions, etc.
-
-\subsection{Control Problem Formulation}
-
-Now you have transformed the real world into a simplified (based on assumptions) mathematical model. In the last subsection of the problem description, you could explicitly state the control problem you are trying to solve, e.g.: “The control problem can be formulated as follows: Find a controller, that stabilizes the system~(x)--(y), i.e.\ all eigenvalues of the closed loop system have negative real parts,
-\begin{align}
-	\forall i \in [1, n]: \Re\{\lambda_i\} < 0,
-\end{align}
-where $\lambda_i$ is an eigenvalue.”
-
-
-\section{Proposed Solution}
-
-In this section, you describe your proposed solution. The title can also be changed to “Control Design” or “Design of a Control Method” or similar. Here you can also proof the stability, or formulate a theorem and push its proof to the appendix. Several subsections may be used.
-
-
-\section{Implementation and Results}
-
-Briefly describe how you verified your solution, e.g.\ describe the employed simulation software or the built demonstrator. State relevant parameters in a table, as in Tab.~\ref{SimulationParameters}. Note also the correct use of indices of variables to be non-italic.
-
-\begin{table}[h!]
-		\setlength{\tabcolsep}{1pt}
-		\centering
-		\caption{Relevant Simulation Parameters.}
-		\label{SimulationParameters}
-		\begin{tabular}{lrl}
-				\\\hline
-								\textbf{Parameter}
-						&
-								\multicolumn{2}{l}{\textbf{Symbol \& Value}}
-				\\\hline
-								tether voltage
-						&
-								$U_\t{te}$
-						&
-								$= \unit[8]{kV}$
-				\\
-								tether current
-						&
-								$I_\t{te}$
-						&
-								$= \unit[100]{A}$
-				\\
-								controller parameters \,
-						&
-								$(K_\t{P}, K_\t{I})$
-						&
-								$= \big(\unit[-0.5]{A/V}, \unit[-3.5]{A/(Vs)}\big)$
-				\\\hline
-		\end{tabular}
-\end{table}
-
-Show and describe relevant simulated or measured data to give proof of the validity of the assumptions and proposed solution. Use matlab2tikz (\url{https://github.com/matlab2tikz/matlab2tikz}) for high quality plots as in Fig.~\ref{Matlab2TikzExample.tikz}. Note that the legend is placed in the caption as an elegant way to avoid a legend box on top of the plotted data or to avoid repetitions (e.g.\ blue is always phase $\alpha$). Use appropriate axis scalings and dimensions, and keep them consistent if you compare different results. Note also that only the last plot has labels on the x-axis. Have a look into the Matlab script \texttt{Matlab2TikzExample.m} with which the figure was generated.
-
-\begin{figure}[h!]
-    \centering
-	  %\setlength\figureheight{4cm}
-	  %\setlength\figurewidth{7cm}
-	\input{Chapter_2/Graphics/Matlab2TikzExample.tikz}
-    \caption{Measurement results: From top to bottom, voltage $u_{\{\cdot\}}$ and current $i_{\{\cdot\}}$ of the machine, with blue line for phase $\alpha$ and red line for phase $\beta$.}
-    \label{Matlab2TikzExample.tikz}
-\end{figure}
-
-
-
-
-\section{Discussion}
-
-Results can be discussed and interpreted already in the results section. However, you can also just present the results there, and discuss and interpret them a special discussion section. Here you can also compare two possible variants of your controller or give a more thorough comparison of your approach to an earlier published approach.
-
-
-
-
-
-\section{Conclusions and Outlook}
-
-Every paper ends with the section “Conclusion(s)” or “Conclusion(s) and Outlook”. Briefly summarized your work including motivation and general problem, your proposed approach and a summary of important/relevant results. The latter can have qualitative and quantitative statements, e.g.\ “The system showed stable behavior in experiments. An efficiency of up to $\unit[x]{\%}$ was achieved.” You may also give a short outlook on possible further steps or plans. However, the outlook should be relatively short---your work should be considered as finished.
+%\section{Problem Description}
+%
+%Any new section should start with a brief introduction of the section, before a new subsection starts. Here, you could give a brief introduction (a few sentences) about your general modeling approach, e.g.: “In the following, a mathematical model of the kite is derived. Based on Newton's mechanics, the dynamic equations and equations for each force component are given.” The title of this section can also be changed e.g.\ to “System Description” or “Model Equations” or similar.
+%
+%\subsection{Dynamic Equations}
+%
+%Newton's mechanics and the following assumptions are implied:
+%%\Assumption{All speeds are below the speed of light, i.e.\ $v \ll \c{c}$ where $v$ is a speed (e.g.\ the speed of the kite) and $\c{c}$ is the speed of light.}
+%\Assumption{The kite is assumed as point mass with mass $m_\t{k}$.}
+%\Assumption{The flat earth is assumed as inertial (unaccelerated), cartesian reference frame, in which the kite's position is described by position vector $\v{r}_\t{k}^\t{i}$.}
+%\Assumption{\dots}
+%For describing your model, highlight important assumptions with which the real world is abstracted in math. Thereby, it becomes clearer for which cases the model (and controller) is valid, or which limitations must be implied. You may use such assumption boxes in the text as you develop your model/controller step-by-step, or you list all implied assumptions at the beginning of the problem description.
+%
+%\dots\ text \dots
+%
+%\subsection{Gravitational Force}
+%
+%Text, math, assumptions, etc.
+%
+%\subsection{Further Subsections \dots}
+%
+%Text, math, assumptions, etc.
+%
+%\subsection{Control Problem Formulation}
+%
+%Now you have transformed the real world into a simplified (based on assumptions) mathematical model. In the last subsection of the problem description, you could explicitly state the control problem you are trying to solve, e.g.: “The control problem can be formulated as follows: Find a controller, that stabilizes the system~(x)--(y), i.e.\ all eigenvalues of the closed loop system have negative real parts,
+%\begin{align}
+%	\forall i \in [1, n]: \Re\{\lambda_i\} < 0,
+%\end{align}
+%where $\lambda_i$ is an eigenvalue.”
+%
+%
+%\section{Proposed Solution}
+%
+%In this section, you describe your proposed solution. The title can also be changed to “Control Design” or “Design of a Control Method” or similar. Here you can also proof the stability, or formulate a theorem and push its proof to the appendix. Several subsections may be used.
+%
+%
+%\section{Implementation and Results}
+%
+%Briefly describe how you verified your solution, e.g.\ describe the employed simulation software or the built demonstrator. State relevant parameters in a table, as in Tab.~\ref{SimulationParameters}. Note also the correct use of indices of variables to be non-italic.
+%
+%\begin{table}[h!]
+%		\setlength{\tabcolsep}{1pt}
+%		\centering
+%		\caption{Relevant Simulation Parameters.}
+%		\label{SimulationParameters}
+%		\begin{tabular}{lrl}
+%				\\\hline
+%								\textbf{Parameter}
+%						&
+%								\multicolumn{2}{l}{\textbf{Symbol \& Value}}
+%				\\\hline
+%								tether voltage
+%						&
+%								$U_\t{te}$
+%						&
+%								$= \unit[8]{kV}$
+%				\\
+%								tether current
+%						&
+%								$I_\t{te}$
+%						&
+%								$= \unit[100]{A}$
+%				\\
+%								controller parameters \,
+%						&
+%								$(K_\t{P}, K_\t{I})$
+%						&
+%								$= \big(\unit[-0.5]{A/V}, \unit[-3.5]{A/(Vs)}\big)$
+%				\\\hline
+%		\end{tabular}
+%\end{table}
+%
+%Show and describe relevant simulated or measured data to give proof of the validity of the assumptions and proposed solution. Use matlab2tikz (\url{https://github.com/matlab2tikz/matlab2tikz}) for high quality plots as in Fig.~\ref{Matlab2TikzExample.tikz}. Note that the legend is placed in the caption as an elegant way to avoid a legend box on top of the plotted data or to avoid repetitions (e.g.\ blue is always phase $\alpha$). Use appropriate axis scalings and dimensions, and keep them consistent if you compare different results. Note also that only the last plot has labels on the x-axis. Have a look into the Matlab script \texttt{Matlab2TikzExample.m} with which the figure was generated.
+%
+%\begin{figure}[h!]
+%    \centering
+%	  %\setlength\figureheight{4cm}
+%	  %\setlength\figurewidth{7cm}
+%	\input{Chapter_2/Graphics/Matlab2TikzExample.tikz}
+%    \caption{Measurement results: From top to bottom, voltage $u_{\{\cdot\}}$ and current $i_{\{\cdot\}}$ of the machine, with blue line for phase $\alpha$ and red line for phase $\beta$.}
+%    \label{Matlab2TikzExample.tikz}
+%\end{figure}
+%
+%
+%
+%
+%\section{Discussion}
+%
+%Results can be discussed and interpreted already in the results section. However, you can also just present the results there, and discuss and interpret them a special discussion section. Here you can also compare two possible variants of your controller or give a more thorough comparison of your approach to an earlier published approach.
+%
+%
+%
+%
+%
+%\section{Conclusions and Outlook}
+%
+%Every paper ends with the section “Conclusion(s)” or “Conclusion(s) and Outlook”. Briefly summarized your work including motivation and general problem, your proposed approach and a summary of important/relevant results. The latter can have qualitative and quantitative statements, e.g.\ “The system showed stable behavior in experiments. An efficiency of up to $\unit[x]{\%}$ was achieved.” You may also give a short outlook on possible further steps or plans. However, the outlook should be relatively short---your work should be considered as finished.
 
 \cleardoublepage

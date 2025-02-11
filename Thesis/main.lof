@@ -7,15 +7,15 @@
 \contentsline {figure}{\numberline {2.2}{\ignorespaces Phasor diagram representation of the Park transformation {\cite {noauthor_park_nodate}}\relax }}{7}{figure.caption.9}%
 \contentsline {figure}{\numberline {2.3}{\ignorespaces Circuit diagram of a 2 level voltage-source inverter\relax }}{7}{figure.caption.10}%
 \contentsline {figure}{\numberline {2.4}{\ignorespaces Sine triangle pulse-width modulation\relax }}{8}{figure.caption.11}%
-\contentsline {figure}{\numberline {2.5}{\ignorespaces Measurement results: From top to bottom, voltage $u_{\{\cdot \}}$ and current $i_{\{\cdot \}}$ of the machine, with blue line for phase $\alpha $ and red line for phase $\beta $.\relax }}{12}{figure.caption.13}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Cascaded control structure of FOC in the Simulink model\relax }}{14}{figure.caption.14}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Current control loop block diagram\relax }}{15}{figure.caption.15}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Current control with saturation\relax }}{16}{figure.caption.16}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Current controller in the Simulink model\relax }}{17}{figure.caption.17}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces Speed control loop block diagram\relax }}{18}{figure.caption.18}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Speed controller in the Simulink model\relax }}{18}{figure.caption.19}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Space-vector hexagon\relax }}{19}{figure.3.7}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Cascaded control structure of FOC in the Simulink model\relax }}{10}{figure.caption.12}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Current control loop block diagram\relax }}{11}{figure.caption.13}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Current control with saturation\relax }}{12}{figure.caption.14}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Current controller in the Simulink model\relax }}{13}{figure.caption.15}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Speed control loop block diagram\relax }}{14}{figure.caption.16}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Speed controller in the Simulink model\relax }}{14}{figure.caption.17}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Space-vector hexagon\relax }}{15}{figure.3.7}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Centre-aligned PWM pattern for the first SVPWM sector (between $V_1$ and $V_3$) {\cite {holmes_pulse_2003}}\relax }}{16}{figure.caption.18}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

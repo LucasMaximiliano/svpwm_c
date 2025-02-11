@@ -214,7 +214,12 @@ Again, just like in the current control loop, because of the non-linearity gener
 \section{Space-vector pulse-width modulation (SVPWM)}
 The SVPWM approach differs from standard PWM by processing the voltage reference as a phasor in the $\alpha \beta$-frame, instead of each separate phase in the abc-frame. This method has advantages such as less harmonic content and switching losses, which in turn lead to less torque fluctuations and heating of the machine. Due to third harmonic injection, it is also possible to achieve higher voltages at the inverter output than with standard PWM.
 
-Recall the binary notation used to describe the states of the switches in a 2 level voltage-source inverter, presented in section \ref{sec:power-electronics}. Using said notation, all possible states of the entire inverter can be represented as in the following table. Transforming these states from the abc- to the $\alpha \beta$-frame using the Clarke transformation presented in section \ref{sec:clarke} and connecting the tip of the resulting space-vectors creates the so called space-vector hexagon shown below.
+
+
+
+
+\subsection{SVPWM algorithm}
+Recall the binary notation used to describe the states of the switches in a 2 level voltage-source inverter, presented in section \ref{sec:power-electronics}. Using this notation, all possible states of the entire inverter can be represented as in the following table. Transforming these states from the abc- to the $\alpha \beta$-frame using the Clarke transformation presented in section \ref{sec:clarke} and connecting the tip of the resulting space-vectors creates the so called space-vector hexagon shown below.
 
 \vspace{0.5cm}
 
@@ -238,6 +243,7 @@ Recall the binary notation used to describe the states of the switches in a 2 le
 	\centering
 	\begin{tikzpicture}
     		% Define the hexagon vertices
+		\coordinate (V0) at (0:0);	      % V0
     		\coordinate (V1) at (0:3);         % V1
     		\coordinate (V3) at (60:3);       % V3
     		\coordinate (V2) at (120:3);     % V2
@@ -259,6 +265,11 @@ Recall the binary notation used to describe the states of the switches in a 2 le
     		\draw[->, >=triangle 60] (0,0) -- (V4);
     		\draw[->, >=triangle 60] (0,0) -- (V5);
     		\draw[->, >=triangle 60] (0,0) -- (V6);
+		
+		% Draw space vector magnitude @ V6
+		% Draw brace under V6 with label
+		\draw[decorate,decoration={brace,mirror,amplitude=6pt}] ([yshift=-2pt]V6) -- ([yshift=-2pt]V0) node[midway, below=5pt] {$\frac{2}{3} V_{dc}$};
+
 
     		% Label vertices
     		\node[above right] at (V1) {$V_1$};
@@ -281,7 +292,7 @@ Recall the binary notation used to describe the states of the switches in a 2 le
 
     		% Draw the reference vector and its components
     		\coordinate (Vref) at (45:2);
-    		\draw[->, thick, >=triangle 60] (0,0) -- (Vref) node[pos=1, right] {$v_{dq}^*$};
+    		\draw[->, thick, >=triangle 60] (0,0) -- (Vref) node[pos=1, right] {$v_{\alpha \beta}^*$};
     		\draw[->, thick, >=triangle 60] (0,0) -- (0.598,0);
     		\draw[dashed] (0.598,0) -- (Vref);
     		\draw[->, thick, >=triangle 60] (0,0) -- (0.816,1.414);
@@ -294,13 +305,131 @@ Recall the binary notation used to describe the states of the switches in a 2 le
 
 Notice how the special cases $V_0$ and $V_7$ are not part of the hexagon: Both configurations i.e., connecting all phases to the negative DC-link potential and connecting all phases to the positive DC-link potential, respectively, generate a zero vector at the origin of the $\alpha \beta$-frame.
 
+In order to represent an arbitrary voltage reference $v_{\alpha \beta}^*$ using the available space vectors  $\{V_0,V_1,...,V_7\}$, an average is built between neighbouring inverter configurations. In case of centre-aligned PWM it is only needed to analyse half of the PWM period $T_{PWM}$ due to the symmetry of the switching signal, as shown in \cref{fig:centre-aligned-pwm}. By adjusting the on-times $T_{ON,i}=2t_i,i\in\{0,1,...,7\}$ it is possible to scale the space vectors so that the desired voltage is achieved.
+
+\begin{equation}
+	v_{\alpha \beta}^*=\frac{t_1}{T_{PWM}/2}V_1+\frac{t_3}{T_{PWM}/2}V_3
+\end{equation}
+
+There are many subsets of $\{V_0,V_1,...,V_7\}$ that could serve as a basis in the $\alpha \beta$-plane to generate the voltage reference $v_{\alpha \beta}^*$. However, toggling between the space vectors that delimit the hexagon sector where $v_{\alpha \beta}^*$ lies has the advantage of minimising switching. This is the cause of many SVPWM benefits listed at the start of the section. Neighbouring inverter configurations in the hexagon only have to change the state of a single switch to go from one configuration to the other.
+
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}
+		% Labels for voltage levels
+		\foreach \i in {3.5,0.5,-2.5} \draw (0.1,\i) -- (-0.1,\i) node[left] {$V_{dc}$};
+		\foreach \i in {2.5,-0.5,-3.5} \draw (0.1,\i) -- (-0.1,\i) node[left] {$-V_{dc}$};
+		
+		% Dashed lines
+		\draw[dashed] (0,-3.5) to (0,-4.5);
+		\draw[dashed] (1,3.5) to (1,-4.5);
+		\draw[dashed] (3,0.5) to (3,-4.5);
+		\draw[dashed] (5,-2.5) to (5,-4.5);
+		\draw[dashed] (6,3.5) to (6,-4.5);
+		\draw[dashed] (12,3) to (12,-4.5);
+		
+		% On-times
+		\draw[<->, >=triangle 60] (0,-4) -- (1,-4) node[midway,fill=white,inner sep=2pt] {$t_0$};
+		\draw[<->, >=triangle 60] (1,-4) -- (3,-4) node[midway,fill=white,inner sep=2pt] {$t_1$};
+		\draw[<->, >=triangle 60] (3,-4) -- (5,-4) node[midway,fill=white,inner sep=2pt] {$t_3$};
+		\draw[<->, >=triangle 60] (5,-4) -- (6,-4) node[midway,fill=white,inner sep=2pt] {$t_7$};
+		
+		% PWM period
+		\draw[<->, >=triangle 60] (0,-4.5) -- (6,-4.5) node[midway,fill=white,inner sep=2pt] {$T_{PWM}/2$};
+		\draw[<->, >=triangle 60] (6,-4.5) -- (12,-4.5) node[midway,fill=white,inner sep=2pt] {$T_{PWM}/2$};
+		
+    		%    Phase a
+		%% Axis
+		\draw[->] (0,3) -- (12.5,3) node[right] {$t$};
+		\draw[->] (0,2) -- (0,4) node[above] {$v_a$};
+    		%% Wave form
+		\draw[thick] (0,2.5) -- (1,2.5) -- (1,3.5) -- (11,3.5) -- (11,2.5) -- (12.5,2.5);
+		
+		% Phase b
+		%% Axis
+		\draw[->] (0,0) -- (12.5,0) node[right] {$t$};
+		\draw[->] (0,-1) -- (0,1) node[above] {$v_b$};
+    		%% Wave form
+		\draw[thick] (0,-0.5) -- (3,-0.5) -- (3,0.5) -- (9,0.5) -- (9,-0.5) -- (12.5,-0.5);
+		
+	     	% Phase c
+		%% Axis
+		\draw[->] (0,-3) -- (12.5,-3) node[right] {$t$};
+		\draw[->] (0,-4) -- (0,-2) node[above] {$v_c$};
+    		%% Wave form
+		\draw[thick] (0,-3.5) -- (5,-3.5) -- (5,-2.5) -- (7,-2.5) -- (7,-3.5) -- (12.5,-3.5);
+
+		
+	\end{tikzpicture}
+	\caption{Centre-aligned PWM pattern for the first SVPWM sector (between $V_1$ and $V_3$) \protect{\cite{holmes_pulse_2003}}}
+	\label{fig:centre-aligned-pwm}
+\end{figure}
+
+% Divide on-time for zero vectors equally and keep the "only one switch changes state" condition (so start with 0 and finish with 7)
+
+% Derivation of space vector on-times
+
+% Calculate phase on-times
+
+% Generate reference for sine-triangle
+
+% Third harmonic injection
 
 
-% When talking about space vectors (hexagon), show that neighbouring vectors only change one switch state --> cause of most benefits
+
+\subsection{SVPWM in C}
 
 
 
 
+
+\begin{algorithm}
+\caption{SVPWM: Generate inverter switching signal using space-vector modulation}
+\begin{algorithmic}[1]
+\REQUIRE $v_{dq}^* , \theta_{elec}$ \COMMENT{Input: Desired output voltage in dq-frame and current motor angle}
+\ENSURE $duty\_cycle = [T_a; T_b; T_c]$ \COMMENT{Output: On-time for phase voltages in abc-frame}
+\STATE $v_{\alpha \beta}^* \gets park\_to\_clarke(v_{dq}^*, \theta_{elec})$
+% Sector 1
+\IF{$0 \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < \frac{\pi}{3}$ \COMMENT{Hexagon sector 1}}
+    \STATE $t_1 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})+\frac{\pi}{6})$
+    \STATE $t_3 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{\pi}{2})$
+    \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_1 - t_3)$
+    \RETURN $duty\_cycle = [t_1+t_3+t_7; t_3+t_7; t_7]$
+% Sector 2
+\ELSIF{$\frac{\pi}{3} \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < \frac{2\pi}{3}$ \COMMENT{Hexagon sector 2}}
+    \STATE $t_3 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{\pi}{6})$
+    \STATE $t_2 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{5\pi}{6})$
+    \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_3 - t_2)$
+    \RETURN $duty\_cycle = [t_3+t_7; t_3+t_2+t_7; t_7]$
+% Sector 3
+\ELSIF{$\frac{2\pi}{3} \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < \pi$ \COMMENT{Hexagon sector 3}}
+    \STATE $t_2 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{\pi}{2})$
+    \STATE $t_6 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{7\pi}{6})$
+    \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_2 - t_6)$
+    \RETURN $duty\_cycle = [t_7; t_2+t_6+t_7; t_6+t_7]$
+% Sector 4
+\ELSIF{$-\pi \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < -\frac{2\pi}{3}$ \COMMENT{Hexagon sector 4}}
+    \STATE $t_6 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{5\pi}{6})$
+    \STATE $t_4 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{3\pi}{2})$
+    \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_6 - t_4)$
+    \RETURN $duty\_cycle = [t_7; t_6+t_7; t_6+t_4+t_7]$
+% Sector 5
+\ELSIF{$-\frac{2\pi}{3} \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < -\frac{\pi}{3}$ \COMMENT{Hexagon sector 5}}
+    \STATE $t_4 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{7\pi}{6})$
+    \STATE $t_5 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{11\pi}{6})$
+    \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_4 - t_5)$
+    \RETURN $duty\_cycle = [t_5+t_7; t_7; t_4+t_5+t_7]$
+% Sector 6
+\ELSIF{$-\frac{\pi}{3} \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < 0$ \COMMENT{Hexagon sector 6}}
+    \STATE $t_5 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{3\pi}{2})$
+    \STATE $t_1 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{\pi}{6})$
+    \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_5 - t_1)$
+    \RETURN $duty\_cycle = [t_5+t_1+t_7; t_7; t_5+t_7]$
+\ELSE
+	\STATE $print(\text{ERROR: reference arg out of range})$
+\ENDIF
+\end{algorithmic}
+\end{algorithm}
 
 
 
