@@ -58,6 +58,16 @@
 
 \usepackage{cleveref} % Required for adding fig. keyword to figure references
 \usepackage{caption} % Required for adding tables and figures to their lists when using them with minipage
+\usepackage{multirow} % Required for merging tabular rows
+\usepackage[math]{cellspace} % Required for adding padding inside tabular cells
+	\cellspacetoplimit 4pt
+	\cellspacebottomlimit 4pt
+\usepackage{extpfeil} % Required for adding text above \Rightarrow
+\usepackage{etoolbox} % Required for labelling bmatrix rows and cols
+\let\bbordermatrix\bordermatrix
+\patchcmd{\bbordermatrix}{8.75}{4.75}{}{}
+\patchcmd{\bbordermatrix}{\left(}{\left[}{}{}
+\patchcmd{\bbordermatrix}{\right)}{\right]}{}{}
 
 %% TUM color package %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
