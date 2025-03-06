@@ -61,4 +61,12 @@ D.~G. Holmes and T.~A. Lipo, \emph{\BIBforeignlanguage{en}{Pulse {Width}
   \url{http://ieeexplore.ieee.org/xpl/bkabstractplus.jsp?bkn=5264450}
 \BIBentrySTDinterwordspacing
 
+\bibitem{holtz_pulsewidth_1994}
+\BIBentryALTinterwordspacing
+J.~Holtz, ``\BIBforeignlanguage{en}{Pulsewidth modulation for electronic power
+  conversion},'' \emph{\BIBforeignlanguage{en}{Proceedings of the IEEE}},
+  vol.~82, no.~8, pp. 1194--1214, Aug. 1994. [Online]. Available:
+  \url{http://ieeexplore.ieee.org/document/301684/}
+\BIBentrySTDinterwordspacing
+
 \end{thebibliography}

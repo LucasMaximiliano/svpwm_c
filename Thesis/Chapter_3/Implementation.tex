@@ -15,30 +15,14 @@ Most of the simulation is run on the MATLAB Simulink environment. MathWorks' vas
 
 The interface between C code and MATLAB Simulink is established by using the \texttt{legacy\_code} function in MATLAB. This function is specially useful because it automatically creates the S-function necessary for running the C code as a MATLAB Simulink block. The user needs only specify the location of the C files, the desired compiler and linker flags, as well as the function prototype for the generated block.
 
-%\begin{figure}[h]
-%	\centering
-%	\begin{lstlisting}[style=matlabstyle, caption={MATLAB script for running C code as a Simulink block}, label={fig:genSFnc}]
-%specs = legacy_code('initialize');
-%specs.SFunctionName = 'compute_duty_cycle';
-%specs.OutputFcnSpec = 'void compute_duty_cycle(double y1[3], double u1[3], double u2)';
-%specs.SourceFiles = {'main.c', 'svpwm.c'};
-%specs.HeaderFiles = {'config.h', 'svpwm.h'};
-%specs.HostLibFiles = {'libgsl.dylib', 'libgslcblas.dylib'};
-%specs.SrcPaths = {'../../src'};
-%specs.IncPaths = {'../../src', '/opt/homebrew/opt/gsl/include'};
-%specs.LibPaths = {'/opt/homebrew/opt/gsl/lib/'};
-%legacy_code('generate_for_sim', specs, '-lgsl -lgslcblas -lm');
-%	\end{lstlisting}
-%\end{figure}
-
-During the development with C, a minimal unit testing framework was used. All functions have gone through smoke tests and random tests to access and debug their behaviour. The tests were performed by calculating the expected results analytically and then comparing them with the solutions achieved via software. %Should I give more detail on the tests?
+During the development with C, a minimal unit testing framework was used. All functions have gone through smoke tests and random tests to access and debug their behaviour. The tests were performed by calculating the expected results analytically and then comparing them with the solutions achieved via software.
 
 
 
 \section{Controller design}
-The controller selected for simulation is a field-oriented controller (FOC). This controller receives a speed reference as the input and computes the phase voltages needed for the motor to achieve the desired velocity. It is a state feedback controller that requires observations of the motor speed and phase currents.
+The controller selected for simulation is a FOC. This controller receives a speed reference as the input and computes the phase voltages needed for the motor to achieve the desired velocity. It is a state feedback controller that requires observations of the motor speed and phase currents.
 
-The FOC follows a cascaded control architecture consisting of 2 PI controllers: The inner control loop takes care of regulating the phase voltages $u_{sdq0}^* = [u_{sd}^*, u_{sq}^*, 0]^T$ based on a phase current reference $i_{sdq0}^* = [i_{sd}^*, i_{sq}^*, 0]^T$, whereas the outer control loop is responsible for generating the aforementioned phase current reference based on a speed reference $\omega_r^*$.
+The FOC follows a cascaded control architecture consisting of 2 PI controllers: The inner control loop takes care of regulating the phase voltages $\bm{u_{sdq0}}^* = [u_{sd}^*, u_{sq}^*, 0]^T$ based on a phase current reference $\bm{i_{sdq0}}^* = [i_{sd}^*, i_{sq}^*, 0]^T$, whereas the outer control loop is responsible for generating the aforementioned phase current reference based on a speed reference $\omega_r^*$.
 
 \begin{figure}[h]
 	\centering
@@ -88,13 +72,13 @@ With $V_R$ and $T_n$ it is possible to arrive at the controller gains
 
 In order to protect the motor against errors in the control algorithm, the controller output is saturated so it can never generate a reference that surpasses the nominal values of the motor. Given the nominal, line-line voltage of the motor $U_N$, it means that
 \begin{equation}
-	||u_{sdq0}^*|| \leq \frac{\sqrt{2}U_N}{\sqrt{3}}
+	||\bm{u_{sdq0}}^*|| \leq \frac{\sqrt{2}U_N}{\sqrt{3}}
 	\label{eq:saturation}
 \end{equation}
 
 Should the current controller request a higher voltage at the output, then the saturation block scales both d and q components down equally, so as to only affect the magnitude of the voltage vector.
 \begin{equation}
-	u_{sdq0,sat}^*=\frac{\sqrt{2}U_N/\sqrt{3}}{||u_{sdq0}^*||}u_{sdq0}^*
+	\bm{u_{sdq0,sat}}^*=\frac{\sqrt{2}U_N/\sqrt{3}}{||\bm{u_{sdq0}}^*||}\bm{u_{sdq0}}^*
 \end{equation}
 
 \begin{figure}[h]
@@ -122,7 +106,7 @@ Additionally, it is possible to use the motor model to compensate for the electr
 
 The voltage components highlighted can be identified as EMF due to their dependency on the speed of the motor $\omega_{elec}$. By scaling these components down with the inverter gain $K_{inv}$ and adding them to the PI controller output, the correction term $u_{EMF'}$ in \cref{fig:current-loop} can be calculated as
 \begin{equation}
-	u_{EMF'} = 
+	\bm{u_{EMF'}} = 
 	\begin{bmatrix}
 		u_{sd,EMF'} \\
 		u_{sq,EMF'}
@@ -156,7 +140,7 @@ Following the forward path of the control loop in steady-state yields the result
 	\end{bmatrix}
 \end{equation}
 
-The final PI controller with saturation, anti-windup and EMF compensation, is then implemented in Simulink as in \cref{fig:current-controller-simulink}. The light blue section highlights the sub-system inputs. Brown highlights the scopes used during the debugging process and dark blue highlights the actual PI controller. The d- and q-axis currents are controlled independently, but both PI controllers share the same gains $K_P$ and $K_I$. Finally, the yellow section highlights the saturation block.
+The final PI controller with saturation, anti-windup and EMF compensation is then implemented in Simulink as in \cref{fig:current-controller-simulink}. The light blue section highlights the sub-system inputs. Brown highlights the scopes used during the debugging process and dark blue highlights the actual PI controller. The d- and q-axis currents are controlled independently, but both PI controllers share the same gains $K_P$ and $K_I$. Finally, the yellow section highlights the saturation block.
 
 \begin{figure}[h]
 	\centering
@@ -223,14 +207,14 @@ Recall the binary notation used to describe the states of the switches in a 2 le
 	\begin{tabular}{|c|c|c|c|}
 		\cline{2-4}
 		\multicolumn{1}{c|}{ } & \textbf{C} & \textbf{B} & \textbf{A} \\ \hline
-		$\mathbf{V_0}$ & 0 & 0 & 0 \\ \hline
-		$\mathbf{V_1}$ & 0 & 0 & 1 \\ \hline
-		$\mathbf{V_2}$ & 0 & 1 & 0 \\ \hline
-		$\mathbf{V_3}$ & 0 & 1 & 1 \\ \hline
-		$\mathbf{V_4}$ & 1 & 0 & 0 \\ \hline
-		$\mathbf{V_5}$ & 1 & 0 & 1 \\ \hline
-		$\mathbf{V_6}$ & 1 & 1 & 0 \\ \hline
-		$\mathbf{V_7}$ & 1 & 1 & 1 \\ \hline
+		$\bm{V_0}$ & 0 & 0 & 0 \\ \hline
+		$\bm{V_1}$ & 0 & 0 & 1 \\ \hline
+		$\bm{V_2}$ & 0 & 1 & 0 \\ \hline
+		$\bm{V_3}$ & 0 & 1 & 1 \\ \hline
+		$\bm{V_4}$ & 1 & 0 & 0 \\ \hline
+		$\bm{V_5}$ & 1 & 0 & 1 \\ \hline
+		$\bm{V_6}$ & 1 & 1 & 0 \\ \hline
+		$\bm{V_7}$ & 1 & 1 & 1 \\ \hline
 	\end{tabular}
 	\captionof{table}{Inverter configurations}
 	\label{tab:inverter-configs}
@@ -268,27 +252,27 @@ Recall the binary notation used to describe the states of the switches in a 2 le
 
 
     		% Label vertices
-    		\node[above right] at (V1) {$V_1$};
+    		\node[above right] at (V1) {$\bm{V_1}$};
     		\node[below right] at (V1) {001};
     
-    		\node[above left] at (V3) {$V_3$};
+    		\node[above left] at (V3) {$\bm{V_3}$};
     		\node[above right] at (V3) {011};
     
-    		\node[above left] at (V2) {$V_2$};
+    		\node[above left] at (V2) {$\bm{V_2}$};
     		\node[above right] at (V2) {010};
     
-    		\node[above left] at (V6) {$V_6$};
+    		\node[above left] at (V6) {$\bm{V_6}$};
     		\node[below left] at (V6) {110};
     
-    		\node[below left] at (V4) {$V_4$};
+    		\node[below left] at (V4) {$\bm{V_4}$};
     		\node[below right] at (V4) {100};
     
-    		\node[below left] at (V5) {$V_5$};
+    		\node[below left] at (V5) {$\bm{V_5}$};
     		\node[below right] at (V5) {101};
 
     		% Draw the reference vector and its components
     		\coordinate (Vref) at (45:2);
-    		\draw[->, thick, >=triangle 60] (0,0) -- (Vref) node[pos=1, right] {$v_{\alpha \beta}^*$};
+    		\draw[->, thick, >=triangle 60] (0,0) -- (Vref) node[pos=1, right] {$\bm{v_{\alpha \beta}}^*$};
     		\draw[->, thick, >=triangle 60] (0,0) -- (0.598,0);
     		\draw[dashed] (0.598,0) -- (Vref);
     		\draw[->, thick, >=triangle 60] (0,0) -- (0.816,1.414);
@@ -299,16 +283,16 @@ Recall the binary notation used to describe the states of the switches in a 2 le
 
 \vspace{0.5cm}
 
-Notice how the special cases $V_0$ and $V_7$ are not part of the hexagon: Both configurations i.e., connecting all phases to the negative DC-link potential and connecting all phases to the positive DC-link potential, respectively, generate a zero vector at the origin of the $\alpha \beta$-frame.
+Notice how the special cases $\bm{V_0}$ and $\bm{V_7}$ are not part of the hexagon: Both configurations i.e., connecting all phases to the negative DC-link potential and connecting all phases to the positive DC-link potential, respectively, generate a zero vector at the origin of the $\alpha \beta$-frame.
 
-In order to represent an arbitrary voltage reference $v_{\alpha \beta}^*$ using the available space vectors  $\{V_0,V_1,...,V_7\}$, an average is built between neighbouring inverter configurations within a PWM cycle. In case of centre-aligned PWM it is only needed to analyse half of the PWM period $T_{PWM}$ due to the symmetry of the switching signal, as shown in \cref{fig:centre-aligned-pwm}. By adjusting the on-times $T_{ON,i}=2t_i,i\in\{0,1,...,7\}$ it is possible to scale the space vectors so that the desired voltage is achieved:
+In order to represent an arbitrary voltage reference $\bm{v_{\alpha \beta}}^*$ using the available space vectors  $\{\bm{V_0},\bm{V_1},...,\bm{V_7}\}$, an average is built between neighbouring inverter configurations within a PWM cycle. In case of centre-aligned PWM it is only needed to analyse half of the PWM period $T_{PWM}$ due to the symmetry of the switching signal, as shown in \cref{fig:centre-aligned-pwm}. By adjusting the on-times $T_{ON,i}=2t_i,i\in\{0,1,...,7\}$ it is possible to scale the space vectors so that the desired voltage is achieved:
 
 \begin{equation}
-	\frac{T_{ON,1}}{T_{PWM}}V_1+\frac{T_{ON,3}}{T_{PWM}}V_3=\frac{t_1}{T_{PWM}/2}V_1+\frac{t_3}{T_{PWM}/2}V_3=v_{\alpha \beta}^*
+	\frac{T_{ON,1}}{T_{PWM}}\bm{V_1}+\frac{T_{ON,3}}{T_{PWM}}\bm{V_3}=\frac{t_1}{T_{PWM}/2}\bm{V_1}+\frac{t_3}{T_{PWM}/2}\bm{V_3}=\bm{v_{\alpha \beta}}^*
 	\label{eq:pwm}
 \end{equation}
 
-There are many subsets of $\{V_0,V_1,...,V_7\}$ that could serve as a basis in the $\alpha \beta$-plane to generate the voltage reference $v_{\alpha \beta}^*$. However, toggling between the space vectors that delimit the hexagon sector where $v_{\alpha \beta}^*$ lies has the advantage of minimising switching. This is the cause of many SVPWM benefits listed at the start of the section. Neighbouring inverter configurations in the hexagon only have to change the state of a single switch to go from one configuration to the other.
+There are many subsets of $\{\bm{V_0},\bm{V_1},...,\bm{V_7}\}$ that could serve as a basis in the $\alpha \beta$-plane to generate the voltage reference $\bm{v_{\alpha \beta}}^*$. However, toggling between the space vectors that delimit the hexagon sector where $\bm{v_{\alpha \beta}}^*$ lies has the advantage of minimising switching. This is the cause of many SVPWM benefits listed at the start of the section. Neighbouring inverter configurations in the hexagon only have to change the state of a single switch to go from one configuration to the other.
 
 \begin{figure}[ht]
 	\centering
@@ -369,7 +353,7 @@ Equation (\ref{eq:pwm}) can be expressed in cartesian form as
 \begin{equation}
 	\Leftrightarrow \Big(t_1\frac{2}{3}V_{dc}+t_3\frac{2}{3}V_{dc} \cos \frac{\pi}{3}\Big)+j\Big(t_3\frac{2}{3}V_{dc}\sin \frac{\pi}{3}\Big)=\Big(V_{ref}\frac{T_{PWM}}{2}\cos \varphi_{ref}\Big)+j\Big(V_{ref}\frac{T_{PWM}}{2}\sin \varphi_{ref}\Big)
 \end{equation}
-where $V_{ref}=||v_{\alpha \beta}^*||$ and $\varphi_{ref}=\arg(v_{\alpha \beta}^*)$. Equating the real and imaginary parts leads to the following
+where $V_{ref}=||\bm{v_{\alpha \beta}}^*||$ and $\varphi_{ref}=\arg(\bm{v_{\alpha \beta}}^*)$. Equating the real and imaginary parts leads to the following
 \begin{equation}
 	\textbf{Imaginary part:} \quad t_3\frac{2}{3}V_{dc}\sin \frac{\pi}{3}=V_{ref}\frac{T_{PWM}}{2}\sin \varphi_{ref}
 \end{equation}
@@ -407,23 +391,23 @@ The same procedure can be repeated for all hexagon sectors \cite{holmes_pulse_20
 		\hline
 		\textbf{Sector} & \textbf{Space-vectors} & \textbf{On-times} \\
 		\hline
-		\multirow{2}{*}{$0 \leq \varphi_{ref} < \frac{\pi}{3}$} & $V_1$ & $t_1=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}+\frac{\pi}{6} \Big)$ \\
-		& $V_3$ & $t_3=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{\pi}{2} \Big)$ \\
+		\multirow{2}{*}{$0 \leq \varphi_{ref} < \frac{\pi}{3}$} & $\bm{V_1}$ & $t_1=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}+\frac{\pi}{6} \Big)$ \\
+		& $\bm{V_3}$ & $t_3=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{\pi}{2} \Big)$ \\
 		\hline
-		\multirow{2}{*}{$\frac{\pi}{3} \leq \varphi_{ref} < \frac{2\pi}{3}$} & $V_3$ & $t_3=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{\pi}{6} \Big)$ \\
-		& $V_2$ & $t_2=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{5\pi}{6} \Big)$ \\
+		\multirow{2}{*}{$\frac{\pi}{3} \leq \varphi_{ref} < \frac{2\pi}{3}$} & $\bm{V_3}$ & $t_3=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{\pi}{6} \Big)$ \\
+		& $\bm{V_2}$ & $t_2=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{5\pi}{6} \Big)$ \\
 		\hline
-		\multirow{2}{*}{$\frac{2\pi}{3} \leq \varphi_{ref} < \pi$} & $V_2$ & $t_2=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{\pi}{2} \Big)$ \\
-		& $V_6$ & $t_6=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{7\pi}{6} \Big)$ \\
+		\multirow{2}{*}{$\frac{2\pi}{3} \leq \varphi_{ref} < \pi$} & $\bm{V_2}$ & $t_2=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{\pi}{2} \Big)$ \\
+		& $\bm{V_6}$ & $t_6=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{7\pi}{6} \Big)$ \\
 		\hline
-		\multirow{2}{*}{$-\pi \leq \varphi_{ref} < -\frac{2\pi}{3}$} & $V_6$ & $t_6=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{5\pi}{6} \Big)$ \\
-		& $V_4$ & $t_4=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{3\pi}{2} \Big)$ \\
+		\multirow{2}{*}{$-\pi \leq \varphi_{ref} < -\frac{2\pi}{3}$} & $\bm{V_6}$ & $t_6=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{5\pi}{6} \Big)$ \\
+		& $\bm{V_4}$ & $t_4=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{3\pi}{2} \Big)$ \\
 		\hline
-		\multirow{2}{*}{$-\frac{2\pi}{3} \leq \varphi_{ref} < -\frac{\pi}{3}$} & $V_4$ & $t_4=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{7\pi}{6} \Big)$ \\
-		& $V_5$ & $t_5=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{11\pi}{6} \Big)$ \\
+		\multirow{2}{*}{$-\frac{2\pi}{3} \leq \varphi_{ref} < -\frac{\pi}{3}$} & $\bm{V_4}$ & $t_4=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{7\pi}{6} \Big)$ \\
+		& $\bm{V_5}$ & $t_5=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{11\pi}{6} \Big)$ \\
 		\hline
-		\multirow{2}{*}{$-\frac{\pi}{3} \leq \varphi_{ref} < 0$} & $V_5$ & $t_5=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{3\pi}{2} \Big)$ \\
-		& $V_1$ & $t_1=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{\pi}{6} \Big)$ \\
+		\multirow{2}{*}{$-\frac{\pi}{3} \leq \varphi_{ref} < 0$} & $\bm{V_5}$ & $t_5=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{3\pi}{2} \Big)$ \\
+		& $\bm{V_1}$ & $t_1=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{\pi}{6} \Big)$ \\
 		\hline
 	\end{tabular}
 	\caption{Space-vector on-times of a 2 level voltage-source inverter}
@@ -438,12 +422,7 @@ Finally, the on-times for phases a, b and c can be computed as a linear combinat
 		t_b \\
 		t_c
 	\end{bmatrix} = 
-	%\begin{bmatrix}
-	%	0 & 1 & 0 & 1 & 0 & 1 & 0 & 1 \\
-	%	0 & 0 & 1 & 1 & 0 & 0 & 1 & 1 \\
-	%	0 & 0 & 0 & 0 & 1 & 1 & 1 & 1
-	%\end{bmatrix}
-	\bbordermatrix{ & V_0 & V_1 & V_2 & V_3 & V_4 & V_5 & V_6 & V_7 \cr
+	\bbordermatrix{ & \bm{V_0} & \bm{V_1} & \bm{V_2} & \bm{V_3} & \bm{V_4} & \bm{V_5} & \bm{V_6} & \bm{V_7} \cr
       & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 1 \cr
       & 0 & 0 & 1 & 1 & 0 & 0 & 1 & 1 \cr
       & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1} 
@@ -459,9 +438,9 @@ Finally, the on-times for phases a, b and c can be computed as a linear combinat
 	\end{bmatrix}
 \end{equation} 
 
-In order to create the inverter switching signal, a reference $r_j,j\in\{a,b,c\}$ for comparison with a triangle wave carrier is generated, as depicted in \cref{fig:triangle-comp-svpwm}. Here, unlike the sine-triangle approach mentioned in section \ref{sec:power-electronics}, the reference value is constant and can be obtained as a function of the phase on-time. By defining the desired switching signal as being ON for the specified duration $2t_j$ and OFF otherwise, the crossing point between $r_j$ and the triangle carrier should be at $\frac{T_{PWM}}{2}-t_j$, that is
+In order to create the inverter switching signal, a reference $r_j$ for comparison with a triangle wave carrier is generated from the phase on-times, as depicted in \cref{fig:triangle-comp-svpwm}. Here, unlike the sine-triangle approach mentioned in section \ref{sec:power-electronics}, the reference has a 3rd harmonic component \cite{holtz_pulsewidth_1994}. By defining the desired switching signal as being ON for the specified duration of $2t_j$ and OFF otherwise, the crossing point between $r_j$ and the triangle carrier should be at $\frac{T_{PWM}}{2}-t_j$, that is
 \begin{equation}
-	r_j=-\frac{2}{T_{PWM}/2}\Big(\frac{T_{PWM}}{2}-t_j\Big)+1
+	r_j=\text{tri}\Big(\frac{T_{PWM}}{2}-t_j \Big)=-\frac{2}{T_{PWM}/2}\Big(\frac{T_{PWM}}{2}-t_j\Big)+1
 \end{equation}
 \begin{equation}
 	\Leftrightarrow r_j=\frac{4}{T_{PWM}}t_j-1
@@ -470,7 +449,7 @@ In order to create the inverter switching signal, a reference $r_j,j\in\{a,b,c\}
 \begin{figure}[h]
 \centering
 	\begin{tikzpicture}
-    		% Upper plot: Triangle wave and constant reference
+    		% Upper plot: Triangle wave and 3rd harmonic reference
     		\begin{axis}[
         			width=12cm,
         			height=6cm,
@@ -484,10 +463,43 @@ In order to create the inverter switching signal, a reference $r_j,j\in\{a,b,c\}
         			legend pos=north east,
         			xlabel style={at={(axis description cs:1,0.5)}, anchor=west},
         			ylabel style={at={(axis description cs:0,1)}, anchor=south},
-			xtick = {0.5, 1},
-			xticklabels = {$\frac{T_{PWM}}{2}$, $T_{PWM}$},
-			ytick = {-1, 0.5, 1},
-			yticklabels = {$-1$, $r_j$, $1$},
+    		]
+        			% Triangle wave carrier
+        			\addplot[blue, thick, samples=1000, domain=0:2] {
+            			4*abs(mod(x*10, 1) - 0.5) - 1
+        			};
+	        		\addlegendentry{Triangle Carrier}
+	
+        			% Reference
+        			\addplot[red, thick, samples=500, domain=0:2] {2/3*sqrt(3)*sin(deg(2*pi*x))+(2/3*sqrt(3)-1)*sin(deg(6*pi*x))};
+        			\addlegendentry{Reference}
+			
+			% Fundamental
+        			\addplot[purple, thick, dashed, samples=500, domain=0:2] {2/3*sqrt(3)*sin(deg(2*pi*x))};
+        			\addlegendentry{Fundamental}
+			
+			% 3rd harmonic
+        			\addplot[purple, thick, dotted, samples=500, domain=0:2] {(2/3*sqrt(3)-1)*sin(deg(6*pi*x))};
+        			\addlegendentry{3rd Harmonic}
+    		\end{axis}
+		
+		% Middle plot: Zoom-in on upper plot
+		\begin{axis}[
+        			width=12cm,
+        			height=6cm,
+			at={(0,-6cm)},
+        			xmin=0, xmax=2,
+        			ymin=-1.2, ymax=1.2,
+        			xlabel={Time (s)},
+        			ylabel={Amplitude},
+        			axis lines=middle,
+        			grid=major,
+        			title={\textbf{Carrier and Reference Signal (x10 Zoom-In)}},
+        			legend pos=north east,
+        			xlabel style={at={(axis description cs:1,0.5)}, anchor=west},
+        			ylabel style={at={(axis description cs:0,1)}, anchor=south},
+			xtick = {0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2},
+			xticklabels = {0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.14, 0.16, 0.18, 0.2},
     		]
         			% Triangle wave carrier
         			\addplot[blue, thick, samples=1000, domain=0:2] {
@@ -495,16 +507,17 @@ In order to create the inverter switching signal, a reference $r_j,j\in\{a,b,c\}
         			};
 	        		\addlegendentry{Triangle Carrier}
 	
-        			% Constant reference
-        			\addplot[red, thick, samples=500, domain=0:2] {0.5};
-        			\addlegendentry{Constant Reference}
+        			% Reference
+        			\addplot[red, thick, samples=500, domain=0:2] {2/3*sqrt(3)*sin(deg(2*pi/10*x))+(2/3*sqrt(3)-1)*sin(deg(6*pi/10*x))};
+        			\addlegendentry{Reference}
+			
     		\end{axis}
 
     		% Lower plot: Switching signal
     		\begin{axis}[
         			width=12cm,
         			height=4cm,
-        			at={(0,-1.5cm)},
+        			at={(0,-7.5cm)},
         			anchor=north west,
         			xmin=0, xmax=2,
         			ymin=0, ymax=1.2,
@@ -512,70 +525,69 @@ In order to create the inverter switching signal, a reference $r_j,j\in\{a,b,c\}
         			ylabel={Amplitude},
         			axis lines=middle,
         			grid=major,
-        			title={\textbf{Switching Signal}},
+        			title={\textbf{Switching Signal (x10 Zoom-In)}},
         			xlabel style={at={(axis description cs:1,0.15)}, anchor=west},
         			ylabel style={at={(axis description cs:0,1)}, anchor=south},
-			xtick = {0.125, 0.5, 1},
-			xticklabels = {$\frac{T_{PWM}}{2}-t_j$, $\frac{T_{PWM}}{2}$, $T_{PWM}$},
-			ytick = {1},
-			yticklabels = {1},
+			xtick = {0.2, 1},
+			xticklabels = {$\frac{T_{PWM}}{2}-t_j=0.02$, $T_{PWM}=0.1$},
     		]
         			% Switching signal
         			\addplot[black, thick, samples=1000, domain=0:2] {
-            			(0.5 > 4*abs(mod(x, 1) - 0.5) - 1) ? 1 : 0
+            			(2/3*sqrt(3)*sin(deg(2*pi/10*x))+(2/3*sqrt(3)-1)*sin(deg(6*pi/10*x)) > 4*abs(mod(x, 1) - 0.5) - 1) ? 1 : 0
         			};
     		\end{axis}
 	\end{tikzpicture}
-	\caption{Triangle wave carrier comparison in SVPWM}
+	\caption{Reference function generation in SVPWM}
 	\label{fig:triangle-comp-svpwm}
 \end{figure}
 
-% Third harmonic injection (and how it leads to higher voltages)
+At first glance, the presence of additional harmonic content in the reference signal may seem like an issue, but it is truly a benefit. The maximum available voltage for the output of the inverter is the DC-link voltage. With a pure sine reference e.g., as in sine-triangle PWM, the RMS value of the fundamental waveform at the output can only reach about 85\% of the full DC-link voltage. However, by adding a 3rd harmonic component, it is possible to raise the RMS value by the missing 15\%, despite the resulting reference signal still being limited to the DC-link voltage \cite{holtz_pulsewidth_1994}.
 
 
 
 \subsection{Pseudocode}
+The algorithm described above can be translated into pseudocode as follows. For the concrete implementation in C, please refer to app. \ref{chapter:appendix_source_code}.
 
 \begin{algorithm}[ht]
 \caption{SVPWM: Generate phase on-times using space-vector modulation}
 \begin{algorithmic}[1]
-\REQUIRE $v_{dq}^* , \theta_{elec}$ \COMMENT{Input: Desired output voltage in dq-frame and current motor angle}
-\ENSURE $duty\_cycle = [T_a; T_b; T_c]$ \COMMENT{Output: On-time for phase voltages in abc-frame}
-\STATE $v_{\alpha \beta}^* \gets park\_to\_clarke(v_{dq}^*, \theta_{elec})$
+\REQUIRE $\bm{v_{dq}}^* , \theta_{elec}$ \COMMENT{Input: Desired output voltage in dq-frame and current motor angle}
+\ENSURE $\bm{duty\_cycle} = [T_a; T_b; T_c]$ \COMMENT{Output: On-time for phase voltages in abc-frame}
+\STATE $\bm{v_{\alpha \beta}}^* \gets park\_to\_clarke(\bm{v_{dq}}^*, \theta_{elec})$
 % Sector 1
-\IF{$0 \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < \frac{\pi}{3}$ \COMMENT{Hexagon sector 1}}
-    \STATE $t_1 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})+\frac{\pi}{6})$
-    \STATE $t_3 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{\pi}{2})$
+\IF{$0 \leq \arg(\bm{v_{\alpha \beta}}) \land \arg(\bm{v_{\alpha \beta}}) < \frac{\pi}{3}$ \COMMENT{Hexagon sector 1}}
+    \STATE $t_1 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})+\frac{\pi}{6})$
+    \STATE $t_3 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{\pi}{2})$
     \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_1 - t_3)$
     \RETURN $[t_a; t_b,; t_c] = [t_1+t_3+t_7; t_3+t_7; t_7]$
 % Sector 2
-\ELSIF{$\frac{\pi}{3} \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < \frac{2\pi}{3}$ \COMMENT{Hexagon sector 2}}
-    \STATE $t_3 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{\pi}{6})$
-    \STATE $t_2 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{5\pi}{6})$
+\ELSIF{$\frac{\pi}{3} \leq \arg(\bm{v_{\alpha \beta}}) \land \arg(\bm{v_{\alpha \beta}}) < \frac{2\pi}{3}$ \COMMENT{Hexagon sector 2}}
+    \STATE $t_3 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{\pi}{6})$
+    \STATE $t_2 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{5\pi}{6})$
     \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_3 - t_2)$
     \RETURN $[t_a; t_b; t_c] = [t_3+t_7; t_3+t_2+t_7; t_7]$
 % Sector 3
-\ELSIF{$\frac{2\pi}{3} \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < \pi$ \COMMENT{Hexagon sector 3}}
-    \STATE $t_2 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{\pi}{2})$
-    \STATE $t_6 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{7\pi}{6})$
+\ELSIF{$\frac{2\pi}{3} \leq \arg(\bm{v_{\alpha \beta}}) \land \arg(\bm{v_{\alpha \beta}}) < \pi$ \COMMENT{Hexagon sector 3}}
+    \STATE $t_2 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{\pi}{2})$
+    \STATE $t_6 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{7\pi}{6})$
     \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_2 - t_6)$
     \RETURN $[t_a; t_b; t_c] = [t_7; t_2+t_6+t_7; t_6+t_7]$
 % Sector 4
-\ELSIF{$-\pi \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < -\frac{2\pi}{3}$ \COMMENT{Hexagon sector 4}}
-    \STATE $t_6 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{5\pi}{6})$
-    \STATE $t_4 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{3\pi}{2})$
+\ELSIF{$-\pi \leq \arg(\bm{v_{\alpha \beta}}) \land \arg(\bm{v_{\alpha \beta}}) < -\frac{2\pi}{3}$ \COMMENT{Hexagon sector 4}}
+    \STATE $t_6 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{5\pi}{6})$
+    \STATE $t_4 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{3\pi}{2})$
     \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_6 - t_4)$
     \RETURN $[t_a; t_b; t_c] = [t_7; t_6+t_7; t_6+t_4+t_7]$
 % Sector 5
-\ELSIF{$-\frac{2\pi}{3} \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < -\frac{\pi}{3}$ \COMMENT{Hexagon sector 5}}
-    \STATE $t_4 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{7\pi}{6})$
-    \STATE $t_5 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{11\pi}{6})$
+\ELSIF{$-\frac{2\pi}{3} \leq \arg(\bm{v_{\alpha \beta}}) \land \arg(\bm{v_{\alpha \beta}}) < -\frac{\pi}{3}$ \COMMENT{Hexagon sector 5}}
+    \STATE $t_4 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{7\pi}{6})$
+    \STATE $t_5 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{11\pi}{6})$
     \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_4 - t_5)$
     \RETURN $[t_a; t_b; t_c] = [t_5+t_7; t_7; t_4+t_5+t_7]$
 % Sector 6
-\ELSIF{$-\frac{\pi}{3} \leq \arg(v_{\alpha \beta}) \land \arg(v_{\alpha \beta}) < 0$ \COMMENT{Hexagon sector 6}}
-    \STATE $t_5 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{3\pi}{2})$
-    \STATE $t_1 \gets \sqrt{3} \frac{\|v_{\alpha \beta}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(v_{\alpha \beta})-\frac{\pi}{6})$
+\ELSIF{$-\frac{\pi}{3} \leq \arg(v_{\alpha \beta}) \land \arg(\bm{v_{\alpha \beta}}) < 0$ \COMMENT{Hexagon sector 6}}
+    \STATE $t_5 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{3\pi}{2})$
+    \STATE $t_1 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{\pi}{6})$
     \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_5 - t_1)$
     \RETURN $[t_a; t_b; t_c] = [t_5+t_1+t_7; t_7; t_5+t_7]$
 \ELSE
@@ -584,9 +596,11 @@ In order to create the inverter switching signal, a reference $r_j,j\in\{a,b,c\}
 \end{algorithmic}
 \end{algorithm}
 
-
+% Briefly talk about implementation of the remaining blocks (motor, inverter, filters)
 
 \section{Simulation results}
+
+% Explain all different simulink modes and what they show
 
 
 

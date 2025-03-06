@@ -112,8 +112,8 @@ The Park coordinate transformation can be computed by the following matrix-vecto
 		0
       \end{bmatrix}  = \frac{2}{3}
       \begin{bmatrix}
-      		\sin(\theta) & \sin(\theta -\frac{2\pi}{3}) & \sin(\theta +\frac{2\pi}{3}) \\
-		\cos(\theta) & \cos(\theta -\frac{2\pi}{3}) & \cos(\theta +\frac{2\pi}{3}) \\
+      		\sin(\theta_{elec}) & \sin(\theta_{elec} -\frac{2\pi}{3}) & \sin(\theta_{elec} +\frac{2\pi}{3}) \\
+		\cos(\theta_{elec}) & \cos(\theta_{elec} -\frac{2\pi}{3}) & \cos(\theta_{elec} +\frac{2\pi}{3}) \\
 		\frac{1}{2} & \frac{1}{2} & \frac{1}{2}
       \end{bmatrix}
       \begin{bmatrix}
@@ -130,9 +130,9 @@ The Park coordinate transformation can be computed by the following matrix-vecto
 		c
       \end{bmatrix}  =
       \begin{bmatrix}
-      		\sin(\theta) & \cos(\theta) & 1 \\
-		\sin(\theta -\frac{2\pi}{3}) & \cos(\theta -\frac{2\pi}{3}) & 1 \\
-		\sin(\theta +\frac{2\pi}{3}) & \cos(\theta +\frac{2\pi}{3}) & 1
+      		\sin(\theta_{elec}) & \cos(\theta_{elec}) & 1 \\
+		\sin(\theta_{elec} -\frac{2\pi}{3}) & \cos(\theta_{elec} -\frac{2\pi}{3}) & 1 \\
+		\sin(\theta_{elec} +\frac{2\pi}{3}) & \cos(\theta_{elec} +\frac{2\pi}{3}) & 1
       \end{bmatrix}
       \begin{bmatrix}
       		d \\
@@ -152,7 +152,7 @@ The Park coordinate transformation can be computed by the following matrix-vecto
 
 \vspace{0.5cm}
 
-Here, like in the Clarke transformation above, only 2 coordinates d and q result from the operation. The variable $\theta$ represents the electric angle of the rotor.
+Here, like in the Clarke transformation above, only 2 coordinates d and q result from the operation. The variable $\theta_{elec}$ represents the electrical angle of the rotor.
 
 
 
@@ -202,7 +202,7 @@ In this work, a 2 level voltage-source inverter topology is used. Assuming a con
 
 Each leg of the inverter consists of an ideal switch, meaning that there is no delay or interlock time during a change of state of the switch. Their states are each described by a boolean variable where 1 represents a connection to the positive DC-link potential and 0 represents a connection to the negative DC-link potential. The a, b and c phase voltages are accessed by tapping the output voltage of the switches, hence the labelling of the inverter legs in \cref{fig:inverter-circuit}. 
 
-By controlling when each switch changes state, it is possible to alter the shape of the a, b and c phase voltages in a process called \textbf{modulation}. There are different modulation techniques, such as pulse-width modulation (PWM). It is a prominent choice for many applications.
+By controlling when each switch changes state, it is possible to alter the shape of the a, b and c phase voltages in a process called \textit{modulation}. There are different modulation techniques, such as pulse-width modulation (PWM). It is a prominent choice for many applications.
 
 A common implementation of this method consists of the comparison between a desired sinusoidal voltage reference for each separate phase and a triangle wave carrier signal. The result of this comparison will create a switching signal that is fed directly to the inverter leg: If the sinusoidal reference is bigger than the triangle wave carrier, then the switch state is 1; otherwise it is 0 (see \cref{fig:sine-triangle-pwm}) . 
 

@@ -6,7 +6,7 @@
 
 \section{List of symbols}
 
-\paragraph{General remark:} $\;$ \\
+\paragraph{General remarks:} $\;$ \\
 The following convention was used for variables:
 
 \vspace{2mm}
@@ -23,30 +23,20 @@ In the following the most important symbols are listed which are used within thi
 \vspace{3mm}
 \noindent General symbols:\\
 \begin{tabular}{l l}
-$\bm{x}$ & State vector\\
-$\bm{u}$ & Input vector\\
-$\bm{y}$ & Output vector\\
-$\bm{A}$ & State matrix\\
-$\bm{B}$ & Input matrix\\
-$\bm{C}$ & Output matrix\\
-$\bm{D}$ & Feedthrough matrix\\
 $t$ & Time (continuous)\\
-$k$ & Time (discrete, current sample)\\
 $\frac{\text{d}}{\text{d} t}$ & Time derivation\\
-$T_\text{s}$ & Sampling time\\
-$t_\text{sw}$ & Variable switching time point (VSP)\\
-$\Delta$ & Difference\\
 $J$ & Inertia\\
 \end{tabular}
-\clearpage
 
+\vspace{3mm}
 \noindent General electrical variables:
 
 \begin{tabular}{l l}
 $a$, $b$, $c$ & Phases\\
 $\alpha$, $\beta$ & Equivalent two-phase coordinates\\
+$d$, $q$ & Equivalent two-phase coordinates with rotating frame\\
 $j$ & $\sqrt{-1}$\\
-$v$ & Voltage\\
+$u$, $U$, $v$, $V$ & Voltage\\
 $i$ & Current\\
 $R$ & Resistor\\
 $C$ & Capacitor\\
@@ -54,93 +44,278 @@ $L$ & Inductor\\
 \end{tabular}
 
 \vspace{3mm}
-\noindent Induction machine parameters:
+\noindent Synchronous machine parameters:
 
 \begin{tabular}{l l}
-$\bm{v}_\text{s}$, $\bm{v}_\text{r}$ & Stator and rotor voltage\\
-$\bm{i}_\text{s}$, $\bm{i}_\text{r}$ & Stator and rotor current\\
-$\bm{\psi}_\text{s}$, $\bm{\psi}_\text{r}$ & Stator and rotor flux\\
-$\omega_\text{m}$ & Mechanical machine speed\\
-$\omega_\text{el}$ & Electrical machine speed\\
-$T_\text{m}$ & Mechanical machine torque\\
-$T_\text{l}$ & Mechanical load torque\\
-$P$ & Machine power\\
+$P_{m,N}$ & Nominal, mechanical machine power\\
+$I_N$ & Nominal machine current\\
+$U_N$ & Nominal, line-line machine voltage\\
+$M_N$ & Nominal, mechanical machine torque\\
+$n_N$ & Nominal, mechanical machine speed (RPM)\\
+$f_N$ & Nominal machine frequency\\
+$\bm{u}_s$ & Stator voltage\\
+$\bm{i}_s$ & Stator current\\
+$\psi_{pm}$ & Permanent magnet flux linkage\\
+$\omega_r$ & Mechanical machine speed (rad/s)\\
+$\omega_{elec}$ & Electrical machine speed\\
+$\theta_{elec}$ & Electrical machine angle\\
+$M_M$ & Mechanical machine torque\\
+$M_L$ & Mechanical load torque\\
+$c_w$ & Friction coefficient\\
 $p$ & Number of pole pairs\\
-$R_\text{s}$, $R_\text{r}$ & Stator and rotor resistance\\
-$L_\text{s}$, $L_\text{r}$ & Stator and rotor inductance\\
-$L_\text{m}$ & Mutual inductance\\
+$R_s$ & Stator resistance\\
+$L_s$ & Stator inductance\\
+\end{tabular}
+
+\vspace{3mm}
+\noindent FOC parameters:
+
+\begin{tabular}{l l}
+$G$ & Plant transfer function\\
+$G_K$ & Controller transfer function\\
+$K_{inv}$ & Inverter gain\\
+$K_P$ & Proportional gain\\
+$K_I$ & Integral gain\\
+$T_{inv}$ & Inverter time constant\\
+$T_{g,i}$ & Current filter time constant\\
+$T_{g,\omega}$ & Speed filter time constant\\
+$T_{sub}$ & Current control loop time constant\\
+$u_{EMF}$ & Electromotive force\\
+$u_{EMF}'$ & Electromotive force compensation term\\
 \end{tabular}
 
 \vspace{3mm}
 \noindent Further variables and parameters:
 
 \begin{tabular}{l l}
-$S_{xi}$ & Switch $i$ in phase $x$\\
-$s_{xi}$ & Gating signal for switch $i$ in phase $x$\\
-$j$ & Cost function value\\
-$w$ & Weighting factor\\
-$v_\text{o}$, $i_\text{o}$ & Inverter output voltage and current (UPS)\\
-$v_\text{l}$, $i_\text{l}$ & LC lowpass-filter output voltage and current (UPS)\\
+$V_{dc}$ & DC-link voltage\\
+$T_{PWM}$ & PWM period\\
+$T_{ON}$ & On-time\\
+$V_{ref}$ & Magnitude of SVPWM reference\\
+$\varphi_{ref}$ & Argument of SVPWM reference\\
 \end{tabular}\clearpage
 
 \section{List of abbreviations}
 
 \vspace{2mm}
 \begin{tabular}{l l}
-AC & Alternating Current\\
-AD & Analog to Digital (converter)\\
-CPLD & Complex Programmable Logic Device\\
-CPU & Central Processing Unit\\
-DA & Digital to Analog (converter)\\
 DC & Direct Current\\
-DMTC & Direct Mean Torque Control\\
-DSC & Direct Self Control\\
-DSP & Digital Signal Processor\\
-DTC & Direct Torque Control\\
-EMI & Electromagnetic Interference\\
-FC & Flying Capacitor\\
-FIFO & First In First Out (buffer)\\
+EMF & Electromotive Force\\
 FOC & Field Oriented Control\\
-FPGA & Field Programmable Gate Array\\
-FS & Finite-Set\\
-FS-MPC & Finite-Set Model Predictive Control\\
-GPC & Generalized Predictive Control\\
-HDL & Hardware Description Language\\
-IGBT & Insulated Gate Bipolar Transistor\\
-IM & Induction Machine, Induction Motor\\
-ISA & Industry Standard Architecture (bus)\\
-LCD & Liquid Crystal Display\\
-LP & Linear Program\\
-LTI & Linear Time-Invariant\\
-MILP & Mixed Integer Linear Program\\
-MIQP & Mixed Integer Quadratic Program\\
-MPC & Model Predictive Control\\
-MPDTC & Model Predictive Direct Torque Control\\
-mpLP & Multiparametric Linear Program\\
-mpQP & Multiparametric Quadratic Program\\
-MPT & Multiparametric Toolbox\\
-NP & Neutral Point\\
-NPC & Neutral Point Clamped\\
-PCC & Predictive Current Control\\
-PTC & Predictive Torque Control\\
+GSL & GNU Scientific Library\\
+IT1 & First Order Integrator\\
+MO & Modulus Optimum\\
+PI & Proportional Integral Controller\\
+PMSM & Permanent Magnet Synchronous Machine\\
+PT1 & First Order Time Delay\\
+PT2 & Second Order Time Delay\\
 PWM & Pulse Width Modulation\\
-QP & Quadratic Program\\
-RAM & Random Access Memory\\
-RMS & Root Mean Square\\
-RPM & Revolutions Per Minute\\
-RTAI & Real-Time Application Interface\\
+SI & International System of Units\\
+SO & Symmetrical Optimum\\
+SVPWM & Space Vector Pulse Width Modulation\\
 \end{tabular}
 \clearpage
-\begin{tabular}{l l}
-SI & International System of Units\\
-SVM & Space Vector Modulation\\
-THD & Total Harmonic Distortion\\
-UPS & Uninterruptible Power Supply\\
-VHDL & Very High Speed Integrated Circuit Hardware Description Language\\
-VSP & Variable Switching Point\\
-VSP2CC & Variable Switching Point Predictive Current Control\\
-VSP2TC & Variable Switching Point Predictive Torque Control\\
-\end{tabular}
+
+\chapter{Source code} \label{chapter:appendix_source_code}
+\begin{lstlisting}[style=matlabstyle, caption={MATLAB script for running C code as a Simulink block}, label={lst:genSFnc}]
+specs = legacy_code('initialize');
+specs.SFunctionName = 'compute_on_time';
+specs.OutputFcnSpec = 'void compute_on_time(double y1[3], double u1[3], double u2)';
+specs.SourceFiles = {'main.c', 'svpwm.c'};
+specs.HeaderFiles = {'config.h', 'svpwm.h'};
+specs.HostLibFiles = {'libgsl.dylib', 'libgslcblas.dylib'};
+specs.SrcPaths = {'../../src'};
+specs.IncPaths = {'../../src', '/opt/homebrew/opt/gsl/include'};
+specs.LibPaths = {'/opt/homebrew/opt/gsl/lib/'};
+legacy_code('generate_for_sim', specs, '-lgsl -lgslcblas -lm');
+\end{lstlisting}
+
+\begin{lstlisting}[style=cstyle, caption={main.c}, label={lst:main.c}]
+#include <gsl/gsl_linalg.h>
+#include "svpwm.h"
+#include "config.h"
+
+void compute_on_time(double on_time_arr[], const double v_dq0_arr[], const double theta_elec_rad)
+{
+    gsl_vector *v_dq0_vec = gsl_vector_alloc(3); // Voltage reference in d-q-frame [V]
+    gsl_vector *v_alphabeta0_vec = gsl_vector_alloc(3); // Voltage reference in alpha-beta-frame [V]
+    gsl_vector *on_time_vec = gsl_vector_alloc(3); // Half the on-time for a, b and c phases [s]
+
+    gsl_vector_set(v_dq0_vec, 0, v_dq0_arr[0]);
+    gsl_vector_set(v_dq0_vec, 1, v_dq0_arr[1]);
+    gsl_vector_set(v_dq0_vec, 2, v_dq0_arr[2]);
+
+    park_to_clarke(v_alphabeta0_vec, v_dq0_vec, theta_elec_rad);
+    synthesize(on_time_vec, v_alphabeta0_vec, V_DC, T_PWM);
+
+    on_time_arr[0] = gsl_vector_get(on_time_vec, 0);
+    on_time_arr[1] = gsl_vector_get(on_time_vec, 1);
+    on_time_arr[2] = gsl_vector_get(on_time_vec, 2);
+
+    gsl_vector_free(v_dq0_vec);
+    gsl_vector_free(v_alphabeta0_vec);
+    gsl_vector_free(on_time_vec);
+
+    return;
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=cstyle, caption={svpwm.c}, label={lst:svpwm.c}]
+#include "svpwm.h"
+
+void park_to_clarke(gsl_vector *v_alphabeta0, const gsl_vector *v_dq0, const double theta_rad) {
+    // This function implements the Park to Clark transform for an
+    // a-phase to q-axis alignment. Theta is the electric angle.
+    double transform_entries[] = {
+        sin(theta_rad), cos(theta_rad), 0,
+       -cos(theta_rad), sin(theta_rad), 0,
+        0,              0,              1
+    };
+    const gsl_matrix_view T_view = gsl_matrix_view_array(transform_entries, 3, 3);
+    const gsl_matrix *T = &T_view.matrix;
+    gsl_blas_dgemv(CblasNoTrans, 1, T, v_dq0, 0, v_alphabeta0);
+    return;
+}
+
+void synthesize(gsl_vector *t_abc, const gsl_vector *v_alphabeta0, const double V_dc, const double T_pwm) {
+    // This function calculates half the on-time for the phases a, b and c
+    // based on a desired output voltage in the alpha-beta frame.
+    gsl_vector *t_space_vec = gsl_vector_alloc(3);
+    const double V_ref = gsl_blas_dnrm2(v_alphabeta0);
+    const double phi_ref = atan2(gsl_vector_get(v_alphabeta0, 1), gsl_vector_get(v_alphabeta0, 0));
+    const double tau = sqrt(3) * V_ref/V_dc * T_pwm/2;
+    
+    gsl_vector_set_zero(t_abc);
+    
+    if(0 <= phi_ref && phi_ref < M_PI/3) {
+        // Sector 1
+        double t1 = tau * cos(phi_ref+M_PI/6);
+        double t3 = tau * cos(phi_ref-M_PI_2);
+        double t7 = (T_pwm/2.0 - t1 - t3)/2.0;
+        gsl_vector_set(t_space_vec, 0, t1);
+        gsl_vector_set(t_space_vec, 1, t3);
+        gsl_vector_set(t_space_vec, 2, t7);
+        double space_vec_to_abc_entries[] = {
+            1, 1, 1,
+            0, 1, 1,
+            0, 0, 1
+        };
+        const gsl_matrix_view space_vec_to_abc_view = gsl_matrix_view_array(space_vec_to_abc_entries, 3, 3);
+        const gsl_matrix *space_vec_to_abc = &space_vec_to_abc_view.matrix;
+        gsl_blas_dgemv(CblasNoTrans, 1, space_vec_to_abc, t_space_vec, 0, t_abc);
+    } else if(M_PI/3 <= phi_ref && phi_ref < 2*M_PI/3) {
+        // Sector 2
+        double t3 = tau * cos(phi_ref-M_PI/6);
+        double t2 = tau * cos(phi_ref-5*M_PI/6);
+        double t7 = (T_pwm/2.0 - t3 - t2)/2.0;
+        gsl_vector_set(t_space_vec, 0, t3);
+        gsl_vector_set(t_space_vec, 1, t2);
+        gsl_vector_set(t_space_vec, 2, t7);
+        double space_vec_to_abc_entries[] = {
+            1, 0, 1,
+            1, 1, 1,
+            0, 0, 1
+        };
+        const gsl_matrix_view space_vec_to_abc_view = gsl_matrix_view_array(space_vec_to_abc_entries, 3, 3);
+        const gsl_matrix *space_vec_to_abc = &space_vec_to_abc_view.matrix;
+        gsl_blas_dgemv(CblasNoTrans, 1, space_vec_to_abc, t_space_vec, 0, t_abc);
+    } else if(2*M_PI/3 <= phi_ref && phi_ref < M_PI) {
+        // Sector 3
+        double t2 = tau * cos(phi_ref-M_PI_2);
+        double t6 = tau * cos(phi_ref-7*M_PI/6);
+        double t7 = (T_pwm/2.0 - t2 - t6)/2.0;
+        gsl_vector_set(t_space_vec, 0, t2);
+        gsl_vector_set(t_space_vec, 1, t6);
+        gsl_vector_set(t_space_vec, 2, t7);
+        double space_vec_to_abc_entries[] = {
+            0, 0, 1,
+            1, 1, 1,
+            0, 1, 1
+        };
+        const gsl_matrix_view space_vec_to_abc_view = gsl_matrix_view_array(space_vec_to_abc_entries, 3, 3);
+        const gsl_matrix *space_vec_to_abc = &space_vec_to_abc_view.matrix;
+        gsl_blas_dgemv(CblasNoTrans, 1, space_vec_to_abc, t_space_vec, 0, t_abc);
+    } else if(-M_PI <= phi_ref && phi_ref < -2*M_PI/3) {
+        // Sector 4
+        double t6 = tau * cos(phi_ref-5*M_PI/6);
+        double t4 = tau * cos(phi_ref-3*M_PI_2);
+        double t7 = (T_pwm/2.0 - t6 - t4)/2.0;
+        gsl_vector_set(t_space_vec, 0, t6);
+        gsl_vector_set(t_space_vec, 1, t4);
+        gsl_vector_set(t_space_vec, 2, t7);
+        double space_vec_to_abc_entries[] = {
+            0, 0, 1,
+            1, 0, 1,
+            1, 1, 1
+        };
+        const gsl_matrix_view space_vec_to_abc_view = gsl_matrix_view_array(space_vec_to_abc_entries, 3, 3);
+        const gsl_matrix *space_vec_to_abc = &space_vec_to_abc_view.matrix;
+        gsl_blas_dgemv(CblasNoTrans, 1, space_vec_to_abc, t_space_vec, 0, t_abc);
+    } else if(-2*M_PI/3 <= phi_ref && phi_ref < -M_PI/3) {
+        // Sector 5
+        double t4 = tau * cos(phi_ref-7*M_PI/6);
+        double t5 = tau * cos(phi_ref-11*M_PI/6);
+        double t7 = (T_pwm/2.0 - t4 - t5)/2.0;
+        gsl_vector_set(t_space_vec, 0, t4);
+        gsl_vector_set(t_space_vec, 1, t5);
+        gsl_vector_set(t_space_vec, 2, t7);
+        double space_vec_to_abc_entries[] = {
+            0, 1, 1,
+            0, 0, 1,
+            1, 1, 1
+        };
+        const gsl_matrix_view space_vec_to_abc_view = gsl_matrix_view_array(space_vec_to_abc_entries, 3, 3);
+        const gsl_matrix *space_vec_to_abc = &space_vec_to_abc_view.matrix;
+        gsl_blas_dgemv(CblasNoTrans, 1, space_vec_to_abc, t_space_vec, 0, t_abc);
+    } else if(-M_PI/3 <= phi_ref && phi_ref < 0) {
+        // Sector 6
+        double t5 = tau * cos(phi_ref-3*M_PI_2);
+        double t1 = tau * cos(phi_ref-M_PI/6);
+        double t7 = (T_pwm/2.0 - t5 - t1)/2.0;
+        gsl_vector_set(t_space_vec, 0, t5);
+        gsl_vector_set(t_space_vec, 1, t1);
+        gsl_vector_set(t_space_vec, 2, t7);
+        double space_vec_to_abc_entries[] = {
+            1, 1, 1,
+            0, 0, 1,
+            1, 0, 1
+        };
+        const gsl_matrix_view space_vec_to_abc_view = gsl_matrix_view_array(space_vec_to_abc_entries, 3, 3);
+        const gsl_matrix *space_vec_to_abc = &space_vec_to_abc_view.matrix;
+        gsl_blas_dgemv(CblasNoTrans, 1, space_vec_to_abc, t_space_vec, 0, t_abc);
+    } else {
+        printf("ERROR: synthesize() failure: phi_ref out of range\n");
+    }
+
+    return;
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=cstyle, caption={svpwm.h}, label={lst:svpwm.h}]
+#ifndef _SVPWM_H_
+#define _SVPWM_H_
+
+#include <gsl/gsl_linalg.h>
+
+void park_to_clarke(gsl_vector *v_alphabeta0, const gsl_vector *v_dq0, const double theta_rad);
+void synthesize(gsl_vector *DT, const gsl_vector *v_alphabeta0, const double V_dc, const double T_pwm);
+void compute_on_time(double on_time_arr[], const double v_dq0_arr[], const double theta_elec_rad);
+
+#endif
+\end{lstlisting}
+
+\begin{lstlisting}[style=cstyle, caption={config.h}, label={lst:config.h}]
+#ifndef _CONFIG_H_
+#define _CONFIG_H_
+
+// Inverter parameters:
+//             400*sqrt(2)
+#define V_DC  (400*1.4142135624)
+#define T_PWM (100e-6)
+
+#endif
+\end{lstlisting}
+
 \clearpage
 
 \chapter{Test bench data} \label{chapter:appendix_test_benches}
