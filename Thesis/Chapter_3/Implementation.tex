@@ -298,8 +298,8 @@ There are many subsets of $\{\bm{V_0},\bm{V_1},...,\bm{V_7}\}$ that could serve 
 	\centering
 	\begin{tikzpicture}
 		% Labels for voltage levels
-		\foreach \i in {3.5,0.5,-2.5} \draw (0.1,\i) -- (-0.1,\i) node[left] {$V_{dc}$};
-		\foreach \i in {2.5,-0.5,-3.5} \draw (0.1,\i) -- (-0.1,\i) node[left] {$-V_{dc}$};
+		\foreach \i in {3.5,0.5,-2.5} \draw (0.1,\i) -- (-0.1,\i) node[left] {$V_{dc}/2$};
+		\foreach \i in {2.5,-0.5,-3.5} \draw (0.1,\i) -- (-0.1,\i) node[left] {$-V_{dc}/2$};
 		
 		% Dashed lines
 		\draw[dashed] (0,-3.5) to (0,-4.5);
@@ -438,7 +438,7 @@ Finally, the on-times for phases a, b and c can be computed as a linear combinat
 	\end{bmatrix}
 \end{equation} 
 
-In order to create the inverter switching signal, a reference $r_j$ for comparison with a triangle wave carrier is generated from the phase on-times, as depicted in \cref{fig:triangle-comp-svpwm}. Here, unlike the sine-triangle approach mentioned in section \ref{sec:power-electronics}, the reference has a 3rd harmonic component \cite{holtz_pulsewidth_1994}. By defining the desired switching signal as being ON for the specified duration of $2t_j$ and OFF otherwise, the crossing point between $r_j$ and the triangle carrier should be at $\frac{T_{PWM}}{2}-t_j$, that is
+\textcolor{red}{In order to create the inverter switching signal, a reference $r_j$ for comparison with a triangle wave carrier is generated from the phase on-times, as depicted in \cref{fig:triangle-comp-svpwm}. Here, unlike the sine-triangle approach mentioned in section \ref{sec:power-electronics}, the reference has a 3rd harmonic component \cite{holtz_pulsewidth_1994}. Assuming centre-aligned PWM, the crossing point between $r_j$ and the triangle carrier should be at $\frac{T_{PWM}}{2}-t_j$, that is}
 \begin{equation}
 	r_j=\text{tri}\Big(\frac{T_{PWM}}{2}-t_j \Big)=-\frac{2}{T_{PWM}/2}\Big(\frac{T_{PWM}}{2}-t_j\Big)+1
 \end{equation}
@@ -455,7 +455,7 @@ In order to create the inverter switching signal, a reference $r_j$ for comparis
         			height=6cm,
         			xmin=0, xmax=2,
         			ymin=-1.2, ymax=1.2,
-        			xlabel={Time (s)},
+        			xlabel={Time},
         			ylabel={Amplitude},
         			axis lines=middle,
         			grid=major,
@@ -463,6 +463,9 @@ In order to create the inverter switching signal, a reference $r_j$ for comparis
         			legend pos=north east,
         			xlabel style={at={(axis description cs:1,0.5)}, anchor=west},
         			ylabel style={at={(axis description cs:0,1)}, anchor=south},
+			xtick = \empty,
+			ytick = {-1, 1},
+			yticklabels = {$-V_{dc}/2$, $V_{dc}/2$},
     		]
         			% Triangle wave carrier
         			\addplot[blue, thick, samples=1000, domain=0:2] {
@@ -490,7 +493,7 @@ In order to create the inverter switching signal, a reference $r_j$ for comparis
 			at={(0,-6cm)},
         			xmin=0, xmax=2,
         			ymin=-1.2, ymax=1.2,
-        			xlabel={Time (s)},
+        			xlabel={Time},
         			ylabel={Amplitude},
         			axis lines=middle,
         			grid=major,
@@ -498,8 +501,10 @@ In order to create the inverter switching signal, a reference $r_j$ for comparis
         			legend pos=north east,
         			xlabel style={at={(axis description cs:1,0.5)}, anchor=west},
         			ylabel style={at={(axis description cs:0,1)}, anchor=south},
-			xtick = {0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2},
-			xticklabels = {0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.14, 0.16, 0.18, 0.2},
+			xtick = {0.2, 0.5, 1},
+			xticklabels = {$\frac{T_{PWM}}{2}-t_j$, $\frac{T_{PWM}}{2}$, $T_{PWM}$},
+			ytick = {-1, 1},
+			yticklabels = {$-V_{dc}/2$, $V_{dc}/2$},
     		]
         			% Triangle wave carrier
         			\addplot[blue, thick, samples=1000, domain=0:2] {
@@ -521,15 +526,17 @@ In order to create the inverter switching signal, a reference $r_j$ for comparis
         			anchor=north west,
         			xmin=0, xmax=2,
         			ymin=0, ymax=1.2,
-        			xlabel={Time (s)},
-        			ylabel={Amplitude},
+        			xlabel={Time},
+        			ylabel={Switch State},
         			axis lines=middle,
         			grid=major,
         			title={\textbf{Switching Signal (x10 Zoom-In)}},
         			xlabel style={at={(axis description cs:1,0.15)}, anchor=west},
         			ylabel style={at={(axis description cs:0,1)}, anchor=south},
-			xtick = {0.2, 1},
-			xticklabels = {$\frac{T_{PWM}}{2}-t_j=0.02$, $T_{PWM}=0.1$},
+			xtick = {0.2, 0.5, 1},
+			xticklabels = {$\frac{T_{PWM}}{2}-t_j$, $\frac{T_{PWM}}{2}$, $T_{PWM}$},
+			ytick = {1},
+			yticklabels = {1},
     		]
         			% Switching signal
         			\addplot[black, thick, samples=1000, domain=0:2] {
@@ -604,7 +611,9 @@ The algorithm described above can be translated into pseudocode as follows. For 
 
 
 
+\section{Test bench results}
 
+% Give a high-level overview of the test-bench
 
 
 

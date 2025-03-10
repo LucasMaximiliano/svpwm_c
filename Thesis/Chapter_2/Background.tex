@@ -11,7 +11,9 @@ This chapter gives a brief overview of the theoretical background which is neede
 
 
 \section{Motor model}
-The motor selected for simulation is an isotropic permanent magnet synchronous machine (PMSM). Its behaviour can be described by the following set of differential equations in the rotor reference frame:
+The motor selected for simulation is an isotropic permanent magnet synchronous machine (PMSM). This machine was selected for simplicity reasons: Its isotropic property i.e., that the stator inductance $L_s$ is scalar, causes the absence of reluctance torque. Using permanent magnets also simplifies the rotor, as there is no circuitry needed to generate a magnetic field.
+
+The PMSM behaviour can be described by the following set of differential equations in the rotor reference frame:
 
 \begin{equation}
 \label{eq:dyn-sys}
@@ -160,7 +162,39 @@ Here, like in the Clarke transformation above, only 2 coordinates d and q result
 
 \section{Power electronics model}
 \label{sec:power-electronics}
-In this work, a 2 level voltage-source inverter topology is used. Assuming a constant DC-link voltage, that is to say, abstracting away the rectifier stage, the inverter circuit diagram can be represented like this.
+In this work, a 2 level voltage-source inverter topology is used. Assuming a constant DC-link voltage, that is to say, abstracting away the rectifier stage, the inverter circuit diagram looks like the figure below.
+
+\begin{figure}[h]
+	\centering
+	\begin{circuitikz}
+		% Switches
+		\draw (-2,3) node[Lpigbt, bodydiode] (PigbtA) {};
+		\draw (-2,-3) node[Lnigbt, bodydiode] (NigbtA) {};
+		\draw (PigbtA.C) -- (NigbtA.C);
+		\draw (0,3) node[Lpigbt, bodydiode] (PigbtB) {};
+		\draw (0,-3) node[Lnigbt, bodydiode] (NigbtB) {};
+		\draw (PigbtB.C) -- (NigbtB.C);
+		\draw (2,3) node[Lpigbt, bodydiode] (PigbtC) {};
+		\draw (2,-3) node[Lnigbt, bodydiode] (NigbtC) {};
+		\draw (PigbtC.C) -- (NigbtC.C);
+		% Supply
+		\draw ($(PigbtA.E) + (-2,0)$) to[short,o-*] (PigbtA.E) to[short,-*] (PigbtB.E) -- (PigbtC.E);
+		\draw ($(NigbtA.E) + (-2,0)$) to[short,o-*] (NigbtA.E) to[short,-*] (NigbtB.E) -- (NigbtC.E);
+		\draw ($(PigbtA.E) + (-2,0)$) to[open,v=$V_{dc}$] ($(NigbtA.E) + (-2,0)$);
+		% Out
+		\draw (NigbtC.C) to[short,*-] ($(NigbtC.C) + (2,0)$) to[open,o-o,v=$v_c$] ($(NigbtC.C) + (2,-1.25)$) node[rground] {};
+		\draw (0,0) to[short,*-] (4,0) to[open,o-o,v=$v_b$] (4,-1.25) node[rground] {};
+		\draw (PigbtA.C) to[short,*-] ($(PigbtA.C) + (6,0)$) to[open,o-o,v=$v_a$] ($(PigbtA.C) + (6,-1.25)$) node[rground] {};
+		% Labels
+		\draw ($(PigbtA.E) + (0,0.1)$) node[label={[font=\footnotesize]above:Leg A}] {};
+		\draw ($(PigbtB.E) + (0,0.1)$) node[label={[font=\footnotesize]above:Leg B}] {};
+		\draw ($(PigbtC.E) + (0,0.1)$) node[label={[font=\footnotesize]above:Leg C}] {};
+	\end{circuitikz}
+	\caption{Circuit diagram of a 2 level voltage-source inverter}
+	\label{fig:real-inverter-circuit}
+\end{figure}
+
+Every "leg" of the inverter consists of a complementary structure with 2 transistors responsible for generating one of the 3 system phases. In this concrete example, the transistors used are IGBTs, but other types such as power MOSFETs can also be implemented. These transistor pairs act as a single pole double throw (SPDT) switch, hence the following simplification of the circuit diagram.
 
 \begin{figure}[h]
 	\centering
@@ -196,15 +230,15 @@ In this work, a 2 level voltage-source inverter topology is used. Assuming a con
 		\draw (-3.19,3.5) node[label={[font=\footnotesize]above:Leg C}] {};
 		\draw (-3.19,3) node[label={[font=\footnotesize]above:(0)}] {};
 	\end{circuitikz}
-	\caption{Circuit diagram of a 2 level voltage-source inverter}
+	\caption{Simplified circuit diagram of a 2 level voltage-source inverter}
 	\label{fig:inverter-circuit}
 \end{figure}
 
-Each leg of the inverter consists of an ideal switch, meaning that there is no delay or interlock time during a change of state of the switch. Their states are each described by a boolean variable where 1 represents a connection to the positive DC-link potential and 0 represents a connection to the negative DC-link potential. The a, b and c phase voltages are accessed by tapping the output voltage of the switches, hence the labelling of the inverter legs in \cref{fig:inverter-circuit}. 
+The SPDTs are considered ideal, meaning that there is no delay or interlock time during a change of state of the switches. Their states are each described by a boolean variable where 1 represents a connection to the positive DC-link potential and 0 represents a connection to the negative DC-link potential. The a, b and c phase voltages are accessed by tapping the output voltage of the switches, hence the labelling of the inverter legs in \cref{fig:inverter-circuit}. 
 
 By controlling when each switch changes state, it is possible to alter the shape of the a, b and c phase voltages in a process called \textit{modulation}. There are different modulation techniques, such as pulse-width modulation (PWM). It is a prominent choice for many applications.
 
-A common implementation of this method consists of the comparison between a desired sinusoidal voltage reference for each separate phase and a triangle wave carrier signal. The result of this comparison will create a switching signal that is fed directly to the inverter leg: If the sinusoidal reference is bigger than the triangle wave carrier, then the switch state is 1; otherwise it is 0 (see \cref{fig:sine-triangle-pwm}) . 
+A common implementation of this method consists of the comparison between a desired sinusoidal voltage reference for each separate phase and a triangle wave carrier signal. The result of this comparison will create a switching signal that is fed directly to the inverter leg: If the sinusoidal reference is bigger than the triangle wave carrier, then the switch state is 1; otherwise it is 0 (see \cref{fig:sine-triangle-pwm}). 
 
 \begin{figure}[h]
 \centering
@@ -215,7 +249,7 @@ A common implementation of this method consists of the comparison between a desi
         			height=6cm,
         			xmin=0, xmax=2,
         			ymin=-1.2, ymax=1.2,
-        			xlabel={Time (s)},
+        			xlabel={Time},
         			ylabel={Amplitude},
         			axis lines=middle,
         			grid=major,
@@ -223,6 +257,9 @@ A common implementation of this method consists of the comparison between a desi
         			legend pos=north east,
         			xlabel style={at={(axis description cs:1,0.5)}, anchor=west},
         			ylabel style={at={(axis description cs:0,1)}, anchor=south},
+			xtick = \empty,
+			ytick = {-1, 1},
+			yticklabels = {$-V_{dc}/2$, $V_{dc}/2$},
     		]
         			% Triangle wave carrier
         			\addplot[blue, thick, samples=1000, domain=0:2] {
@@ -243,13 +280,16 @@ A common implementation of this method consists of the comparison between a desi
         			anchor=north west,
         			xmin=0, xmax=2,
         			ymin=-0.2, ymax=1.2,
-        			xlabel={Time (s)},
-        			ylabel={Amplitude},
+        			xlabel={Time},
+        			ylabel={Switch State},
         			axis lines=middle,
         			grid=major,
         			title={\textbf{Switching Signal}},
         			xlabel style={at={(axis description cs:1,0.15)}, anchor=west},
         			ylabel style={at={(axis description cs:0,1)}, anchor=south},
+			xtick = \empty,
+			ytick = {1},
+			yticklabels = {1},
     		]
         			% Switching signal
         			\addplot[black, thick, samples=1000, domain=0:2] {

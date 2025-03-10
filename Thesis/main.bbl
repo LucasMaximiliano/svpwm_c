@@ -69,4 +69,10 @@ J.~Holtz, ``\BIBforeignlanguage{en}{Pulsewidth modulation for electronic power
   \url{http://ieeexplore.ieee.org/document/301684/}
 \BIBentrySTDinterwordspacing
 
+\bibitem{noauthor_ultrazohm_nodate}
+\BIBentryALTinterwordspacing
+``\BIBforeignlanguage{en-US}{{UltraZohm} – {Open} {Source} {Control}
+  {Platform}}.'' [Online]. Available: \url{https://ultrazohm.com/}
+\BIBentrySTDinterwordspacing
+
 \end{thebibliography}

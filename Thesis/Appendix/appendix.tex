@@ -102,9 +102,12 @@ $\varphi_{ref}$ & Argument of SVPWM reference\\
 DC & Direct Current\\
 EMF & Electromotive Force\\
 FOC & Field Oriented Control\\
+FPGA & Field Programmable Gate Array\\
 GSL & GNU Scientific Library\\
+IGBT & Insulated Gate Bipolar Transistor\\
 IT1 & First Order Integrator\\
 MO & Modulus Optimum\\
+MPSoC & Multiprocessor System-on-a-Chip\\
 PI & Proportional Integral Controller\\
 PMSM & Permanent Magnet Synchronous Machine\\
 PT1 & First Order Time Delay\\
@@ -112,7 +115,9 @@ PT2 & Second Order Time Delay\\
 PWM & Pulse Width Modulation\\
 SI & International System of Units\\
 SO & Symmetrical Optimum\\
-SVPWM & Space Vector Pulse Width Modulation\\
+SoM & System-on-a-Module\\
+SPDT & Single Pole Double Throw Switch\\
+SVPWM & Space-Vector Pulse-Width Modulation\\
 \end{tabular}
 \clearpage
 
@@ -321,12 +326,12 @@ void compute_on_time(double on_time_arr[], const double v_dq0_arr[], const doubl
 \chapter{Test bench data} \label{chapter:appendix_test_benches}
 
 \section{Two-level inverter test bench} \label{section:appendix_two_level_inverter_test_bench}
-A quick overview of the two-level inverter test bench has already been given in chapter~X. The complete test bench consists of a real-time computer system, two squirrel-cage induction motors, two two-level inverters and measurement devices. It is to be noted that for this test bench no DC link voltage measurement is possible.
+A quick overview of the two-level inverter test bench has already been given in chapter 3. The complete test bench consists of a real-time controller, 2 \textcolor{red}{PMSMs...?}, 2 two-level voltage source inverters and measurement devices. %It is to be noted that for this test bench no DC link voltage measurement is possible.
 
 \subsection{Real-time computer system}
-The real-time computer system consists of a PC104 module with a $1.4$\,GHz Pentium M CPU, $1$\,GB RAM and a $60$\,GB hard disk. All components are mounted into a $19$\,inch rack. The system is running an Arch Linux distribution with an RTAI (real-time application interface) kernel patch. This RTAI kernel patch allows to program kernel modules which can be executed in real-time. The real-time control algorithm can be conveniently programmed in \emph{C}.
+The real-time controller used is the UltraZohm platform \cite{noauthor_ultrazohm_nodate}. It is based on the Xilinx Zynq UltraScale+ multiprocessor system-on-a-chip (MPSoC) and offers four ARM A53, two ARM R5, and a large field programmable gate array (FPGA). For this work, the \textcolor{red}{ARM R5 (?)} core is used to run the SVPWM algorithm since it has been optimised for hard real-time applications.
 
-The necessary peripheral hardware for analog and digital in- and outputs is connected via the $16$ bit ISA bus. The used $19$\,inch rack has space for up to twelve extension boards. In order to measure the signal from the current transducers, an AD card with two channels is used. The encoder signal can be read via a special encoder board. The most important extension card is responsible for the inverter gating (PWM) signals: In order to synchronize the generation of these gating signals with the control algorithm which is running on the real-time computer, this card also generates an interrupt for the real-time computer. Every time when such an interrupt occurs, the control algorithm is executed. Thus, the whole control algorithm is triggered by this extension card. As this board contains an FPGA, it is possible to modify the existing implementations for the generation of the gating signals according to the user's needs. The current implementation allows of course the generation of PWM signals but direct switching and switching at a VSP is also possible. Furthermore, the interrupt for the control algorithm also triggers the measurements of the AD converters such that it is possible to trigger the measurements at the beginning of a sample. In order to conveniently output measured values, DA cards can be inserted into the system as well: Then, variables can be easily visualized and recorded with an oscilloscope. Another extension board with a four digit hexadecimal ($16$ bit) display and four hexadecimal switches can be used for status notifications and user interaction (start and stop of the control algorithm, reference value changes etc.). Further information about this system can be found in.
+%The necessary peripheral hardware for analog and digital in- and outputs is connected via the $16$ bit ISA bus. The used $19$\,inch rack has space for up to twelve extension boards. In order to measure the signal from the current transducers, an AD card with two channels is used. The encoder signal can be read via a special encoder board. The most important extension card is responsible for the inverter gating (PWM) signals: In order to synchronize the generation of these gating signals with the control algorithm which is running on the real-time computer, this card also generates an interrupt for the real-time computer. Every time when such an interrupt occurs, the control algorithm is executed. Thus, the whole control algorithm is triggered by this extension card. As this board contains an FPGA, it is possible to modify the existing implementations for the generation of the gating signals according to the user's needs. The current implementation allows of course the generation of PWM signals but direct switching and switching at a VSP is also possible. Furthermore, the interrupt for the control algorithm also triggers the measurements of the AD converters such that it is possible to trigger the measurements at the beginning of a sample. In order to conveniently output measured values, DA cards can be inserted into the system as well: Then, variables can be easily visualized and recorded with an oscilloscope. Another extension board with a four digit hexadecimal ($16$ bit) display and four hexadecimal switches can be used for status notifications and user interaction (start and stop of the control algorithm, reference value changes etc.). Further information about this system can be found in.
 
 \subsection{Inverters}
 As already mentioned, the test bench consists of two inverters. Both inverters are supplied from a three-phase voltage source with an RMS phase to phase voltage of $400$\,V. Since the inverters cannot feed back energy to the three-phase grid, the DC link voltage will rise if a connected machine is operated in generator mode. In order to avoid damages of the system, a break chopper resistor can be connected to discharge the DC link such that the voltage level does not become critical. Since both machines are connected to each other, one drive is normally operated as motor while the other one works as generator. Thus, in order to avoid a frequent use of the break chopper resistor, the DC links of both drives are coupled together.
