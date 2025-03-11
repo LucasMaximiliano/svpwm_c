@@ -1,8 +1,77 @@
 #include <stdio.h>
 #include "minunit.h"
 #include "svpwm.h"
+#include "testbench.h"
 
 int tests_run = 0;
+
+static char *test_matrixMul() {
+    const double tol = 1e-4;
+    int passed = 1;
+    double A[2][2];
+    double v[2];
+    double ana_solution[2];
+    double num_solution[2];
+    
+    // A = [1 0] ; v = [1] --> A*v = [1]
+    //     [0 1]       [2]           [2]
+    A[0][0] = 1; A[0][1] = 0;
+    A[1][0] = 0; A[1][1] = 1;
+    v[0] = 1;
+    v[1] = 2;
+    ana_solution[0] = 1;
+    ana_solution[1] = 2;
+    matrixMul(2, 2, 2, A, v, num_solution);
+    for (size_t i = 0; i < 2; i++) {
+        if (fabs(num_solution[i] - ana_solution[i]) > tol) {
+           passed = 0;
+        }
+    }
+    mu_assert("error: for A = I and v = {1, 2}, A*v != {1, 2}", passed);
+
+    // A = [1.9 2.8] ; v = [5.5] --> A*v = [28.37]
+    //     [3.7 4.6]       [6.4]           [49.79]
+    A[0][0] = 1.9; A[0][1] = 2.8;
+    A[1][0] = 3.7; A[1][1] = 4.6;
+    v[0] = 5.5;
+    v[1] = 6.4;
+    ana_solution[0] = 28.37;
+    ana_solution[1] = 49.79;
+    matrixMul(2, 2, 2, A, v, num_solution);
+    for (size_t i = 0; i < 2; i++) {
+        if (fabs(num_solution[i] - ana_solution[i]) > tol) {
+           passed = 0;
+        }
+    }
+    mu_assert("error: for A = {{1.9, 2.8}, {3.7, 4.6}} and v = {5.5, 6.4}, A*v != {28.37, 49.79}", passed);
+
+    return 0;
+}
+
+static char *test_norm2() {
+    const double tol = 1e-4;
+    double v[2];
+    double ana_solution;
+    double num_solution;
+    
+    // v = [1] --> ||v||_2 = 2.24
+    //     [2]
+    v[0] = 1;
+    v[1] = 2;
+    ana_solution = 2.23607;
+    num_solution = norm2(2, v);
+    mu_assert("error: for v = {1, 2}, ||v||_2 != 2.24", fabs(num_solution - ana_solution) < tol);
+
+    // v = [ 5.53] --> ||v||_2 = sqrt(5)
+    //     [-8.62]
+    v[0] =  5.53;
+    v[1] = -8.62;
+    ana_solution = 10.24136;
+    num_solution = norm2(2, v);
+    mu_assert("error: for v = {5.53, -8.62}, ||v||_2 != 10.24", fabs(num_solution - ana_solution) < tol);
+
+    return 0;
+}
 
 static char *test_park_to_clarke() {
     const double tol         = 1e-04;
@@ -149,6 +218,8 @@ static char *test_synthesize() {
 
 // Add tests to run below:
 static char* all_tests() {
+    mu_run_test(test_matrixMul);
+    mu_run_test(test_norm2);
     mu_run_test(test_park_to_clarke);
     mu_run_test(test_synthesize);
     return 0;

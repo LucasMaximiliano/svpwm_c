@@ -7,7 +7,7 @@ main.exe:
 	gcc main.c svpwm.c $(CFLAGS) $(LDFLAGS) -o ../bin/$@
 
 minunit.exe:
-	gcc minunit.c svpwm.c $(CFLAGS) $(LDFLAGS) -o ../bin/$@
+	gcc minunit.c svpwm.c testbench.c $(CFLAGS) $(LDFLAGS) -o ../bin/$@
 
 test: minunit.exe
 	../bin/minunit.exe
