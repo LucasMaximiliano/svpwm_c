@@ -81,91 +81,49 @@ void park_to_clarke_bench(double *v_alphabeta0, const double *v_dq0, const doubl
 void synthesize_bench(double *t_abc, const double *v_alphabeta0, const double V_dc, const double T_pwm) {
     // This function calculates half the on-time for the phases a, b and c
     // based on a desired output voltage in the alpha-beta frame.
-    double t_space_vec[3];
-    const double V_ref   = norm2(3, v_alphabeta0);
-    const double phi_ref = atan2(v_alphabeta0[1], v_alphabeta0[0]);
-    const double tau     = sqrt(3) * V_ref/V_dc * T_pwm/2;
+    double t_space_vec[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+    const double V_ref    = norm2(3, v_alphabeta0);
+    const double phi_ref  = atan2(v_alphabeta0[1], v_alphabeta0[0]);
+    const double tau      = sqrt(3) * V_ref/V_dc * T_pwm/2.0;
     
     if(0 <= phi_ref && phi_ref < M_PI/3) {
         // Sector 1
-        //    cba
-        // t1 001   t_a = t1 + t3 + t7           [1 1 1] [t1]
-        // t3 011   t_b =      t3 + t7   t_abc = [0 1 1]*[t3]
-        // t7 111   t_c =           t7           [0 0 1] [t7]
-        // Analogous for all other sectors
-        double t1 = tau * cos(phi_ref+M_PI/6);
-        double t3 = tau * cos(phi_ref-M_PI_2);
-        double t7 = (T_pwm/2.0 - t1 - t3)/2.0;
-        t_space_vec[0] = t1;
-        t_space_vec[1] = t3;
-        t_space_vec[2] = t7;
-        double space_vec_to_abc_transform[3][3] = {{1, 1, 1},
-                                                   {0, 1, 1},
-                                                   {0, 0, 1}};
-        matrixMul(3, 3, 3, space_vec_to_abc_transform, t_space_vec, t_abc);
+        t_space_vec[1] = tau * cos(phi_ref+M_PI/6);
+        t_space_vec[3] = tau * cos(phi_ref-M_PI_2);
+        t_space_vec[7] = (T_pwm/2.0 - t_space_vec[1] - t_space_vec[3])/2.0;
     } else if(M_PI/3 <= phi_ref && phi_ref < 2*M_PI/3) {
         // Sector 2
-        double t3 = tau * cos(phi_ref-M_PI/6);
-        double t2 = tau * cos(phi_ref-5*M_PI/6);
-        double t7 = (T_pwm/2.0 - t3 - t2)/2.0;
-        t_space_vec[0] = t3;
-        t_space_vec[1] = t2;
-        t_space_vec[2] = t7;
-        double space_vec_to_abc_transform[3][3] = {{1, 0, 1},
-                                                   {1, 1, 1},
-                                                   {0, 0, 1}};
-        matrixMul(3, 3, 3, space_vec_to_abc_transform, t_space_vec, t_abc);
+        t_space_vec[3] = tau * cos(phi_ref-M_PI/6);
+        t_space_vec[2] = tau * cos(phi_ref-5*M_PI/6);
+        t_space_vec[7] = (T_pwm/2.0 - t_space_vec[3] - t_space_vec[2])/2.0;
     } else if(2*M_PI/3 <= phi_ref && phi_ref < M_PI) {
         // Sector 3
-        double t2 = tau * cos(phi_ref-M_PI_2);
-        double t6 = tau * cos(phi_ref-7*M_PI/6);
-        double t7 = (T_pwm/2.0 - t2 - t6)/2.0;
-        t_space_vec[0] = t2;
-        t_space_vec[1] = t6;
-        t_space_vec[2] = t7;
-        double space_vec_to_abc_transform[3][3] = {{0, 0, 1},
-                                                   {1, 1, 1},
-                                                   {0, 1, 1}};
-        matrixMul(3, 3, 3, space_vec_to_abc_transform, t_space_vec, t_abc);
+        t_space_vec[2] = tau * cos(phi_ref-M_PI_2);
+        t_space_vec[6] = tau * cos(phi_ref-7*M_PI/6);
+        t_space_vec[7] = (T_pwm/2.0 - t_space_vec[2] - t_space_vec[6])/2.0;
     } else if(-M_PI <= phi_ref && phi_ref < -2*M_PI/3) {
         // Sector 4
-        double t6 = tau * cos(phi_ref-5*M_PI/6);
-        double t4 = tau * cos(phi_ref-3*M_PI_2);
-        double t7 = (T_pwm/2.0 - t6 - t4)/2.0;
-        t_space_vec[0] = t6;
-        t_space_vec[1] = t4;
-        t_space_vec[2] = t7;
-        double space_vec_to_abc_transform[3][3] = {{0, 0, 1},
-                                                   {1, 0, 1},
-                                                   {1, 1, 1}};
-        matrixMul(3, 3, 3, space_vec_to_abc_transform, t_space_vec, t_abc);
+        t_space_vec[6] = tau * cos(phi_ref-5*M_PI/6);
+        t_space_vec[4] = tau * cos(phi_ref-3*M_PI_2);
+        t_space_vec[7] = (T_pwm/2.0 - t_space_vec[6] - t_space_vec[4])/2.0;
     } else if(-2*M_PI/3 <= phi_ref && phi_ref < -M_PI/3) {
         // Sector 5
-        double t4 = tau * cos(phi_ref-7*M_PI/6);
-        double t5 = tau * cos(phi_ref-11*M_PI/6);
-        double t7 = (T_pwm/2.0 - t4 - t5)/2.0;
-        t_space_vec[0] = t4;
-        t_space_vec[1] = t5;
-        t_space_vec[2] = t7;
-        double space_vec_to_abc_transform[3][3] = {{0, 1, 1},
-                                                   {0, 0, 1},
-                                                   {1, 1, 1}};
-        matrixMul(3, 3, 3, space_vec_to_abc_transform, t_space_vec, t_abc);
+        t_space_vec[4] = tau * cos(phi_ref-7*M_PI/6);
+        t_space_vec[5] = tau * cos(phi_ref-11*M_PI/6);
+        t_space_vec[7] = (T_pwm/2.0 - t_space_vec[4] - t_space_vec[5])/2.0;
     } else if(-M_PI/3 <= phi_ref && phi_ref < 0) {
         // Sector 6
-        double t5 = tau * cos(phi_ref-3*M_PI_2);
-        double t1 = tau * cos(phi_ref-M_PI/6);
-        double t7 = (T_pwm/2.0 - t5 - t1)/2.0;
-        t_space_vec[0] = t5;
-        t_space_vec[1] = t1;
-        t_space_vec[2] = t7;
-        double space_vec_to_abc_transform[3][3] = {{1, 1, 1},
-                                                   {0, 0, 1},
-                                                   {1, 0, 1}};
-        matrixMul(3, 3, 3, space_vec_to_abc_transform, t_space_vec, t_abc);
+        t_space_vec[5] = tau * cos(phi_ref-3*M_PI_2);
+        t_space_vec[1] = tau * cos(phi_ref-M_PI/6);
+        t_space_vec[7] = (T_pwm/2.0 - t_space_vec[5] - t_space_vec[1])/2.0;
     } else {
         printf("ERROR: synthesize() failure: phi_ref out of range\n");
     }
+
+    double space_vec_to_abc_transform[3][8] = {{0, 1, 0, 1, 0, 1, 0, 1},
+                                               {0, 0, 1, 1, 0, 0, 1, 1},
+                                               {0, 0, 0, 0, 1, 1, 1, 1}};
+    matrixMul(3, 8, 8, space_vec_to_abc_transform, t_space_vec, t_abc);
 
     return;
 }

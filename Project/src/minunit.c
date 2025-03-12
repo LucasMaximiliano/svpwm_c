@@ -324,7 +324,7 @@ static char *test_synthesize_bench() {
     vectorMul(3, ana_solution, -1, ana_solution);
     vectorSum(3, num_solution, ana_solution, diff);
     // Check if error is within tolerance;
-    mu_assert("error: for v_alphabeta0 = 2/3*V_dc*cos(30deg) < 30deg, t_abc = [5e-5, 2.5e-5, 0]", norm2(3, diff) < tol);
+    mu_assert("error: for v_alphabeta0 = 2/3*V_dc*cos(30deg) < 30deg, t_abc != [5e-5, 2.5e-5, 0]", norm2(3, diff) < tol);
 
     // RANDOM TEST:
     // v_alphabeta0 = 150 < 220deg --> t_space_vec = [1.37e-5, 0, 0, 0, 1.48e-5, 0, 7.85e-6, 1.37e-5] --> t_abc = [1.37e-5, 2.16e-5, 3.64e-5]
@@ -342,7 +342,7 @@ static char *test_synthesize_bench() {
     vectorMul(3, ana_solution, -1, ana_solution);
     vectorSum(3, num_solution, ana_solution, diff);
     // Check if error is within tolerance;
-    mu_assert("error: for v_alphabeta0 = 150 < 220deg --> t_abc = [1.37e-5, 2.16e-5, 3.64e-5]", norm2(3, diff) < tol);
+    mu_assert("error: for v_alphabeta0 = 150 < 220deg --> t_abc != [1.37e-5, 2.16e-5, 3.64e-5]", norm2(3, diff) < tol);
 
     return 0;
 }
