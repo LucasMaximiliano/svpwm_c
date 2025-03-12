@@ -145,6 +145,72 @@ static char *test_park_to_clarke() {
     return 0;
 }
 
+static char *test_park_to_clarke_bench() {
+    const double tol = 1e-04;
+    double v_dq0[3];
+    double ana_solution[3];
+    double num_solution[3];
+    double diff[3];
+    double theta_elec;
+    
+    // SMOKE TESTS:
+    // v_dq0 = [0, 1, 0], theta = 0 --> v_alphabeta0 = [1, 0, 0]
+    // Set input:
+    v_dq0[0] = 0;
+    v_dq0[1] = 1;
+    v_dq0[2] = 0;
+    theta_elec = 0;
+    // Set analytical solution:
+    ana_solution[0] = 1;
+    ana_solution[1] = 0;
+    ana_solution[2] = 0;
+    // Calculate numerical solution:
+    park_to_clarke_bench(num_solution, v_dq0, theta_elec);
+    // Calculate diff to expected result (abs. error):
+    vectorMul(3, ana_solution, -1, ana_solution);
+    vectorSum(3, num_solution, ana_solution, diff);
+    // Check if error is within tolerance;
+    mu_assert("error: for v_dq0 = [0, 1, 0] and theta = 0, v_alphabeta0 != [1, 0, 0]", norm2(3, diff) < tol);
+    // v_dq0 = [1, 0, 0], theta = pi/2 --> v_alphabeta0 = [1, 0, 0]
+    // Set input:
+    v_dq0[0] = 1;
+    v_dq0[1] = 0;
+    v_dq0[2] = 0;
+    theta_elec = M_PI_2;
+    // Set analytical solution:
+    ana_solution[0] = 1;
+    ana_solution[1] = 0;
+    ana_solution[2] = 0;
+    // Calculate numerical solution:
+    park_to_clarke_bench(num_solution, v_dq0, theta_elec);
+    // Calculate diff to expected result (abs. error):
+    vectorMul(3, ana_solution, -1, ana_solution);
+    vectorSum(3, num_solution, ana_solution, diff);
+    // Check if error is within tolerance;
+    mu_assert("error: for v_dq0 = [1, 0, 0] and theta = 0, v_alphabeta0 != [1, 0, 0]", norm2(3, diff) < tol);
+    
+    // RANDOM TEST:
+    // v_dq0 = [92.3880, -32.2683, 0], theta = pi/8 --> v_alphabeta0 = [5.5433, -97.7039, 0]
+    // Set input:
+    v_dq0[0] =  92.3880;
+    v_dq0[1] = -32.2683;
+    v_dq0[2] =   0;
+    theta_elec = M_PI/8;
+    // Set analytical solution:
+    ana_solution[0] =   5.5433;
+    ana_solution[1] = -97.7039;
+    ana_solution[2] =   0;
+    // Calculate numerical solution:
+    park_to_clarke_bench(num_solution, v_dq0, theta_elec);
+    // Calculate diff to expected result (abs. error):
+    vectorMul(3, ana_solution, -1, ana_solution);
+    vectorSum(3, num_solution, ana_solution, diff);
+    // Check if error is within tolerance;
+    mu_assert("error: for v_dq0 = [92.3880, -32.2683, 0] and theta = pi/8, v_alphabeta0 != [5.5433, -97.7039, 0]", norm2(3, diff) < tol);
+    
+    return 0;
+}
+
 static char *test_synthesize() {
     double tol   = 1e-6;
     double V_dc  = 400*sqrt(2);
@@ -216,12 +282,79 @@ static char *test_synthesize() {
     return 0;
 }
 
+static char *test_synthesize_bench() {
+    double tol   = 1e-6;
+    double V_dc  = 400*sqrt(2);
+    double T_pwm = 100e-6;
+    double v_alphabeta0[3];
+    double ana_solution[3];
+    double num_solution[3];
+    double diff[3];
+
+    // SMOKE TESTS:
+    // v_alphabeta0 = [2/3*V_dc, 0, 0] --> t_space_vec = [0, 5e-5, 0, 0, 0, 0, 0, 0] --> t_abc = [5e-5, 0, 0]
+    // Set input:
+    v_alphabeta0[0] = 2.0/3*V_dc;
+    v_alphabeta0[1] = 0;
+    v_alphabeta0[2] = 0;
+    // Set analytical solution:
+    ana_solution[0] = 5e-5 + 0 + 0;
+    ana_solution[1] = 0 + 0;
+    ana_solution[2] = 0;
+    // Calculate numerical solution:
+    synthesize_bench(num_solution, v_alphabeta0, V_dc, T_pwm);
+    // Calculate diff to expected result (abs. error):
+    vectorMul(3, ana_solution, -1, ana_solution);
+    vectorSum(3, num_solution, ana_solution, diff);
+    // Check if error is within tolerance;
+    mu_assert("error: for v_alphabeta0 = [2/3*V_dc, 0, 0], t_abc != [5e-5, 0, 0]", norm2(3, diff) < tol);
+
+    // v_alphabeta0 = 2/3*V_dc*cos(30deg) < 30deg --> t_space_vec = [0, 2.5e-5, 0, 2.5e-5, 0, 0, 0, 0] --> t_abc = [5e-5, 2.5e-5, 0]
+    // Set input:
+    v_alphabeta0[0] = 0.5*V_dc;
+    v_alphabeta0[1] = sqrt(3)/6*V_dc;
+    v_alphabeta0[2] = 0;
+    // Set analytical solution:
+    ana_solution[0] = 2.5e-5 + 2.5e-5 + 0;
+    ana_solution[1] = 2.5e-5 + 0;
+    ana_solution[2] = 0;
+    // Calculate numerical solution:
+    synthesize_bench(num_solution, v_alphabeta0, V_dc, T_pwm);
+    // Calculate diff to expected result (abs. error):
+    vectorMul(3, ana_solution, -1, ana_solution);
+    vectorSum(3, num_solution, ana_solution, diff);
+    // Check if error is within tolerance;
+    mu_assert("error: for v_alphabeta0 = 2/3*V_dc*cos(30deg) < 30deg, t_abc = [5e-5, 2.5e-5, 0]", norm2(3, diff) < tol);
+
+    // RANDOM TEST:
+    // v_alphabeta0 = 150 < 220deg --> t_space_vec = [1.37e-5, 0, 0, 0, 1.48e-5, 0, 7.85e-6, 1.37e-5] --> t_abc = [1.37e-5, 2.16e-5, 3.64e-5]
+    // Set input:
+    v_alphabeta0[0] = -150*cos(2*M_PI/9);
+    v_alphabeta0[1] = -150*sin(2*M_PI/9);
+    v_alphabeta0[2] = 0;
+    // Set analytical solution:
+    ana_solution[0] = 1.37e-5;
+    ana_solution[1] = 7.85e-6 + 1.37e-5;
+    ana_solution[2] = 7.85e-6 + 1.48e-5 + 1.37e-5;
+    // Calculate numerical solution:
+    synthesize_bench(num_solution, v_alphabeta0, V_dc, T_pwm);
+    // Calculate diff to expected result (abs. error):
+    vectorMul(3, ana_solution, -1, ana_solution);
+    vectorSum(3, num_solution, ana_solution, diff);
+    // Check if error is within tolerance;
+    mu_assert("error: for v_alphabeta0 = 150 < 220deg --> t_abc = [1.37e-5, 2.16e-5, 3.64e-5]", norm2(3, diff) < tol);
+
+    return 0;
+}
+
 // Add tests to run below:
 static char* all_tests() {
     mu_run_test(test_matrixMul);
     mu_run_test(test_norm2);
     mu_run_test(test_park_to_clarke);
+    mu_run_test(test_park_to_clarke_bench);
     mu_run_test(test_synthesize);
+    mu_run_test(test_synthesize_bench);
     return 0;
 } 
 
