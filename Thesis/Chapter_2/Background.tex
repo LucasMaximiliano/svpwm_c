@@ -238,7 +238,7 @@ The SPDTs are considered ideal, meaning that there is no delay or interlock time
 
 By controlling when each switch changes state, it is possible to alter the shape of the a, b and c phase voltages in a process called \textit{modulation}. There are different modulation techniques, such as pulse-width modulation (PWM). It is a prominent choice for many applications.
 
-A common implementation of this method consists of the comparison between a desired sinusoidal voltage reference for each separate phase and a triangle wave carrier signal. The result of this comparison will create a switching signal that is fed directly to the inverter leg: If the sinusoidal reference is bigger than the triangle wave carrier, then the switch state is 1; otherwise it is 0 (see \cref{fig:sine-triangle-pwm}). 
+A common implementation of this method consists of the comparison between a desired sinusoidal voltage reference for each separate phase and a triangle wave carrier signal, known as sine-triangle pulse-width modulation (STPWM). The result of this comparison will create a switching signal that is fed directly to the inverter leg: If the sinusoidal reference is bigger than the triangle wave carrier, then the switch state is 1; otherwise it is 0 (see \cref{fig:sine-triangle-pwm}). 
 
 \begin{figure}[h]
 \centering

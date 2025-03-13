@@ -16,7 +16,8 @@
 \contentsline {figure}{\numberline {3.6}{\ignorespaces Speed controller in the Simulink model\relax }}{15}{figure.caption.16}%
 \contentsline {figure}{\numberline {3.7}{\ignorespaces Space-vector hexagon\relax }}{15}{figure.3.7}%
 \contentsline {figure}{\numberline {3.8}{\ignorespaces Centre-aligned PWM pattern for the first SVPWM sector (between $V_1$ and $V_3$)\relax }}{16}{figure.caption.17}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Reference function generation in SVPWM\relax }}{19}{figure.caption.19}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Space-vector pulse-width modulation\relax }}{19}{figure.caption.19}%
+\addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

@@ -117,6 +117,7 @@ SI & International System of Units\\
 SO & Symmetrical Optimum\\
 SoM & System-on-a-Module\\
 SPDT & Single Pole Double Throw Switch\\
+STPWM & Sine-triangle Pulse-Width Modulation\\
 SVPWM & Space-Vector Pulse-Width Modulation\\
 \end{tabular}
 \clearpage
@@ -124,187 +125,149 @@ SVPWM & Space-Vector Pulse-Width Modulation\\
 \chapter{Source code} \label{chapter:appendix_source_code}
 \begin{lstlisting}[style=matlabstyle, caption={MATLAB script for running C code as a Simulink block}, label={lst:genSFnc}]
 specs = legacy_code('initialize');
-specs.SFunctionName = 'compute_on_time';
-specs.OutputFcnSpec = 'void compute_on_time(double y1[3], double u1[3], double u2)';
-specs.SourceFiles = {'main.c', 'svpwm.c'};
-specs.HeaderFiles = {'config.h', 'svpwm.h'};
-specs.HostLibFiles = {'libgsl.dylib', 'libgslcblas.dylib'};
+specs.SFunctionName = 'compute_on_time_bench';
+specs.OutputFcnSpec = 'void compute_on_time_bench(double y1[3], double u1[3], double u2)';
+specs.SourceFiles = {'testbench.c'};
+specs.HeaderFiles = {'config.h', 'testbench.h'};
 specs.SrcPaths = {'../../src'};
-specs.IncPaths = {'../../src', '/opt/homebrew/opt/gsl/include'};
-specs.LibPaths = {'/opt/homebrew/opt/gsl/lib/'};
-legacy_code('generate_for_sim', specs, '-lgsl -lgslcblas -lm');
+specs.IncPaths = {'../../src'};
+legacy_code('generate_for_sim', specs, '-lm');
 \end{lstlisting}
 
-\begin{lstlisting}[style=cstyle, caption={main.c}, label={lst:main.c}]
-#include <gsl/gsl_linalg.h>
-#include "svpwm.h"
+\begin{lstlisting}[style=cstyle, caption={testbench.c}, label={lst:testbench.c}]
+#include "testbench.h"
 #include "config.h"
 
-void compute_on_time(double on_time_arr[], const double v_dq0_arr[], const double theta_elec_rad)
-{
-    gsl_vector *v_dq0_vec = gsl_vector_alloc(3); // Voltage reference in d-q-frame [V]
-    gsl_vector *v_alphabeta0_vec = gsl_vector_alloc(3); // Voltage reference in alpha-beta-frame [V]
-    gsl_vector *on_time_vec = gsl_vector_alloc(3); // Half the on-time for a, b and c phases [s]
+static void vectorMul(const size_t R, const double *v, const double a, double *result) {
+    // This function performs the multiplication of vector v with the skalar a.
+    for (size_t i = 0; i < R; i++) {
+        result[i] = a*v[i];
+    }
+    return;
+}
 
-    gsl_vector_set(v_dq0_vec, 0, v_dq0_arr[0]);
-    gsl_vector_set(v_dq0_vec, 1, v_dq0_arr[1]);
-    gsl_vector_set(v_dq0_vec, 2, v_dq0_arr[2]);
+static void vectorSum(const size_t R, const double *v, const double *w, double *result) {
+    // This function performs the vector sum v+w.
+    for (size_t i = 0; i < R; i++) {
+        result[i] = v[i] + w[i];
+    }
+    return;
+ }
 
-    park_to_clarke(v_alphabeta0_vec, v_dq0_vec, theta_elec_rad);
-    synthesize(on_time_vec, v_alphabeta0_vec, V_DC, T_PWM);
+static void matrixMul(const size_t R1, const size_t C1, const size_t R2, const double A[R1][C1],
+ const double v[R2], double result[R1]) {
+    // This functions performs the matrix-vector multiplication A*v.
+	if (C1 != R2) {
+		printf("ERROR: #cols of matrix != #rows of vector\n");
+		return;
+	}
 
-    on_time_arr[0] = gsl_vector_get(on_time_vec, 0);
-    on_time_arr[1] = gsl_vector_get(on_time_vec, 1);
-    on_time_arr[2] = gsl_vector_get(on_time_vec, 2);
-
-    gsl_vector_free(v_dq0_vec);
-    gsl_vector_free(v_alphabeta0_vec);
-    gsl_vector_free(on_time_vec);
+    for (size_t i = 0; i < R1; i++) {
+		result[i] = 0;
+		for (size_t j = 0; j < R2; j++) {
+			result[i] += A[i][j] * v[j];
+		}
+	}
 
     return;
 }
-\end{lstlisting}
 
-\begin{lstlisting}[style=cstyle, caption={svpwm.c}, label={lst:svpwm.c}]
-#include "svpwm.h"
+static double norm2(const size_t R, const double *v) {
+    // This function performs the euclidian norm ||v||.
+    double result = 0;
+    for (size_t i = 0; i < R; i++) {
+        result += v[i]*v[i];
+    }
 
-void park_to_clarke(gsl_vector *v_alphabeta0, const gsl_vector *v_dq0, const double theta_rad) {
+    return sqrt(result);
+}
+
+void compute_on_time_bench(double t_abc[], const double v_dq0[], const double theta_elec_rad) {
+    // This function calculates half the on-time for the phases a, b and c
+    // based on a desired output voltage in the d-q frame.
+    double v_alphabeta0[3];
+
+    park_to_clarke_bench(v_alphabeta0, v_dq0, theta_elec_rad);
+    synthesize_bench(t_abc, v_alphabeta0, V_DC, T_PWM);
+
+    return;
+}
+
+static void park_to_clarke_bench(double *v_alphabeta0, const double *v_dq0, const double theta_rad) {
     // This function implements the Park to Clark transform for an
     // a-phase to q-axis alignment. Theta is the electric angle.
-    double transform_entries[] = {
-        sin(theta_rad), cos(theta_rad), 0,
-       -cos(theta_rad), sin(theta_rad), 0,
-        0,              0,              1
-    };
-    const gsl_matrix_view T_view = gsl_matrix_view_array(transform_entries, 3, 3);
-    const gsl_matrix *T = &T_view.matrix;
-    gsl_blas_dgemv(CblasNoTrans, 1, T, v_dq0, 0, v_alphabeta0);
+    double transform[3][3] = {{ sin(theta_rad), cos(theta_rad), 0},
+                              {-cos(theta_rad), sin(theta_rad), 0},
+                              { 0,              0,              1}};
+    matrixMul(3, 3, 3, transform, v_dq0, v_alphabeta0);
     return;
 }
 
-void synthesize(gsl_vector *t_abc, const gsl_vector *v_alphabeta0, const double V_dc, const double T_pwm) {
+static void synthesize_bench(double *t_abc, const double *v_alphabeta0, const double V_dc, const double T_pwm) {
     // This function calculates half the on-time for the phases a, b and c
     // based on a desired output voltage in the alpha-beta frame.
-    gsl_vector *t_space_vec = gsl_vector_alloc(3);
-    const double V_ref = gsl_blas_dnrm2(v_alphabeta0);
-    const double phi_ref = atan2(gsl_vector_get(v_alphabeta0, 1), gsl_vector_get(v_alphabeta0, 0));
-    const double tau = sqrt(3) * V_ref/V_dc * T_pwm/2;
-    
-    gsl_vector_set_zero(t_abc);
+    double t_space_vec[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+    const double V_ref    = norm2(3, v_alphabeta0);
+    const double phi_ref  = atan2(v_alphabeta0[1], v_alphabeta0[0]);
+    const double tau      = sqrt(3) * V_ref/V_dc * T_pwm/2.0;
     
     if(0 <= phi_ref && phi_ref < M_PI/3) {
         // Sector 1
-        double t1 = tau * cos(phi_ref+M_PI/6);
-        double t3 = tau * cos(phi_ref-M_PI_2);
-        double t7 = (T_pwm/2.0 - t1 - t3)/2.0;
-        gsl_vector_set(t_space_vec, 0, t1);
-        gsl_vector_set(t_space_vec, 1, t3);
-        gsl_vector_set(t_space_vec, 2, t7);
-        double space_vec_to_abc_entries[] = {
-            1, 1, 1,
-            0, 1, 1,
-            0, 0, 1
-        };
-        const gsl_matrix_view space_vec_to_abc_view = gsl_matrix_view_array(space_vec_to_abc_entries, 3, 3);
-        const gsl_matrix *space_vec_to_abc = &space_vec_to_abc_view.matrix;
-        gsl_blas_dgemv(CblasNoTrans, 1, space_vec_to_abc, t_space_vec, 0, t_abc);
+        t_space_vec[1] = tau * cos(phi_ref+M_PI/6);
+        t_space_vec[3] = tau * cos(phi_ref-M_PI_2);
+        t_space_vec[7] = (T_pwm/2.0 - t_space_vec[1] - t_space_vec[3])/2.0;
     } else if(M_PI/3 <= phi_ref && phi_ref < 2*M_PI/3) {
         // Sector 2
-        double t3 = tau * cos(phi_ref-M_PI/6);
-        double t2 = tau * cos(phi_ref-5*M_PI/6);
-        double t7 = (T_pwm/2.0 - t3 - t2)/2.0;
-        gsl_vector_set(t_space_vec, 0, t3);
-        gsl_vector_set(t_space_vec, 1, t2);
-        gsl_vector_set(t_space_vec, 2, t7);
-        double space_vec_to_abc_entries[] = {
-            1, 0, 1,
-            1, 1, 1,
-            0, 0, 1
-        };
-        const gsl_matrix_view space_vec_to_abc_view = gsl_matrix_view_array(space_vec_to_abc_entries, 3, 3);
-        const gsl_matrix *space_vec_to_abc = &space_vec_to_abc_view.matrix;
-        gsl_blas_dgemv(CblasNoTrans, 1, space_vec_to_abc, t_space_vec, 0, t_abc);
+        t_space_vec[3] = tau * cos(phi_ref-M_PI/6);
+        t_space_vec[2] = tau * cos(phi_ref-5*M_PI/6);
+        t_space_vec[7] = (T_pwm/2.0 - t_space_vec[3] - t_space_vec[2])/2.0;
     } else if(2*M_PI/3 <= phi_ref && phi_ref < M_PI) {
         // Sector 3
-        double t2 = tau * cos(phi_ref-M_PI_2);
-        double t6 = tau * cos(phi_ref-7*M_PI/6);
-        double t7 = (T_pwm/2.0 - t2 - t6)/2.0;
-        gsl_vector_set(t_space_vec, 0, t2);
-        gsl_vector_set(t_space_vec, 1, t6);
-        gsl_vector_set(t_space_vec, 2, t7);
-        double space_vec_to_abc_entries[] = {
-            0, 0, 1,
-            1, 1, 1,
-            0, 1, 1
-        };
-        const gsl_matrix_view space_vec_to_abc_view = gsl_matrix_view_array(space_vec_to_abc_entries, 3, 3);
-        const gsl_matrix *space_vec_to_abc = &space_vec_to_abc_view.matrix;
-        gsl_blas_dgemv(CblasNoTrans, 1, space_vec_to_abc, t_space_vec, 0, t_abc);
+        t_space_vec[2] = tau * cos(phi_ref-M_PI_2);
+        t_space_vec[6] = tau * cos(phi_ref-7*M_PI/6);
+        t_space_vec[7] = (T_pwm/2.0 - t_space_vec[2] - t_space_vec[6])/2.0;
     } else if(-M_PI <= phi_ref && phi_ref < -2*M_PI/3) {
         // Sector 4
-        double t6 = tau * cos(phi_ref-5*M_PI/6);
-        double t4 = tau * cos(phi_ref-3*M_PI_2);
-        double t7 = (T_pwm/2.0 - t6 - t4)/2.0;
-        gsl_vector_set(t_space_vec, 0, t6);
-        gsl_vector_set(t_space_vec, 1, t4);
-        gsl_vector_set(t_space_vec, 2, t7);
-        double space_vec_to_abc_entries[] = {
-            0, 0, 1,
-            1, 0, 1,
-            1, 1, 1
-        };
-        const gsl_matrix_view space_vec_to_abc_view = gsl_matrix_view_array(space_vec_to_abc_entries, 3, 3);
-        const gsl_matrix *space_vec_to_abc = &space_vec_to_abc_view.matrix;
-        gsl_blas_dgemv(CblasNoTrans, 1, space_vec_to_abc, t_space_vec, 0, t_abc);
+        t_space_vec[6] = tau * cos(phi_ref-5*M_PI/6);
+        t_space_vec[4] = tau * cos(phi_ref-3*M_PI_2);
+        t_space_vec[7] = (T_pwm/2.0 - t_space_vec[6] - t_space_vec[4])/2.0;
     } else if(-2*M_PI/3 <= phi_ref && phi_ref < -M_PI/3) {
         // Sector 5
-        double t4 = tau * cos(phi_ref-7*M_PI/6);
-        double t5 = tau * cos(phi_ref-11*M_PI/6);
-        double t7 = (T_pwm/2.0 - t4 - t5)/2.0;
-        gsl_vector_set(t_space_vec, 0, t4);
-        gsl_vector_set(t_space_vec, 1, t5);
-        gsl_vector_set(t_space_vec, 2, t7);
-        double space_vec_to_abc_entries[] = {
-            0, 1, 1,
-            0, 0, 1,
-            1, 1, 1
-        };
-        const gsl_matrix_view space_vec_to_abc_view = gsl_matrix_view_array(space_vec_to_abc_entries, 3, 3);
-        const gsl_matrix *space_vec_to_abc = &space_vec_to_abc_view.matrix;
-        gsl_blas_dgemv(CblasNoTrans, 1, space_vec_to_abc, t_space_vec, 0, t_abc);
+        t_space_vec[4] = tau * cos(phi_ref-7*M_PI/6);
+        t_space_vec[5] = tau * cos(phi_ref-11*M_PI/6);
+        t_space_vec[7] = (T_pwm/2.0 - t_space_vec[4] - t_space_vec[5])/2.0;
     } else if(-M_PI/3 <= phi_ref && phi_ref < 0) {
         // Sector 6
-        double t5 = tau * cos(phi_ref-3*M_PI_2);
-        double t1 = tau * cos(phi_ref-M_PI/6);
-        double t7 = (T_pwm/2.0 - t5 - t1)/2.0;
-        gsl_vector_set(t_space_vec, 0, t5);
-        gsl_vector_set(t_space_vec, 1, t1);
-        gsl_vector_set(t_space_vec, 2, t7);
-        double space_vec_to_abc_entries[] = {
-            1, 1, 1,
-            0, 0, 1,
-            1, 0, 1
-        };
-        const gsl_matrix_view space_vec_to_abc_view = gsl_matrix_view_array(space_vec_to_abc_entries, 3, 3);
-        const gsl_matrix *space_vec_to_abc = &space_vec_to_abc_view.matrix;
-        gsl_blas_dgemv(CblasNoTrans, 1, space_vec_to_abc, t_space_vec, 0, t_abc);
+        t_space_vec[5] = tau * cos(phi_ref-3*M_PI_2);
+        t_space_vec[1] = tau * cos(phi_ref-M_PI/6);
+        t_space_vec[7] = (T_pwm/2.0 - t_space_vec[5] - t_space_vec[1])/2.0;
     } else {
         printf("ERROR: synthesize() failure: phi_ref out of range\n");
     }
 
+    double space_vec_to_abc_transform[3][8] = {{0, 1, 0, 1, 0, 1, 0, 1},
+                                               {0, 0, 1, 1, 0, 0, 1, 1},
+                                               {0, 0, 0, 0, 1, 1, 1, 1}};
+    matrixMul(3, 8, 8, space_vec_to_abc_transform, t_space_vec, t_abc);
+
     return;
-}
-\end{lstlisting}
+}\end{lstlisting}
 
-\begin{lstlisting}[style=cstyle, caption={svpwm.h}, label={lst:svpwm.h}]
-#ifndef _SVPWM_H_
-#define _SVPWM_H_
+\begin{lstlisting}[style=cstyle, caption={testbench.h}, label={lst:testbench.h}]
+#ifndef _TESTBENCH_H_
+#define _TESTBENCH_H_
 
-#include <gsl/gsl_linalg.h>
+#include <math.h>
+#include <stdio.h>
 
-void park_to_clarke(gsl_vector *v_alphabeta0, const gsl_vector *v_dq0, const double theta_rad);
-void synthesize(gsl_vector *DT, const gsl_vector *v_alphabeta0, const double V_dc, const double T_pwm);
-void compute_on_time(double on_time_arr[], const double v_dq0_arr[], const double theta_elec_rad);
+static void vectorMul(const size_t R, const double *v, const double a, double *result);
+static void vectorSum(const size_t R, const double *v, const double *w, double *result);
+static void matrixMul(const size_t R1, const size_t C1, const size_t R2, const double A[R1][C1],
+ const double v[R2], double result[R1]);
+static double norm2(const size_t R, const double *v);
+void compute_on_time_bench(double on_time_arr[], const double v_dq0_arr[], const double theta_elec_rad);
+static void park_to_clarke_bench(double *v_alphabeta0, const double *v_dq0, const double theta_rad);
+static void synthesize_bench(double *t_abc, const double *v_alphabeta0, const double V_dc, const double T_pwm);
 
 #endif
 \end{lstlisting}

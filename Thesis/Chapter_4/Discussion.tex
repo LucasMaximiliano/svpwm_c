@@ -1,0 +1,74 @@
+\setcounter{equation}{0}
+
+\clearpage
+
+\chapter{Discussion}
+
+The goal of this chapter is to examine the results of the present work. To do that, the performance of SVPWM is compared to STPWM by analysing the inverter output voltage in the time and in the frequency domains. This analysis is carried out firstly with the MATLAB simulation described in the previous chapter. Afterwards, both modulation strategies are executed on a test-bench to evaluate the sim-to-real gap and how much it affects the performance of the algorithms.
+
+
+\section{Simulation results}
+
+The simulation environment was built in a modular way to facilitate development. This approach enables easily changing different sub-systems such as filters, controller, motor and, specially relevant for this work, the modulator. By operating a manual switch, it is possible e.g., to select between STPWM, SVPWM or even no modulation at all. The latter represents the ideal case where the desired voltage from FOC is perfectly replicated at the motor terminal. Additionally, the concrete simulation parameters used are listed in tab. \ref{tab:sim-params}.
+
+\begin{table}[h]
+\begin{subtable}{}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Symbol} & \textbf{Name} & \textbf{Value} \\ \hline
+        $\,dt$ & Timestep & 1 $\mu$s \\ \hline
+        $t_{end}$ & Duration & 1 s \\ \hline
+    \end{tabular}
+    \caption*{Panel A: General simulation parameters}
+\end{subtable}
+\bigskip
+\begin{subtable}{}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Symbol} & \textbf{Name} & \textbf{Value} \\ \hline
+        $P_{mN}$ & Nominal mechanical power & 2760 W \\ \hline
+        $I_N$ & Nominal current & 6.3 A \\ \hline
+        $U_N$ & Nominal voltage (line-line) & 380 V \\ \hline
+        $M_N$ & Nominal torque & 8.8 Nm \\ \hline
+        $f_N$ & Nominal frequency & 150 Hz \\ \hline
+        $n_N$ & Nominal speed & 3000 RPM \\ \hline
+        $R_s$ & Stator resistance & 0.95 $\Omega$ \\ \hline
+        $L_s$ & Stator inductance & 0.0096 H \\ \hline
+        $J$ & Rotor moment of inertia & 0.00062 $\text{kg}\text{m}^2$ \\ \hline
+        $c_w$ & Friction coefficient & 0.0012 Nms \\ \hline
+        $\psi_{pm}$ & Permanent magnet flux linkage & 0.26 Vs \\ \hline
+        $p$ & Pole pair number & 3 \\ \hline
+    \end{tabular}
+    \caption*{Panel B: Motor parameters}
+\end{subtable}
+\bigskip
+\begin{subtable}{}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Symbol} & \textbf{Name} & \textbf{Value} \\ \hline
+        $V_{dc}$ & DC-link voltage & $400\sqrt{2}$ V \\ \hline
+        $T_{PWM}$ & PWM period & 100 $\mu$s \\ \hline
+        $T_{g,i}$ & Current filter time constant & 0.1 ms \\ \hline
+        $T_{g,\omega}$ & Speed filter time constant & 0.1 ms \\ \hline
+    \end{tabular}
+    \caption*{Panel C: Further model parameters}
+\end{subtable}
+\caption{List of simulation parameters}
+\label{tab:sim-params}
+\end{table}
+
+
+
+\section{Test bench results}
+
+% Give a high-level overview of the test-bench
+
+
+
+
+
+
+\cleardoublepage

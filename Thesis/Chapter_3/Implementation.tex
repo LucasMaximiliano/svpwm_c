@@ -2,12 +2,11 @@
 
 \clearpage
 
-\chapter{Implementation and Results}
+\chapter{Implementation}
 
 
 
-This chapter details the implementation of the project and its results. First, the programming framework including the used software tools is described. Next, the design process of the field-oriented controller (FOC) as a key part of the validation structure is explained in depth. The main focus of the chapter, however, lies at the description of the space-vector pulse-width modulation (SVPWM) technique and how it can be translated into C code for running in a real-time control system. Finally, the performance of SVPWM is compared to standard PWM.
-
+This chapter details the implementation of the project. First, the programming framework including the used software tools is described. Next, the design process of the field-oriented controller (FOC) as a key part of the validation structure is explained in depth. The main focus of the chapter, however, lies at the description of the space-vector pulse-width modulation (SVPWM) technique and how it can be translated into C code for running in a real-time control system.
 
 
 \section{Programming framework}
@@ -195,7 +194,7 @@ Again, just like in the current control loop, because of the non-linearity gener
 
 
 
-\section{Space-vector pulse-width modulation (SVPWM) algorithm}
+\section{Space-vector pulse-width modulation algorithm}
 The SVPWM approach differs from standard PWM by processing the voltage reference as a phasor in the $\alpha \beta$-frame, instead of each separate phase in the abc-frame. This method has advantages such as less harmonic content and switching losses, which in turn lead to less torque fluctuations and heating of the machine. Due to third harmonic injection, it is also possible to achieve higher voltages at the inverter output than with standard PWM.
 
 Recall the binary notation used to describe the states of the switches in a 2 level voltage-source inverter, presented in section \ref{sec:power-electronics}. Using this notation, all possible states of the entire inverter can be represented as in the following table. Transforming these states from the abc- to the $\alpha \beta$-frame using the Clarke transformation presented in section \ref{sec:clarke} and connecting the tip of the resulting space-vectors creates the so called space-vector hexagon shown below.
@@ -345,7 +344,9 @@ There are many subsets of $\{\bm{V_0},\bm{V_1},...,\bm{V_7}\}$ that could serve 
 	\label{fig:centre-aligned-pwm}
 \end{figure}
 
-\subsection{Derivation of on-times}
+
+
+\subsection{Derivation of modulation signal}
 Equation (\ref{eq:pwm}) can be expressed in cartesian form as
 \begin{equation}
 	t_1\frac{2}{3}V_{dc}+t_3\frac{2}{3}V_{dc} \Big(\cos \frac{\pi}{3}+j\sin \frac{\pi}{3} \Big)=V_{ref}\frac{T_{PWM}}{2}(\cos \varphi_{ref}+j\sin \varphi_{ref}) 
@@ -438,13 +439,18 @@ Finally, the on-times for phases a, b and c can be computed as a linear combinat
 	\end{bmatrix}
 \end{equation} 
 
-\textcolor{red}{In order to create the inverter switching signal, a reference $r_j$ for comparison with a triangle wave carrier is generated from the phase on-times, as depicted in \cref{fig:triangle-comp-svpwm}. Here, unlike the sine-triangle approach mentioned in section \ref{sec:power-electronics}, the reference has a 3rd harmonic component \cite{holtz_pulsewidth_1994}. Assuming centre-aligned PWM, the crossing point between $r_j$ and the triangle carrier should be at $\frac{T_{PWM}}{2}-t_j$, that is}
+In order to create the inverter switching signal, the duty-cycle $DT_j$ must be computed from the phase on-times for comparison with a triangle wave carrier. The duty-cycle is defined as
 \begin{equation}
-	r_j=\text{tri}\Big(\frac{T_{PWM}}{2}-t_j \Big)=-\frac{2}{T_{PWM}/2}\Big(\frac{T_{PWM}}{2}-t_j\Big)+1
+	DT_j = \frac{T_{ON,j}}{T_{PWM}} = \frac{t_j}{T_{PWM}/2}
 \end{equation}
+
+Because the standard triangle wave carrier in Simulink ranges from -1 to 1 and the duty-cycle from 0 to 1, it is necessary to scale the duty-cycle by 2 and shift it down by 1 before comparing with the carrier. Thus, the reference signal $r_j$ equals
+
 \begin{equation}
-	\Leftrightarrow r_j=\frac{4}{T_{PWM}}t_j-1
+	r_j = 2DT_j - 1
 \end{equation}
+
+Alternatively, re-defining the carrier to fit inside the range of 0 to 1 is also possible. The resulting modulation processes is shown in \cref{fig:space-vector-pwm} with added inverter gain so the image stays consistent with the sine-triangle PWM example from \cref{fig:sine-triangle-pwm}.
 
 \begin{figure}[h]
 \centering
@@ -486,43 +492,11 @@ Finally, the on-times for phases a, b and c can be computed as a linear combinat
         			\addlegendentry{3rd Harmonic}
     		\end{axis}
 		
-		% Middle plot: Zoom-in on upper plot
-		\begin{axis}[
-        			width=12cm,
-        			height=6cm,
-			at={(0,-6cm)},
-        			xmin=0, xmax=2,
-        			ymin=-1.2, ymax=1.2,
-        			xlabel={Time},
-        			ylabel={Amplitude},
-        			axis lines=middle,
-        			grid=major,
-        			title={\textbf{Carrier and Reference Signal (x10 Zoom-In)}},
-        			legend pos=north east,
-        			xlabel style={at={(axis description cs:1,0.5)}, anchor=west},
-        			ylabel style={at={(axis description cs:0,1)}, anchor=south},
-			xtick = {0.2, 0.5, 1},
-			xticklabels = {$\frac{T_{PWM}}{2}-t_j$, $\frac{T_{PWM}}{2}$, $T_{PWM}$},
-			ytick = {-1, 1},
-			yticklabels = {$-V_{dc}/2$, $V_{dc}/2$},
-    		]
-        			% Triangle wave carrier
-        			\addplot[blue, thick, samples=1000, domain=0:2] {
-            			4*abs(mod(x, 1) - 0.5) - 1
-        			};
-	        		\addlegendentry{Triangle Carrier}
-	
-        			% Reference
-        			\addplot[red, thick, samples=500, domain=0:2] {2/3*sqrt(3)*sin(deg(2*pi/10*x))+(2/3*sqrt(3)-1)*sin(deg(6*pi/10*x))};
-        			\addlegendentry{Reference}
-			
-    		\end{axis}
-
     		% Lower plot: Switching signal
     		\begin{axis}[
         			width=12cm,
         			height=4cm,
-        			at={(0,-7.5cm)},
+        			at={(0,-1.5cm)},
         			anchor=north west,
         			xmin=0, xmax=2,
         			ymin=0, ymax=1.2,
@@ -530,22 +504,21 @@ Finally, the on-times for phases a, b and c can be computed as a linear combinat
         			ylabel={Switch State},
         			axis lines=middle,
         			grid=major,
-        			title={\textbf{Switching Signal (x10 Zoom-In)}},
-        			xlabel style={at={(axis description cs:1,0.15)}, anchor=west},
+        			title={\textbf{Switching Signal}},
+        			xlabel style={at={(axis description cs:1,0)}, anchor=west},
         			ylabel style={at={(axis description cs:0,1)}, anchor=south},
-			xtick = {0.2, 0.5, 1},
-			xticklabels = {$\frac{T_{PWM}}{2}-t_j$, $\frac{T_{PWM}}{2}$, $T_{PWM}$},
+			xtick = \empty,
 			ytick = {1},
 			yticklabels = {1},
     		]
         			% Switching signal
         			\addplot[black, thick, samples=1000, domain=0:2] {
-            			(2/3*sqrt(3)*sin(deg(2*pi/10*x))+(2/3*sqrt(3)-1)*sin(deg(6*pi/10*x)) > 4*abs(mod(x, 1) - 0.5) - 1) ? 1 : 0
+            			(2/3*sqrt(3)*sin(deg(2*pi*x))+(2/3*sqrt(3)-1)*sin(deg(6*pi*x)) > 4*abs(mod(x*10, 1) - 0.5) - 1) ? 1 : 0
         			};
     		\end{axis}
 	\end{tikzpicture}
-	\caption{Reference function generation in SVPWM}
-	\label{fig:triangle-comp-svpwm}
+	\caption{Space-vector pulse-width modulation}
+	\label{fig:space-vector-pwm}
 \end{figure}
 
 At first glance, the presence of additional harmonic content in the reference signal may seem like an issue, but it is truly a benefit. The maximum available voltage for the output of the inverter is the DC-link voltage. With a pure sine reference e.g., as in sine-triangle PWM, the RMS value of the fundamental waveform at the output can only reach about 85\% of the full DC-link voltage. However, by adding a 3rd harmonic component, it is possible to raise the RMS value by the missing 15\%, despite the resulting reference signal still being limited to the DC-link voltage \cite{holtz_pulsewidth_1994}.
@@ -553,13 +526,13 @@ At first glance, the presence of additional harmonic content in the reference si
 
 
 \subsection{Pseudocode}
-The algorithm described above can be translated into pseudocode as follows. For the concrete implementation in C, please refer to app. \ref{chapter:appendix_source_code}.
+The algorithm described above can be translated into pseudocode as shown in alg.~\ref{alg:svpwm}. For the concrete implementation in C, please refer to app. \ref{chapter:appendix_source_code}.
 
 \begin{algorithm}[ht]
 \caption{SVPWM: Generate phase on-times using space-vector modulation}
 \begin{algorithmic}[1]
 \REQUIRE $\bm{v_{dq}}^* , \theta_{elec}$ \COMMENT{Input: Desired output voltage in dq-frame and current motor angle}
-\ENSURE $\bm{duty\_cycle} = [T_a; T_b; T_c]$ \COMMENT{Output: On-time for phase voltages in abc-frame}
+\ENSURE $[t_a; t_b; t_c]$ \COMMENT{Output: On-time for phase voltages in abc-frame}
 \STATE $\bm{v_{\alpha \beta}}^* \gets park\_to\_clarke(\bm{v_{dq}}^*, \theta_{elec})$
 % Sector 1
 \IF{$0 \leq \arg(\bm{v_{\alpha \beta}}) \land \arg(\bm{v_{\alpha \beta}}) < \frac{\pi}{3}$ \COMMENT{Hexagon sector 1}}
@@ -601,22 +574,8 @@ The algorithm described above can be translated into pseudocode as follows. For 
 	\STATE $print(\text{ERROR: reference arg out of range})$
 \ENDIF
 \end{algorithmic}
+\label{alg:svpwm}
 \end{algorithm}
-
-% Briefly talk about implementation of the remaining blocks (motor, inverter, filters)
-
-\section{Simulation results}
-
-% Explain all different simulink modes and what they show
-
-
-
-\section{Test bench results}
-
-% Give a high-level overview of the test-bench
-
-
-
 
 
 
