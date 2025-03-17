@@ -22,20 +22,19 @@ L_s = 0.0096; % Stator inductance [H]
 
 %%% Mechanical:
 J      = 6.2e-4; % Rotor moment of inertia       [kg*m^2]
+c_w    = 1.2e-3; % Friction coefficient          [Nms]
 Psi_pm = 0.26;   % Permanent magnet flux linkage [Vs]
 p      = 3;      % Pole pair number
 
 %%   Motor control parameters:
 %%%  Power electronics:
-U_dc  = 400*sqrt(2); % DC-link voltage [V]
+%U_dc  = 400*sqrt(2); % DC-link voltage [V]
+U_dc = 380*sqrt(2);
 T_PWM = 100e-6;      % Period of carrier signal [s]
-%%%  V/Hz control:
-t_acc   = 3/5*t_end;   % Acceleration time      [s]
-f_start = 0;           % Initial ramp frequency [Hz]
-f_end   = 30;          % Final ramp frequency   [Hz]
+%%%  Control input:
+t_acc   = 3/5*t_end; % Acceleration time      [s]
 %%%  FOC control:
-K_inv      = 2*U_dc/3;  % Inverter model (PT1) gain
-                      % (SVPWM: 2*U_dc/3, STPWM: U_dc/2, ideal case: 1)
+K_inv      = 1;       % Inverter model (PT1) gain
 Tau_inv    = T_PWM;   % Inverter model (PT1) time constant [s]
 K_m        = 1/R_s;   % Motor model (PT1) gain
 Tau_m      = L_s/R_s; % Motor model (PT1) time constant    [s]
