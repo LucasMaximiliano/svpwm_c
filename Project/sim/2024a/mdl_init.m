@@ -28,12 +28,10 @@ p      = 3;      % Pole pair number
 
 %%   Motor control parameters:
 %%%  Power electronics:
-U_dc  = 400*sqrt(2); % DC-link voltage [V]
+U_dc = 380*sqrt(2);  % DC-link voltage [V]
 T_PWM = 100e-6;      % Period of carrier signal [s]
-%%%  V/Hz control:
-t_acc   = 3/5*t_end;   % Acceleration time      [s]
-f_start = 0;           % Initial ramp frequency [Hz]
-f_end   = 30;          % Final ramp frequency   [Hz]
+%%%  Control input:
+t_acc   = 3/5*t_end; % Acceleration time      [s]
 %%%  FOC control:
 K_inv      = 1;       % Inverter model (PT1) gain
 Tau_inv    = T_PWM;   % Inverter model (PT1) time constant [s]
