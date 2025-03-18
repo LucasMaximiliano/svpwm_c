@@ -6,7 +6,7 @@
 
 
 
-This chapter details the implementation of the project. First, the programming framework including the used software tools is described. Next, the design process of the field-oriented controller (FOC) as a key part of the validation structure is explained in depth. The main focus of the chapter, however, lies at the description of the space-vector pulse-width modulation (SVPWM) technique and how it can be translated into C code for running in a real-time control system.
+This chapter details the implementation of the project. First, the programming framework including the used software tools is described. Next, the design process of Field-Oriented Control (FOC) as a key part of the validation structure is explained in depth. The main focus of the chapter, however, lies at the description of the space-vector pulse-width modulation (SVPWM) technique and how it can be translated into C code for running in a real-time control system.
 
 
 \section{Programming framework}
@@ -19,9 +19,9 @@ During the development with C, a minimal unit testing framework was used. All fu
 
 
 \section{Controller design}
-The controller selected for simulation is a FOC. This controller receives a speed reference as the input and computes the phase voltages needed for the motor to achieve the desired velocity. It is a state feedback controller that requires observations of the motor speed and phase currents.
+The controller selected for simulation is a FOC. This controller receives a speed reference as the input and computes the phase voltages needed for the motor to achieve the desired velocity. Furthermore, it requires observations of the motor speed and phase currents to operate.
 
-The FOC follows a cascaded control architecture consisting of 2 PI controllers: The inner control loop takes care of regulating the phase voltages $\bm{u_{sdq0}}^* = [u_{sd}^*, u_{sq}^*, 0]^T$ based on a phase current reference $\bm{i_{sdq0}}^* = [i_{sd}^*, i_{sq}^*, 0]^T$, whereas the outer control loop is responsible for generating the aforementioned phase current reference based on a speed reference $\omega_r^*$.
+The FOC follows a cascaded control architecture consisting of 2 loops: The inner control loop takes care of regulating the phase voltages $\bm{u_{sdq0}}^* = [u_{sd}^*, u_{sq}^*, 0]^T$ based on a phase current reference $\bm{i_{sdq0}}^* = [i_{sd}^*, i_{sq}^*, 0]^T$, whereas the outer control loop is responsible for generating the aforementioned phase current reference based on a speed reference $\omega_r^*$. In this implementation, PI controllers are used in both loops.
 
 \begin{figure}[h]
 	\centering
@@ -29,7 +29,7 @@ The FOC follows a cascaded control architecture consisting of 2 PI controllers: 
 	\caption{Cascaded control structure of FOC in the Simulink model}
 \end{figure}
 
-Note that the d-axis current reference $i_{sd}^*$ is permanently set to zero and that the implemented speed controller only provides a q-axis current reference $i_{sq}^*$. This is due to the fact that the machine is never operated in field-weakening mode. Note also that the current controller receives the electrical speed of the motor $\omega_{elec}$ as input. This quantity can be computed from the mechanical speed $\omega_r$ as shown below, where $p$ is the pole pair number of the rotor.
+Note that the d-axis current reference $i_{sd}^*$ is permanently set to zero and that the implemented speed controller only provides a q-axis current reference $i_{sq}^*$. This is due to the fact that the machine is never operated in field-weakening mode, avoiding the need for a flux controller. Note also that the current controller receives the electrical speed of the motor $\omega_{elec}$ as input. This quantity can be computed from the mechanical speed $\omega_r$ as shown below, where $p$ is the pole pair number of the rotor.
 \begin{equation}
 	\label{eq:omega-elec}
 	\omega_{elec}=p\cdot \omega_r
@@ -38,7 +38,7 @@ Note that the d-axis current reference $i_{sd}^*$ is permanently set to zero and
 
 
 \subsection{Current control loop}
-The current control loop is shown in \cref{fig:current-loop}. Because the electrical time constants are much smaller than the mechanical one, the control plant can be simplified to a PT2 system by combining the inverter and filter time constants into a single time constant \cite{schroder_elektrische_2021}. The corresponding transfer function is 
+The current control loop is shown in Fig. \ref{fig:current-loop}. Because the electrical time constants are much smaller than the mechanical one, the control plant can be simplified to a PT2 system by combining the inverter and filter time constants into a single time constant \cite{schroder_elektrische_2021}. The corresponding transfer function is 
 \begin{equation}
 	G(s)=\frac{K_{inv}}{1+s(T_{inv}+T_{g,i})}\frac{1/R_s}{1+s\frac{L_s}{R_s}}=\frac{K_{inv}/R_s}{[1+s(T_{inv}+T_{g,i})]\cdot (1+s\frac{L_s}{R_s})}
 \end{equation}
@@ -55,10 +55,10 @@ The \textit{modulus optimum} (MO) optimisation method delivers the following con
 	G_K(s)=V_R\frac{1+sT_n}{sT_n}=\underbrace{V_R}_{K_P}+\frac{\overbrace{V_R/T_n}^{K_I}}{s}
 \end{equation}
 \begin{equation}
-	T_n=\frac{L_s}{R_s}
+	T_n=T_1=\frac{L_s}{R_s}
 \end{equation}
 \begin{equation}
-	V_R=\frac{L_s}{2(T_{inv}+T_{g,i})K_{inv}}
+	V_R=\frac{T_1}{2T_{\sigma}V_S}=\frac{L_s}{2(T_{inv}+T_{g,i})K_{inv}}
 \end{equation}
 
 With $V_R$ and $T_n$ it is possible to arrive at the controller gains
@@ -69,7 +69,11 @@ With $V_R$ and $T_n$ it is possible to arrive at the controller gains
 	K_I=K_P\frac{R_s}{L_s}
 \end{equation}
 
-In order to protect the motor against errors in the control algorithm, the controller output is saturated so it can never generate a reference that surpasses the nominal values of the motor. Given the nominal, line-line voltage of the motor $U_N$, it means that
+The inverter output voltage is limited by the available DC-link voltage. Assuming that the drive system has been dimensioned correctly, the DC-link voltage equals $\sqrt{2}U_N$. This physical constraint ...
+
+%Due to the physical limitation of the inverter output voltage, given by the available DC-link voltage $\sqrt{2}U_N$, the controller output is saturated.
+
+%In order to protect the motor against errors in the control algorithm, the controller output is saturated so it can never generate a reference that surpasses the nominal values of the motor. Given the nominal, line-line voltage of the motor $U_N$, it means that
 \begin{equation}
 	||\bm{u_{sdq0}}^*|| \leq \frac{\sqrt{2}U_N}{\sqrt{3}}
 	\label{eq:saturation}
@@ -103,7 +107,7 @@ Additionally, it is possible to use the motor model to compensate for the electr
 	u_{sq} = R_si_{sq} + L_s\frac{di_{sq}}{dt} + \underbrace{\omega_{elec}L_si_{sd} + \omega_{elec}\psi_{pm}}_{u_{sq,EMF}}
 \end{equation}
 
-The voltage components highlighted can be identified as EMF due to their dependency on the speed of the motor $\omega_{elec}$. By scaling these components down with the inverter gain $K_{inv}$ and adding them to the PI controller output, the correction term $u_{EMF'}$ in \cref{fig:current-loop} can be calculated as
+The voltage components highlighted can be identified as EMF due to their dependency on the speed of the motor $\omega_{elec}$. By scaling these components down with the inverter gain $K_{inv}$ and adding them to the PI controller output, the correction term $u_{EMF'}$ in Fig. \ref{fig:current-loop} can be calculated as
 \begin{equation}
 	\bm{u_{EMF'}} = 
 	\begin{bmatrix}
@@ -139,7 +143,7 @@ Following the forward path of the control loop in steady-state yields the result
 	\end{bmatrix}
 \end{equation}
 
-The final PI controller with saturation, anti-windup and EMF compensation is then implemented in Simulink as in \cref{fig:current-controller-simulink}. The light blue section highlights the sub-system inputs. Brown highlights the scopes used during the debugging process and dark blue highlights the actual PI controller. The d- and q-axis currents are controlled independently, but both PI controllers share the same gains $K_P$ and $K_I$. Finally, the yellow section highlights the saturation block.
+The final PI controller with saturation, anti-windup and EMF compensation is then implemented in Simulink as in Fig. \ref{fig:current-controller-simulink}. The light blue section highlights the sub-system inputs. Brown highlights the scopes used during the debugging process and dark blue highlights the actual PI controller. The d- and q-axis currents are controlled independently, but both PI controllers share the same gains $K_P$ and $K_I$. Finally, the yellow section highlights the saturation block.
 
 \begin{figure}[h]
 	\centering
@@ -151,7 +155,7 @@ The final PI controller with saturation, anti-windup and EMF compensation is the
 
 
 \subsection{Speed control loop}
-The speed control loop is shown in \cref{fig:speed-loop}. Here, the entire current control loop is represented by a single PT1 system with unity gain and the time constant $T_{sub}=2(T_{inv}+T_{g,i})-T_{g,i}$. Similarly to the inner loop, the electrical time constants are added together to simplify the system as IT1 \cite{schroder_elektrische_2021}. This is the obtained transfer function of the control plant
+The speed control loop is shown in Fig. \ref{fig:speed-loop}. Here, the entire current control loop is represented by a single PT1 system with unity gain and the time constant $T_{sub}=2(T_{inv}+T_{g,i})-T_{g,i}$. Similarly to the inner loop, the electrical time constants are added together to simplify the system as IT1 \cite{schroder_elektrische_2021}. This is the obtained transfer function of the control plant
 $$G(s)=\frac{1}{1+s(T_{sub}+T_{g,w})}\frac{\frac{3}{2}p\psi_{pm}}{sJ}$$
 $$\Rightarrow G(s)=\frac{\frac{3}{2}p\Psi_{pm}}{sJ[1+s(2T_{inv}+T_{g,i}+T_{g,w})]}$$
 
@@ -183,7 +187,7 @@ Here, just like in the current control loop, the controller output is saturated 
 	|i_{sq}^*| \leq \sqrt{2}I_N
 \end{equation}
 
-Again, just like in the current control loop, because of the non-linearity generated by the saturation operation, a clamping anti-windup mechanism is used. The final PI controller for the speed control loop is implemented in Simulink as in \cref{fig:speed-controller-simulink}.
+Again, just like in the current control loop, because of the non-linearity generated by the saturation operation, a clamping anti-windup mechanism is used. The final PI controller for the speed control loop is implemented in Simulink as in Fig. \ref{fig:speed-controller-simulink}.
 
 \begin{figure}[h]
 	\centering
@@ -284,7 +288,7 @@ Recall the binary notation used to describe the states of the switches in a 2 le
 
 Notice how the special cases $\bm{V_0}$ and $\bm{V_7}$ are not part of the hexagon: Both configurations i.e., connecting all phases to the negative DC-link potential and connecting all phases to the positive DC-link potential, respectively, generate a zero vector at the origin of the $\alpha \beta$-frame.
 
-In order to represent an arbitrary voltage reference $\bm{v_{\alpha \beta}}^*$ using the available space vectors  $\{\bm{V_0},\bm{V_1},...,\bm{V_7}\}$, an average is built between neighbouring inverter configurations within a PWM cycle. In case of centre-aligned PWM it is only needed to analyse half of the PWM period $T_{PWM}$ due to the symmetry of the switching signal, as shown in \cref{fig:centre-aligned-pwm}. By adjusting the on-times $T_{ON,i}=2t_i,i\in\{0,1,...,7\}$ it is possible to scale the space vectors so that the desired voltage is achieved:
+In order to represent an arbitrary voltage reference $\bm{v_{\alpha \beta}}^*$ using the available space vectors  $\{\bm{V_0},\bm{V_1},...,\bm{V_7}\}$, an average is built between neighbouring inverter configurations within a PWM cycle. In case of centre-aligned PWM it is only needed to analyse half of the PWM period $T_{PWM}$ due to the symmetry of the switching signal, as shown in Fig. \ref{fig:centre-aligned-pwm}. By adjusting the on-times $T_{ON,i}=2t_i,i\in\{0,1,...,7\}$ it is possible to scale the space vectors so that the desired voltage is achieved:
 
 \begin{equation}
 	\frac{T_{ON,1}}{T_{PWM}}\bm{V_1}+\frac{T_{ON,3}}{T_{PWM}}\bm{V_3}=\frac{t_1}{T_{PWM}/2}\bm{V_1}+\frac{t_3}{T_{PWM}/2}\bm{V_3}=\bm{v_{\alpha \beta}}^*
@@ -381,7 +385,7 @@ Simplifying the resulting space-vector on-times yields
 \begin{equation}
 	t_3=\frac{V_{ref}}{V_{dc}}\frac{T_{PWM}}{2}\sqrt{3}\cos \Big(\varphi_{ref}-\frac{\pi}{2} \Big)
 \end{equation}
-The same procedure can be repeated for all hexagon sectors \cite{holmes_pulse_2003}. The outcome is summarised in tab. \ref{tab:on-times}. In this implementation, the on-time for the zero vectors is kept equal between $V_0$ and $V_7$. It can be computed by using the fact that, per definition, all space-vector on-times must add up to the total PWM period $T_{PWM}$. For the previous example, it follows that
+The same procedure can be repeated for all hexagon sectors \cite{holmes_pulse_2003}. The outcome is summarised in Tab. \ref{tab:on-times}. In this implementation, the on-time for the zero vectors is kept equal between $V_0$ and $V_7$. It can be computed by using the fact that, per definition, all space-vector on-times must add up to the total PWM period $T_{PWM}$. For the previous example, it follows that
 \begin{equation}
 	t_0=t_7=\frac{1}{2}\Big(\frac{T_{PWM}}{2}-t_1-t_3\Big) \quad t_i=0,i\notin \{0,1,3,7\}
 \end{equation}
@@ -415,7 +419,7 @@ The same procedure can be repeated for all hexagon sectors \cite{holmes_pulse_20
 	\label{tab:on-times}
 \end{table}
 
-Finally, the on-times for phases a, b and c can be computed as a linear combination of the space-vectors, where the space-vector on-times derived above are the weights and $t_j , j \in \{a,b,c\}$ are the resulting on-times for the phases. The mapping in tab. \ref{tab:inverter-configs} defines the corresponding transformation matrix.
+Finally, the on-times for phases a, b and c can be computed as a linear combination of the space-vectors, where the space-vector on-times derived above are the weights and $t_j , j \in \{a,b,c\}$ are the resulting on-times for the phases. The mapping in Tab. \ref{tab:inverter-configs} defines the corresponding transformation matrix.
 
 \begin{equation}
 	\begin{bmatrix}
@@ -450,7 +454,7 @@ Because the standard triangle wave carrier in Simulink ranges from -1 to 1 and t
 	r_j = 2DT_j - 1
 \end{equation}
 
-Alternatively, re-defining the carrier to fit inside the range of 0 to 1 is also possible. The resulting modulation processes is shown in \cref{fig:space-vector-pwm} with added inverter gain so the image stays consistent with the sine-triangle PWM example from \cref{fig:sine-triangle-pwm}.
+Alternatively, re-defining the carrier to fit inside the range of 0 to 1 is also possible. The resulting modulation processes is shown in Fig. \ref{fig:space-vector-pwm} with added inverter gain so the image stays consistent with the sine-triangle PWM example from Fig. \ref{fig:sine-triangle-pwm}.
 
 \begin{figure}[h]
 \centering
@@ -526,7 +530,7 @@ At first glance, the presence of additional harmonic content in the reference si
 
 
 \subsection{Pseudocode}
-The algorithm described above can be translated into pseudocode as shown in alg.~\ref{alg:svpwm}. For the concrete implementation in C, please refer to app. \ref{chapter:appendix_source_code}.
+The algorithm described above can be translated into pseudocode as shown in Alg.~\ref{alg:svpwm}. For the concrete implementation in C, please refer to app. \ref{chapter:appendix_source_code}.
 
 \begin{algorithm}[ht]
 \caption{SVPWM: Generate phase on-times using space-vector modulation}

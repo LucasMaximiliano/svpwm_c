@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.9)  13 MAR 2025 11:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.9)  17 MAR 2025 15:00
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1169,21 +1169,6 @@ Package: enumitem 2019/06/20 v3.9 Customized lists
 \enit@count@id=\count370
 \enitdp@description=\count371
 )
-(/usr/local/texlive/2023/texmf-dist/tex/latex/cleveref/cleveref.sty
-Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
-Package cleveref Info: `hyperref' support loaded on input line 2370.
-LaTeX Info: Redefining \cref on input line 2370.
-LaTeX Info: Redefining \Cref on input line 2370.
-LaTeX Info: Redefining \crefrange on input line 2370.
-LaTeX Info: Redefining \Crefrange on input line 2370.
-LaTeX Info: Redefining \cpageref on input line 2370.
-LaTeX Info: Redefining \Cpageref on input line 2370.
-LaTeX Info: Redefining \cpagerefrange on input line 2370.
-LaTeX Info: Redefining \Cpagerefrange on input line 2370.
-LaTeX Info: Redefining \labelcref on input line 2370.
-LaTeX Info: Redefining \labelcpageref on input line 2370.
-Package cleveref Info: `listings' support loaded on input line 3131.
-)
 (/usr/local/texlive/2023/texmf-dist/tex/latex/caption/caption.sty
 Package: caption 2023/03/12 v3.6j Customizing captions (AR)
 
@@ -1648,7 +1633,7 @@ Overfull \hbox (21.427pt too wide) in paragraph at lines 15--16
  []
 
 
-Underfull \vbox (badness 2478) has occurred while \output is active []
+Underfull \vbox (badness 6348) has occurred while \output is active []
 
  [9
 
@@ -1680,14 +1665,14 @@ File: Chapter_3/Graphics/Images/cascaded_control.png Graphic file (type png)
 Package pdftex.def Info: Chapter_3/Graphics/Images/cascaded_control.png  used o
 n input line 28.
 (pdftex.def)             Requested size: 455.24408pt x 139.54842pt.
-<Chapter_3/Graphics/Images/baCurrentControl.drawio.png, id=392, 594.22pt x 297.
-11pt>
+<Chapter_3/Graphics/Images/baCurrentControl.drawio.png, id=392, 595.22375pt x 2
+97.11pt>
 File: Chapter_3/Graphics/Images/baCurrentControl.drawio.png Graphic file (type 
 png)
 <use Chapter_3/Graphics/Images/baCurrentControl.drawio.png>
 Package pdftex.def Info: Chapter_3/Graphics/Images/baCurrentControl.drawio.png 
  used on input line 48.
-(pdftex.def)             Requested size: 318.66946pt x 159.33989pt.
+(pdftex.def)             Requested size: 318.66946pt x 159.06334pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
@@ -1780,6 +1765,14 @@ Chapter 4.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
+<Chapter_4/Graphics/Images/voltage_spectrum_2025-03-13_11-43-29.png, id=582, 48
+1.0773pt x 385.6809pt>
+File: Chapter_4/Graphics/Images/voltage_spectrum_2025-03-13_11-43-29.png Graphi
+c file (type png)
+<use Chapter_4/Graphics/Images/voltage_spectrum_2025-03-13_11-43-29.png>
+Package pdftex.def Info: Chapter_4/Graphics/Images/voltage_spectrum_2025-03-13_
+11-43-29.png  used on input line 71.
+(pdftex.def)             Requested size: 341.43306pt x 273.7353pt.
 [21
 
 
@@ -1787,33 +1780,35 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 
-] [22])
+] [22] [23 <./Chapter_4/Graphics/Images/voltage_spectrum_2025-03-13_11-43-29.pn
+g (PNG copy)>] [24
+
+])
 \openout2 = `Chapter_7/Conclusion.aux'.
 
  (./Chapter_7/Conclusion.tex
 Chapter 5.
-[23
+[25
 
 
 
 
 
-
-] [24] [25] [26
+] [26] [27] [28
 
 ])
 \openout2 = `Appendix/appendix.aux'.
 
  (./Appendix/appendix.tex
 Appendix A.
-[27
+[29
 
 
 
 
-] [28] [29
+] [30] [31
 
-] [30
+] [32
 
 
 ]
@@ -1822,7 +1817,7 @@ Appendix B.
 File: lstlang1.sty 2023/02/27 1.9 listings language file
 )
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 126.
+nput line 127.
 
 (/usr/local/texlive/2023/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2023/02/27 1.9 listings language file
@@ -1832,49 +1827,49 @@ File: lstmisc.sty 2023/02/27 1.9 (Carsten Heinz)
 )
 Underfull \vbox (badness 1097) has occurred while \output is active []
 
- [31]
+ [33]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [32]
-[33] [34]
+ [34]
+[35] [36]
 Appendix C.
-[35
+[37
 
 
-] [36]
+] [38]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 3
-50.
+51.
  (/usr/local/texlive/2023/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-[37] [38
+[39] [40
 
 ]) (./main.lof)
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
- [39
+ [41
 
 
 
-] [40
+] [42
 
 ] (./main.lot)
 \tf@lot=\write7
 \openout7 = `main.lot'.
 
- [41
+ [43
 
-] [42
+] [44
 
 ] (./main.loa)
 \tf@loa=\write8
 \openout8 = `main.loa'.
 
- [43
+ [45
 
 ]
-[44
+[46
 
 ] (./main.bbl
 ** WARNING: IEEEtran.bst: No hyphenation pattern has been
@@ -1895,7 +1890,7 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ** WARNING: IEEEtran.bst: No hyphenation pattern has been
 ** loaded for the language `en-US'. Using the pattern for
 ** the default language instead.
-) [45
+) [47
 
 ] (./main.aux (./Cover/first_pages.aux) (./Chapter_1/Introduction.aux)
 (./Chapter_2/Background.aux) (./Chapter_3/Implementation.aux)
@@ -1905,16 +1900,16 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 9CAB0655B85D0B96C8F9646C356ACF23;5637.
+(rerunfilecheck)             Checksum: B1C03C93FBF91087326A640C126B82BA;5637.
  ) 
 Here is how much of TeX's memory you used:
- 64434 strings out of 476025
- 1592271 string characters out of 5790018
- 3146051 words of memory out of 5000000
- 83454 multiletter control sequences out of 15000+600000
+ 62819 strings out of 476025
+ 1554305 string characters out of 5790018
+ 3119368 words of memory out of 5000000
+ 81838 multiletter control sequences out of 15000+600000
  579876 words of font info for 150 fonts, out of 8000000 for 9000
  1144 hyphenation exceptions out of 8191
- 104i,19n,120p,1872b,2334s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 104i,19n,120p,1872b,2324s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmbsy
 6.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.
 pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.p
@@ -1934,10 +1929,10 @@ texlive/2023/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/
 2023/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2023/texmf
 -dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2023/texmf-dist/font
 s/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (55 pages, 938257 bytes).
+Output written on main.pdf (57 pages, 1388354 bytes).
 PDF statistics:
- 1060 PDF objects out of 1200 (max. 8388607)
- 895 compressed objects within 9 object streams
- 368 named destinations out of 1000 (max. 500000)
- 493 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1073 PDF objects out of 1200 (max. 8388607)
+ 904 compressed objects within 10 object streams
+ 371 named destinations out of 1000 (max. 500000)
+ 498 words of extra memory for PDF output out of 10000 (max. 10000000)
 

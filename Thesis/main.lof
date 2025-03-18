@@ -2,8 +2,8 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {1.1}{\ignorespaces Full system block diagram of simulated electrical drive\relax }}{2}{figure.caption.4}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Phasor diagram representation of the Clarke transformation {\cite {noauthor_clarke_nodate}}\relax }}{4}{figure.caption.6}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces Phasor diagram representation of the Park transformation {\cite {noauthor_park_nodate}}\relax }}{5}{figure.caption.7}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Space-vector diagram representation of the Clarke transformation {\cite {noauthor_clarke_nodate}}\relax }}{4}{figure.caption.6}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Space-vector diagram representation of the Park transformation {\cite {noauthor_park_nodate}}\relax }}{5}{figure.caption.7}%
 \contentsline {figure}{\numberline {2.3}{\ignorespaces Circuit diagram of a 2 level voltage-source inverter\relax }}{5}{figure.caption.8}%
 \contentsline {figure}{\numberline {2.4}{\ignorespaces Simplified circuit diagram of a 2 level voltage-source inverter\relax }}{6}{figure.caption.9}%
 \contentsline {figure}{\numberline {2.5}{\ignorespaces Sine-triangle pulse-width modulation\relax }}{7}{figure.caption.10}%
@@ -18,6 +18,7 @@
 \contentsline {figure}{\numberline {3.8}{\ignorespaces Centre-aligned PWM pattern for the first SVPWM sector (between $V_1$ and $V_3$)\relax }}{16}{figure.caption.17}%
 \contentsline {figure}{\numberline {3.9}{\ignorespaces Space-vector pulse-width modulation\relax }}{19}{figure.caption.19}%
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Simulated voltage spectrum\relax }}{23}{figure.caption.21}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

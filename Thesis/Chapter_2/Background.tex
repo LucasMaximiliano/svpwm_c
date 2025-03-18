@@ -6,7 +6,7 @@
 
 
 
-This chapter gives a brief overview of the theoretical background which is needed to understand this work. It begins with the dynamic modelling of the motor. There, a short review of the Clark and Park coordinate transformations is presented. This chapter also provides information on the modelling of the power electronics used for simulation i.e., the basic functionality of 2 level voltage-source inverters and the role of modulation for their operation.
+This chapter gives a brief overview of the theoretical background which is needed to understand this work. It begins with the dynamic modelling of the motor. There, a short review of the Clarke and Park coordinate transformations is presented. This chapter also provides information on the modelling of the power electronics used for simulation i.e., the basic functionality of 2 level voltage source inverters and the role of modulation for their operation.
 
 
 
@@ -44,7 +44,7 @@ The PMSM behaviour can be described by the following set of differential equatio
     \caption{List of variables in the motor model}
 \end{table}
 
-In order to arrive at the rotor reference frame used above, starting from the abc reference frame typically used in 3 phase systems, it is necessary to perform the Clarke and Park coordinate transformations. Both transformations are alternative ways of representing a 3 phase system using phasors. The core difference between them is that the Clarke transformation uses a reference frame attached to the stator of the motor, while the Park transformation uses a reference frame attached to the rotor of the motor, thus moving.
+In order to arrive at the rotor reference frame used above, starting from the abc reference frame typically used in 3 phase systems, it is necessary to perform the Clarke and Park coordinate transformations. Both transformations are alternative ways of representing a 3 phase system using space-vectors. The core difference between them is that the Clarke transformation uses a reference frame attached to the stator of the motor, while the Park transformation uses a reference frame attached to the rotor of the motor, thus rotating.
 
 \subsection{Clarke transformation}
 \label{sec:clarke}
@@ -94,13 +94,13 @@ The Clarke coordinate transformation can be computed by the following matrix-vec
     \centering
     \begin{figure}[H]
     	\includegraphics[width=0.7\textwidth]{Chapter_2/Graphics/Images/clarke_transform_axes.png}
-    	\caption{Phasor diagram \\ representation of the Clarke \\ transformation \protect{\cite{noauthor_clarke_nodate}}}
+    	\caption{Space-vector diagram \\ representation of the Clarke \\ transformation \protect{\cite{noauthor_clarke_nodate}}}
     \end{figure}
 \end{minipage}
 
 \vspace{0.5cm}
 
-Note that, in order to represent a phasor, which is a bi-dimensional construct, only 2 parameters are necessary. That is why the result of this transformation has just 2 coordinates $\alpha$ and $\beta$, as opposed to the 3 components a, b, and c.
+Note that, in order to represent a space-vector, which is a bi-dimensional construct, only 2 parameters are necessary. That is why the result of this transformation has just 2 coordinates $\alpha$ and $\beta$, as opposed to the 3 components a, b, and c.
 
 \subsection{Park transformation}
 The Park coordinate transformation can be computed by the following matrix-vector product for an a- to q-axis alignment, as well as its corresponding inverse transformation \cite{krause_paul_c_analysis_2013}.
@@ -148,7 +148,7 @@ The Park coordinate transformation can be computed by the following matrix-vecto
     \centering
     \begin{figure}[H]
     	\includegraphics[width=0.7\textwidth]{Chapter_2/Graphics/Images/park_transform_axes.png}
-	\caption{Phasor diagram \\ representation of the Park \\ transformation \protect{\cite{noauthor_park_nodate}}}
+	\caption{Space-vector diagram \\ representation of the Park \\ transformation \protect{\cite{noauthor_park_nodate}}}
     \end{figure}
 \end{minipage}
 
@@ -234,11 +234,11 @@ Every "leg" of the inverter consists of a complementary structure with 2 transis
 	\label{fig:inverter-circuit}
 \end{figure}
 
-The SPDTs are considered ideal, meaning that there is no delay or interlock time during a change of state of the switches. Their states are each described by a boolean variable where 1 represents a connection to the positive DC-link potential and 0 represents a connection to the negative DC-link potential. The a, b and c phase voltages are accessed by tapping the output voltage of the switches, hence the labelling of the inverter legs in \cref{fig:inverter-circuit}. 
+The SPDTs are considered ideal, meaning that there is no delay or interlock time during a change of state of the switches. Their states are each described by a boolean variable where 1 represents a connection to the positive DC-link potential and 0 represents a connection to the negative DC-link potential. The a, b and c phase voltages are accessed by tapping the output voltage of the switches, hence the labelling of the inverter legs in Fig. \ref{fig:inverter-circuit}. 
 
 By controlling when each switch changes state, it is possible to alter the shape of the a, b and c phase voltages in a process called \textit{modulation}. There are different modulation techniques, such as pulse-width modulation (PWM). It is a prominent choice for many applications.
 
-A common implementation of this method consists of the comparison between a desired sinusoidal voltage reference for each separate phase and a triangle wave carrier signal, known as sine-triangle pulse-width modulation (STPWM). The result of this comparison will create a switching signal that is fed directly to the inverter leg: If the sinusoidal reference is bigger than the triangle wave carrier, then the switch state is 1; otherwise it is 0 (see \cref{fig:sine-triangle-pwm}). 
+A common implementation of this method consists of the comparison between a desired sinusoidal voltage reference for each separate phase and a triangle wave carrier signal, known as sine-triangle pulse-width modulation (STPWM). The result of this comparison will create a switching signal that is fed directly to the inverter leg: If the sinusoidal reference is bigger than the triangle wave carrier, then the switch state is 1; otherwise it is 0 (see Fig. \ref{fig:sine-triangle-pwm}). 
 
 \begin{figure}[h]
 \centering

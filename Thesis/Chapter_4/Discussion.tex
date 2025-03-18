@@ -9,7 +9,7 @@ The goal of this chapter is to examine the results of the present work. To do th
 
 \section{Simulation results}
 
-The simulation environment was built in a modular way to facilitate development. This approach enables easily changing different sub-systems such as filters, controller, motor and, specially relevant for this work, the modulator. By operating a manual switch, it is possible e.g., to select between STPWM, SVPWM or even no modulation at all. The latter represents the ideal case where the desired voltage from FOC is perfectly replicated at the motor terminal. Additionally, the concrete simulation parameters used are listed in tab. \ref{tab:sim-params}.
+The simulation environment was built in a modular way to facilitate development. This approach enables easily changing different sub-systems such as filters, controller, motor and, specially relevant for this work, the modulator. By operating a manual switch, it is possible e.g., to select between STPWM, SVPWM or even no modulation at all. The latter represents the ideal case where the desired voltage from FOC is perfectly replicated at the motor terminal. Additionally, the concrete simulation parameters used are listed in Tab. \ref{tab:sim-params}.
 
 \begin{table}[h]
 \begin{subtable}{}
@@ -60,6 +60,18 @@ The simulation environment was built in a modular way to facilitate development.
 \label{tab:sim-params}
 \end{table}
 
+% Time domain analysis
+\textcolor{red}{Talk about time domain analysis!}
+
+% Frequency domain analysis
+For the spectral analysis of the inverter output, a one-sided fast Fourier transform (FFT) of one of the phase voltages is performed. The resulting amplitude plot can be seen in Fig. \ref{fig:sim-voltage-spectrum}. As expected, SVPWM boasts a higher amplitude peak around the fundamental frequency (150 Hz) of approximately \textcolor{red}{300 V at 176 Hz}, compared to \textcolor{red}{203 V at 170 Hz} from STPWM.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{Chapter_4/Graphics/Images/voltage_spectrum_2025-03-13_11-43-29.png}
+    \caption{Simulated voltage spectrum}
+    \label{fig:sim-voltage-spectrum}
+\end{figure}
 
 
 \section{Test bench results}
