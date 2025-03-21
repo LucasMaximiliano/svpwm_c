@@ -38,7 +38,7 @@ Note that the d-axis current reference $i_{sd}^*$ is permanently set to zero and
 
 
 \subsection{Current control loop}
-The current control loop is shown in Fig. \ref{fig:current-loop}. Because the electrical time constants are much smaller than the mechanical one, the control plant can be simplified to a PT2 system by combining the inverter and filter time constants into a single time constant \cite{schroder_elektrische_2021}. The corresponding transfer function is 
+The current control loop is shown in Fig. \ref{fig:current-loop}. Because the stator time constant $T_s=\frac{L_s}{R_s}$ is much bigger than the inverter and current filter time constants, $T_{inv}$ and $T_{g,i}$, the control plant can be simplified to a PT2 system by combining the smaller time constants into a single one \cite{schroder_elektrische_2021}. The corresponding transfer function is 
 \begin{equation}
 	G(s)=\frac{K_{inv}}{1+s(T_{inv}+T_{g,i})}\frac{1/R_s}{1+s\frac{L_s}{R_s}}=\frac{K_{inv}/R_s}{[1+s(T_{inv}+T_{g,i})]\cdot (1+s\frac{L_s}{R_s})}
 \end{equation}
@@ -55,12 +55,11 @@ The \textit{modulus optimum} (MO) optimisation method delivers the following con
 	G_K(s)=V_R\frac{1+sT_n}{sT_n}=\underbrace{V_R}_{K_P}+\frac{\overbrace{V_R/T_n}^{K_I}}{s}
 \end{equation}
 \begin{equation}
-	T_n=T_1=\frac{L_s}{R_s}
+	T_n=T_1=T_s=\frac{L_s}{R_s}
 \end{equation}
 \begin{equation}
 	V_R=\frac{T_1}{2T_{\sigma}V_S}=\frac{L_s}{2(T_{inv}+T_{g,i})K_{inv}}
 \end{equation}
-
 With $V_R$ and $T_n$ it is possible to arrive at the controller gains
 \begin{equation}
 	K_P=\frac{L_s}{2(T_{inv}+T_{g,i})K_{inv}}
@@ -69,11 +68,7 @@ With $V_R$ and $T_n$ it is possible to arrive at the controller gains
 	K_I=K_P\frac{R_s}{L_s}
 \end{equation}
 
-The inverter output voltage is limited by the available DC-link voltage. Assuming that the drive system has been dimensioned correctly, the DC-link voltage equals $\sqrt{2}U_N$. This physical constraint ...
-
-%Due to the physical limitation of the inverter output voltage, given by the available DC-link voltage $\sqrt{2}U_N$, the controller output is saturated.
-
-%In order to protect the motor against errors in the control algorithm, the controller output is saturated so it can never generate a reference that surpasses the nominal values of the motor. Given the nominal, line-line voltage of the motor $U_N$, it means that
+The inverter output voltage is limited by the available DC-link voltage of $\sqrt{2}U_N$. In order to represent this physical constraint in the drive system model, the controller output is saturated as follows:
 \begin{equation}
 	||\bm{u_{sdq0}}^*|| \leq \frac{\sqrt{2}U_N}{\sqrt{3}}
 	\label{eq:saturation}
@@ -95,11 +90,11 @@ The non-linearity introduced by the saturation block can lead to windup in the i
 
 To avoid this problem, an anti-windup mechanism is used. The clamping method for anti-windup temporarily deactivates the integral path of the PI controller whenever the following conditions are met:
 \begin{enumerate}
-	\item The controller is saturated
+	\item The controller is saturated i.e., $||\bm{u_{sdq0}}^*|| > \frac{\sqrt{2}U_N}{\sqrt{3}}$
 	\item The controller output has the same sign as the error signal i.e., the controller is requesting an increase of the absolute value at the output
 \end{enumerate} 
 
-Additionally, it is possible to use the motor model to compensate for the electromotive force (EMF). Recall the differential equations for the d- and q-axis currents shown in (\ref{eq:dyn-sys}). By using (\ref{eq:omega-elec}) and solving for the d- and q-axis voltages, it follows that
+Additionally, it is possible to use the motor model to compensate for the electromotive force (EMF) by means of feedforward control. Recall the differential equations for the d- and q-axis currents shown in (\ref{eq:dyn-sys}). By using (\ref{eq:omega-elec}) and solving for the d- and q-axis voltages, it follows that
 \begin{equation}
 	u_{sd} = R_si_{sd} + L_s\frac{di_{sd}}{dt} - \underbrace{\omega_{elec}L_si_{sq}}_{u_{sd,EMF}}
 \end{equation}
@@ -120,7 +115,7 @@ The voltage components highlighted can be identified as EMF due to their depende
 	\end{bmatrix}
 \end{equation} 
 
-Following the forward path of the control loop in steady-state yields the result below. The equation shows that the EMF compensation eliminates this disturbance so that the controller can act directly on the voltages that are really applied to the motor.
+Following the forward path of the control loop yields the result below. The equation shows that the EMF compensation eliminates this disturbance so that the controller can act directly on the voltages that are really applied to the motor.
 \begin{equation}
 	\begin{bmatrix}
 			K_{inv} \cdot u_{sd}^* - K_{inv} \cdot -\frac{L_s}{K_{inv}}\omega_{elec}i_{sq} \\
@@ -143,16 +138,27 @@ Following the forward path of the control loop in steady-state yields the result
 	\end{bmatrix}
 \end{equation}
 
-The final PI controller with saturation, anti-windup and EMF compensation is then implemented in Simulink as in Fig. \ref{fig:current-controller-simulink}. The light blue section highlights the sub-system inputs. Brown highlights the scopes used during the debugging process and dark blue highlights the actual PI controller. The d- and q-axis currents are controlled independently, but both PI controllers share the same gains $K_P$ and $K_I$. Finally, the yellow section highlights the saturation block.
-
+The final PI controller with saturation, anti-windup and EMF compensation is then implemented in Simulink as in Fig.~\ref{fig:d-current-controller-simulink}, Fig.~\ref{fig:q-current-controller-simulink} and Fig.~\ref{fig:current-saturation}. The d- and q-axis currents are controlled independently, but both PI controllers share the same gains $K_P$ and $K_I$ since the control plant is the same due to $L_{s,d}=L_{s,q}=L_s$.
+\begin{figure}[h]
+  	\centering
+  	\includegraphics[width=1\linewidth]{Chapter_3/Graphics/Images/d-pi-simulink.png}
+  	\caption{d-Axis PI control structure in the Simulink model}
+	\label{fig:d-current-controller-simulink}
+\end{figure}
+\begin{figure}[h]
+  	\centering
+    	\includegraphics[width=1\linewidth]{Chapter_3/Graphics/Images/q-pi-simulink.png}
+    	\caption{q-Axis PI control structure in the Simulink model}
+	\label{fig:q-current-controller-simulink}
+\end{figure}
 \begin{figure}[h]
 	\centering
-	\includegraphics[width=\textwidth]{Chapter_3/Graphics/Images/simCurrentController.pdf}
-	\caption{Current controller in the Simulink model}
-	\label{fig:current-controller-simulink}
+	\includegraphics[width=1\linewidth]{Chapter_3/Graphics/Images/current-sat.png}
+	\caption{Current controller output saturation in the Simulink model}
+	\label{fig:current-saturation}
 \end{figure}
 
-
+\FloatBarrier
 
 \subsection{Speed control loop}
 The speed control loop is shown in Fig. \ref{fig:speed-loop}. Here, the entire current control loop is represented by a single PT1 system with unity gain and the time constant $T_{sub}=2(T_{inv}+T_{g,i})-T_{g,i}$. Similarly to the inner loop, the electrical time constants are added together to simplify the system as IT1 \cite{schroder_elektrische_2021}. This is the obtained transfer function of the control plant
@@ -195,6 +201,8 @@ Again, just like in the current control loop, because of the non-linearity gener
 	\caption{Speed controller in the Simulink model}
 	\label{fig:speed-controller-simulink}
 \end{figure}
+
+\FloatBarrier
 
 
 
@@ -525,7 +533,7 @@ Alternatively, re-defining the carrier to fit inside the range of 0 to 1 is also
 	\label{fig:space-vector-pwm}
 \end{figure}
 
-At first glance, the presence of additional harmonic content in the reference signal may seem like an issue, but it is truly a benefit. The maximum available voltage for the output of the inverter is the DC-link voltage. With a pure sine reference e.g., as in sine-triangle PWM, the RMS value of the fundamental waveform at the output can only reach about 85\% of the full DC-link voltage. However, by adding a 3rd harmonic component, it is possible to raise the RMS value by the missing 15\%, despite the resulting reference signal still being limited to the DC-link voltage \cite{holtz_pulsewidth_1994}.
+At first glance, the presence of additional harmonic content in the reference signal may seem like an issue, but it is truly a benefit. The maximum available voltage for the output of the inverter is the DC-link voltage. With a pure sine reference e.g., as in sine-triangle PWM, the RMS value of the fundamental waveform at the output can only reach about 85\% of the full DC-link voltage. However, by adding a third harmonic component, it is possible to raise the RMS value by the missing 15\%, despite the resulting reference signal still being limited to the DC-link voltage \cite{holtz_pulsewidth_1994}.
 
 
 

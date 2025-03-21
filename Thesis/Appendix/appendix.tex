@@ -52,6 +52,7 @@ $I_N$ & Nominal machine current\\
 $U_N$ & Nominal, line-line machine voltage\\
 $M_N$ & Nominal, mechanical machine torque\\
 $n_N$ & Nominal, mechanical machine speed (RPM)\\
+$\omega_N$ & Nominal, mechanical machine speed (rad/s)\\
 $f_N$ & Nominal machine frequency\\
 $\bm{u}_s$ & Stator voltage\\
 $\bm{i}_s$ & Stator current\\
@@ -76,9 +77,10 @@ $G_K$ & Controller transfer function\\
 $K_{inv}$ & Inverter gain\\
 $K_P$ & Proportional gain\\
 $K_I$ & Integral gain\\
-$T_{inv}$ & Inverter time constant\\
 $T_{g,i}$ & Current filter time constant\\
 $T_{g,\omega}$ & Speed filter time constant\\
+$T_{inv}$ & Inverter time constant\\
+$T_s$ & Stator time constant\\
 $T_{sub}$ & Current control loop time constant\\
 $u_{EMF}$ & Electromotive force\\
 $u_{EMF}'$ & Electromotive force compensation term\\
@@ -278,8 +280,8 @@ static void synthesize_bench(double *t_abc, const double *v_alphabeta0, const do
 #define _CONFIG_H_
 
 // Inverter parameters:
-//             400*sqrt(2)
-#define V_DC  (400*1.4142135624)
+//             380*sqrt(2)
+#define V_DC  (380*1.4142135624)
 #define T_PWM (100e-6)
 
 #endif
@@ -293,7 +295,7 @@ static void synthesize_bench(double *t_abc, const double *v_alphabeta0, const do
 A quick overview of the two-level inverter test bench has already been given in chapter 3. The complete test bench consists of a real-time controller, 2 \textcolor{red}{PMSMs...?}, 2 two-level voltage source inverters and measurement devices. %It is to be noted that for this test bench no DC link voltage measurement is possible.
 
 \subsection{Real-time computer system}
-The real-time controller used is the UltraZohm platform \cite{noauthor_ultrazohm_nodate}. It is based on the Xilinx Zynq UltraScale+ multiprocessor system-on-a-chip (MPSoC) and offers four ARM A53, two ARM R5, and a large field programmable gate array (FPGA). For this work, the \textcolor{red}{ARM R5 (?)} core is used to run the SVPWM algorithm since it has been optimised for hard real-time applications.
+The real-time controller used is the UltraZohm platform \cite{liegmann_ultrazohmopen-source_2021}. It is based on the Xilinx Zynq UltraScale+ multiprocessor system-on-a-chip (MPSoC) and offers four ARM A53, two ARM R5, and a large field programmable gate array (FPGA). For this work, the \textcolor{red}{ARM R5 (?)} core is used to run the SVPWM algorithm since it has been optimised for hard real-time applications.
 
 %The necessary peripheral hardware for analog and digital in- and outputs is connected via the $16$ bit ISA bus. The used $19$\,inch rack has space for up to twelve extension boards. In order to measure the signal from the current transducers, an AD card with two channels is used. The encoder signal can be read via a special encoder board. The most important extension card is responsible for the inverter gating (PWM) signals: In order to synchronize the generation of these gating signals with the control algorithm which is running on the real-time computer, this card also generates an interrupt for the real-time computer. Every time when such an interrupt occurs, the control algorithm is executed. Thus, the whole control algorithm is triggered by this extension card. As this board contains an FPGA, it is possible to modify the existing implementations for the generation of the gating signals according to the user's needs. The current implementation allows of course the generation of PWM signals but direct switching and switching at a VSP is also possible. Furthermore, the interrupt for the control algorithm also triggers the measurements of the AD converters such that it is possible to trigger the measurements at the beginning of a sample. In order to conveniently output measured values, DA cards can be inserted into the system as well: Then, variables can be easily visualized and recorded with an oscilloscope. Another extension board with a four digit hexadecimal ($16$ bit) display and four hexadecimal switches can be used for status notifications and user interaction (start and stop of the control algorithm, reference value changes etc.). Further information about this system can be found in.
 

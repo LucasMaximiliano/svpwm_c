@@ -100,7 +100,7 @@ The Clarke coordinate transformation can be computed by the following matrix-vec
 
 \vspace{0.5cm}
 
-Note that, in order to represent a space-vector, which is a bi-dimensional construct, only 2 parameters are necessary. That is why the result of this transformation has just 2 coordinates $\alpha$ and $\beta$, as opposed to the 3 components a, b, and c.
+Note that, in order to represent the position of a space-vector in the cross-section view of the motor (2D plane), only 2 parameters are necessary. The Clarke transformation uses the information about how each stator coil is 120$^{\circ}$ apart to reduce the amount of parameters used to describe the position of the space-vector from 3 in the abc-frame to just 2 in the $\alpha \beta$-frame.
 
 \subsection{Park transformation}
 The Park coordinate transformation can be computed by the following matrix-vector product for an a- to q-axis alignment, as well as its corresponding inverse transformation \cite{krause_paul_c_analysis_2013}.
@@ -154,7 +154,7 @@ The Park coordinate transformation can be computed by the following matrix-vecto
 
 \vspace{0.5cm}
 
-Here, like in the Clarke transformation above, only 2 coordinates d and q result from the operation. The variable $\theta_{elec}$ represents the electrical angle of the rotor.
+Here, like in the Clarke transformation above, only 2 coordinates d and q result from the operation. However, the Park transformation additionally rotates the dq-frame by $\theta_{elec}$, which represents the electrical angle of the rotor.
 
 
 
@@ -180,7 +180,9 @@ In this work, a 2 level voltage-source inverter topology is used. Assuming a con
 		% Supply
 		\draw ($(PigbtA.E) + (-2,0)$) to[short,o-*] (PigbtA.E) to[short,-*] (PigbtB.E) -- (PigbtC.E);
 		\draw ($(NigbtA.E) + (-2,0)$) to[short,o-*] (NigbtA.E) to[short,-*] (NigbtB.E) -- (NigbtC.E);
-		\draw ($(PigbtA.E) + (-2,0)$) to[open,v=$V_{dc}$] ($(NigbtA.E) + (-2,0)$);
+		\draw (-4,0) to[short,o-] (-5,0) node[rground] {};
+		\draw ($(PigbtA.E) + (-2,0)$) to[open,v=$V_{dc}/2$] (-4,0);
+		\draw (-4,0) to[open,v=$V_{dc}/2$] ($(NigbtA.E) + (-2,0)$);
 		% Out
 		\draw (NigbtC.C) to[short,*-] ($(NigbtC.C) + (2,0)$) to[open,o-o,v=$v_c$] ($(NigbtC.C) + (2,-1.25)$) node[rground] {};
 		\draw (0,0) to[short,*-] (4,0) to[open,o-o,v=$v_b$] (4,-1.25) node[rground] {};
@@ -204,9 +206,11 @@ Every "leg" of the inverter consists of a complementary structure with 2 transis
 	    	\draw (0,0) node[spdt,xscale=-1,yscale=-1,anchor=in] (Swb) {};
 	    	\draw (-2,-2) node[spdt,xscale=-1,yscale=-1,anchor=in] (Swc) {};
 		% Supply
-		\draw (-4,3) to[open,o-o,v=$V_{dc}$] (-4,-3);
-		\draw (-4,3) to[short,o-] (0.8,3);
-		\draw (-4,-3) to[short,o-] (0.8,-3);
+		\draw (-5,0) to[short,o-] (-6,0) node[rground] {};
+		\draw (-5,3) to[open,o-o,v=$V_{dc}/2$] (-5,0);
+		\draw (-5,0) to[open,o-o,v=$V_{dc}/2$] (-5,-3);
+		\draw (-5,3) to[short,o-] (0.8,3);
+		\draw (-5,-3) to[short,o-] (0.8,-3);
 		% Pull-up
 		\draw (0.8,3) to[short] (Swa.out 1);
 		\draw (-1.18,3) to[short,*-] (Swb.out 2);

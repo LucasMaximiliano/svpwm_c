@@ -69,10 +69,24 @@ J.~Holtz, ``\BIBforeignlanguage{en}{Pulsewidth modulation for electronic power
   \url{http://ieeexplore.ieee.org/document/301684/}
 \BIBentrySTDinterwordspacing
 
-\bibitem{noauthor_ultrazohm_nodate}
+\bibitem{chicco_100_2019}
 \BIBentryALTinterwordspacing
-``\BIBforeignlanguage{en-US}{{UltraZohm} – {Open} {Source} {Control}
-  {Platform}}.'' [Online]. Available: \url{https://ultrazohm.com/}
+G.~Chicco and A.~Mazza, ``\BIBforeignlanguage{en}{100 {Years} of {Symmetrical}
+  {Components}},'' \emph{\BIBforeignlanguage{en}{Energies}}, vol.~12, no.~3, p.
+  450, Jan. 2019, number: 3 Publisher: Multidisciplinary Digital Publishing
+  Institute. [Online]. Available: \url{https://www.mdpi.com/1996-1073/12/3/450}
+\BIBentrySTDinterwordspacing
+
+\bibitem{liegmann_ultrazohmopen-source_2021}
+\BIBentryALTinterwordspacing
+E.~Liegmann, T.~Schindler, P.~Karamanakos, A.~Dietz, and R.~Kennel,
+  ``{UltraZohm}—{An} {Open}-{Source} {Rapid} {Control} {Prototyping}
+  {Platform} for {Power} {Electronic} {Systems},'' in \emph{2021
+  {International} {Aegean} {Conference} on {Electrical} {Machines} and {Power}
+  {Electronics} ({ACEMP}) \& 2021 {International} {Conference} on
+  {Optimization} of {Electrical} and {Electronic} {Equipment} ({OPTIM})}, Sep.
+  2021, pp. 445--450, iSSN: 1842-0133. [Online]. Available:
+  \url{https://ieeexplore.ieee.org/abstract/document/9590016}
 \BIBentrySTDinterwordspacing
 
 \end{thebibliography}
