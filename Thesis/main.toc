@@ -19,17 +19,17 @@
 \contentsline {subsection}{\numberline {4.1.2}Frequency domain analysis}{24}{subsection.4.1.2}%
 \contentsline {section}{\numberline {4.2}Test bench results}{32}{section.4.2}%
 \contentsline {subsection}{\numberline {4.2.1}Test bench overview}{32}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Time domain analysis}{33}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Frequency domain analysis}{33}{subsection.4.2.3}%
 \contentsline {chapter}{\numberline {5}Conclusion}{35}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Summary}{35}{section.5.1}%
 \contentsline {section}{\numberline {5.2}Final evaluation}{36}{section.5.2}%
 \contentsline {section}{\numberline {5.3}Outlook}{37}{section.5.3}%
 \contentsline {chapter}{\numberline {A}List of symbols and abbreviations}{39}{appendix.A}%
 \contentsline {section}{\numberline {A.1}List of symbols}{39}{section.A.1}%
-\contentsline {paragraph}{General remarks:}{39}{paragraph*.33}%
-\contentsline {paragraph}{Used symbols:}{39}{paragraph*.34}%
+\contentsline {paragraph}{General remarks:}{39}{paragraph*.34}%
+\contentsline {paragraph}{Used symbols:}{39}{paragraph*.35}%
 \contentsline {section}{\numberline {A.2}List of abbreviations}{41}{section.A.2}%
-\contentsline {chapter}{\numberline {B}Source code}{43}{appendix.B}%
-\contentsline {chapter}{List of Figures}{47}{section*.35}%
-\contentsline {chapter}{List of Tables}{49}{section*.37}%
-\contentsline {chapter}{List of Algorithms}{51}{section*.39}%
-\contentsline {chapter}{Bibliography}{53}{section*.41}%
+\contentsline {chapter}{List of Figures}{43}{section*.36}%
+\contentsline {chapter}{List of Tables}{45}{section*.38}%
+\contentsline {chapter}{Bibliography}{47}{section*.40}%

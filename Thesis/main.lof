@@ -15,20 +15,20 @@
 \contentsline {figure}{\numberline {3.5}{\ignorespaces q-Axis PI control structure in the Simulink model\relax }}{14}{figure.caption.15}%
 \contentsline {figure}{\numberline {3.6}{\ignorespaces Current controller output saturation in the Simulink model\relax }}{14}{figure.caption.16}%
 \contentsline {figure}{\numberline {3.7}{\ignorespaces Speed control loop block diagram\relax }}{15}{figure.caption.17}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Speed controller in the Simulink model\relax }}{16}{figure.caption.18}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Space-vector hexagon\relax }}{16}{figure.3.9}%
-\contentsline {figure}{\numberline {3.10}{\ignorespaces Centre-aligned PWM pattern for the first SVPWM sector (between $V_1$ and $V_3$)\relax }}{17}{figure.caption.19}%
-\contentsline {figure}{\numberline {3.11}{\ignorespaces Space-vector pulse-width modulation\relax }}{20}{figure.caption.21}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Current loop step response\relax }}{15}{figure.caption.18}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Speed controller in the Simulink model\relax }}{16}{figure.caption.19}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Space-vector hexagon\relax }}{17}{figure.3.10}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Centre-aligned PWM pattern for the first SVPWM sector (between $V_1$ and $V_3$)\relax }}{18}{figure.caption.20}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Space-vector pulse-width modulation\relax }}{21}{figure.caption.22}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Mechanical speed analysis (1st operating point)\relax }}{26}{figure.caption.23}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces dq-Current analysis (1st operating point)\relax }}{27}{figure.caption.24}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Mechanical speed analysis (2nd operating point)\relax }}{28}{figure.caption.25}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces dq-Current analysis (2nd operating point)\relax }}{29}{figure.caption.26}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Phase voltage spectral analysis (1st operating point)\relax }}{30}{figure.caption.27}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Phase current spectral analysis (1st operating point)\relax }}{30}{figure.caption.28}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces Phase voltage spectral analysis (2nd operating point)\relax }}{31}{figure.caption.29}%
-\contentsline {figure}{\numberline {4.8}{\ignorespaces Phase current spectral analysis (2nd operating point)\relax }}{31}{figure.caption.30}%
-\contentsline {figure}{\numberline {4.9}{\ignorespaces Test bench setup\relax }}{32}{figure.caption.31}%
-\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Mechanical speed analysis (1st operating point)\relax }}{26}{figure.caption.24}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces dq-Current analysis (1st operating point)\relax }}{27}{figure.caption.25}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Mechanical speed analysis (2nd operating point)\relax }}{28}{figure.caption.26}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces dq-Current analysis (2nd operating point)\relax }}{29}{figure.caption.27}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Phase voltage spectral analysis (1st operating point)\relax }}{30}{figure.caption.28}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Phase current spectral analysis (1st operating point)\relax }}{30}{figure.caption.29}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Phase voltage spectral analysis (2nd operating point)\relax }}{31}{figure.caption.30}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Phase current spectral analysis (2nd operating point)\relax }}{31}{figure.caption.31}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Test bench setup\relax }}{32}{figure.caption.32}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.9)  24 MAR 2025 14:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.9)  24 MAR 2025 17:55
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1710,20 +1710,20 @@ File: Chapter_3/Graphics/Images/d-pi-simulink.png Graphic file (type png)
 <use Chapter_3/Graphics/Images/d-pi-simulink.png>
 Package pdftex.def Info: Chapter_3/Graphics/Images/d-pi-simulink.png  used on i
 nput line 144.
-(pdftex.def)             Requested size: 455.24408pt x 252.96593pt.
+(pdftex.def)             Requested size: 409.71689pt x 227.66934pt.
 <Chapter_3/Graphics/Images/q-pi-simulink.png, id=414, 872.25874pt x 567.11874pt
 >
 File: Chapter_3/Graphics/Images/q-pi-simulink.png Graphic file (type png)
 <use Chapter_3/Graphics/Images/q-pi-simulink.png>
 Package pdftex.def Info: Chapter_3/Graphics/Images/q-pi-simulink.png  used on i
 nput line 150.
-(pdftex.def)             Requested size: 455.24408pt x 295.98514pt.
+(pdftex.def)             Requested size: 409.71689pt x 266.38142pt.
 <Chapter_3/Graphics/Images/current-sat.png, id=415, 1086.0575pt x 374.39874pt>
 File: Chapter_3/Graphics/Images/current-sat.png Graphic file (type png)
 <use Chapter_3/Graphics/Images/current-sat.png>
 Package pdftex.def Info: Chapter_3/Graphics/Images/current-sat.png  used on inp
 ut line 156.
-(pdftex.def)             Requested size: 455.24408pt x 156.9379pt.
+(pdftex.def)             Requested size: 409.71689pt x 141.24467pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
@@ -1731,48 +1731,61 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[13 <./Chapter_3/Graphics/Images/d-pi-simulink.png>] [14 <./Chapter_3/Graphics/
-Images/q-pi-simulink.png> <./Chapter_3/Graphics/Images/current-sat.png>]
-<Chapter_3/Graphics/Images/baSpeedControl.drawio.png, id=435, 770.88pt x 290.08
+[13 <./Chapter_3/Graphics/Images/d-pi-simulink.png>]
+<Chapter_3/Graphics/Images/baSpeedControl.drawio.png, id=429, 770.88pt x 290.08
 376pt>
 File: Chapter_3/Graphics/Images/baSpeedControl.drawio.png Graphic file (type pn
 g)
 <use Chapter_3/Graphics/Images/baSpeedControl.drawio.png>
 Package pdftex.def Info: Chapter_3/Graphics/Images/baSpeedControl.drawio.png  u
-sed on input line 170.
+sed on input line 167.
 (pdftex.def)             Requested size: 318.66946pt x 119.91331pt.
-<Chapter_3/Graphics/Images/simSpeedController.pdf, id=437, 794.01288pt x 303.29
-922pt>
-File: Chapter_3/Graphics/Images/simSpeedController.pdf Graphic file (type pdf)
-<use Chapter_3/Graphics/Images/simSpeedController.pdf>
-Package pdftex.def Info: Chapter_3/Graphics/Images/simSpeedController.pdf  used
- on input line 200.
-(pdftex.def)             Requested size: 455.24408pt x 173.89587pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[15 <./Chapter_3/Graphics/Images/baSpeedControl.drawio.png>]
+<Chapter_3/Graphics/Images/pt1_current_loop_approx.png, id=430, 470.2368pt x 38
+5.9218pt>
+File: Chapter_3/Graphics/Images/pt1_current_loop_approx.png Graphic file (type 
+png)
+<use Chapter_3/Graphics/Images/pt1_current_loop_approx.png>
+Package pdftex.def Info: Chapter_3/Graphics/Images/pt1_current_loop_approx.png 
+ used on input line 175.
+(pdftex.def)             Requested size: 227.62204pt x 186.80675pt.
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+Underfull \vbox (badness 4660) has occurred while \output is active []
+
+ [14 <./Chapter_3/Graphics/Images/q-pi-simulink.png> <./Chapter_3/Graphics/Imag
+es/current-sat.png>] [15 <./Chapter_3/Graphics/Images/baSpeedControl.drawio.png
+> <./Chapter_3/Graphics/Images/pt1_current_loop_approx.png (PNG copy)>]
+<Chapter_3/Graphics/Images/simSpeedController.pdf, id=450, 794.01288pt x 303.29
+922pt>
+File: Chapter_3/Graphics/Images/simSpeedController.pdf Graphic file (type pdf)
+<use Chapter_3/Graphics/Images/simSpeedController.pdf>
+Package pdftex.def Info: Chapter_3/Graphics/Images/simSpeedController.pdf  used
+ on input line 209.
+(pdftex.def)             Requested size: 455.24408pt x 173.89587pt.
+
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 230.
+(caption)                particular \caption on input line 239.
 See the caption package documentation for explanation.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 292.
+(caption)                particular \caption on input line 301.
 See the caption package documentation for explanation.
 
 
-Overfull \hbox (14.28001pt too wide) in paragraph at lines 216--294
+Overfull \hbox (14.28001pt too wide) in paragraph at lines 225--303
 []$[]$ $[]$ 
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [16 <./Chapter_3/Graphics/Images/simSpeedController.pdf>]
-Overfull \hbox (17.20212pt too wide) detected at line 368
+[16 <./Chapter_3/Graphics/Images/simSpeedController.pdf>]
+Overfull \hbox (17.20212pt too wide) detected at line 377
 [][][]\OMS/cmsy/m/n/12 , []\OML/cmm/m/it/12 t[][]V[] \OT1/cmr/m/n/12 + \OML/cmm
 /m/it/12 t[][]V[] [] [][] \OT1/cmr/m/n/12 + \OML/cmm/m/it/12 j[]t[][]V[] [] [][
 ] \OT1/cmr/m/n/12 = []\OML/cmm/m/it/12 V[][] [] '[][] \OT1/cmr/m/n/12 + \OML/cm
@@ -1780,15 +1793,15 @@ m/m/it/12 j[]V[][] [] '[][]
  []
 
 [17] [18]
-Underfull \vbox (badness 2050) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [19]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 544.
-
-[20] [21] [22
-
-])
+put line 553.
+[20] [21] [22])
 \openout2 = `Chapter_4/Discussion.aux'.
 
  (./Chapter_4/Discussion.tex
@@ -1802,8 +1815,9 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 
+
 ] [24]
-<Chapter_4/Graphics/Images/speed_plots_nominal_2025-03-18_14-56-22.png, id=588,
+<Chapter_4/Graphics/Images/speed_plots_nominal_2025-03-18_14-56-22.png, id=592,
  471.9231pt x 385.9218pt>
 File: Chapter_4/Graphics/Images/speed_plots_nominal_2025-03-18_14-56-22.png Gra
 phic file (type png)
@@ -1812,7 +1826,7 @@ Package pdftex.def Info: Chapter_4/Graphics/Images/speed_plots_nominal_2025-03-
 18_14-56-22.png  used on input line 86.
 (pdftex.def)             Requested size: 455.24408pt x 372.29443pt.
 <Chapter_4/Graphics/Images/dq_current_plots_nominal_2025-03-18_14-56-23.png, id
-=589, 466.3824pt x 385.9218pt>
+=593, 466.3824pt x 385.9218pt>
 File: Chapter_4/Graphics/Images/dq_current_plots_nominal_2025-03-18_14-56-23.pn
 g Graphic file (type png)
 <use Chapter_4/Graphics/Images/dq_current_plots_nominal_2025-03-18_14-56-23.png
@@ -1821,7 +1835,7 @@ Package pdftex.def Info: Chapter_4/Graphics/Images/dq_current_plots_nominal_202
 5-03-18_14-56-23.png  used on input line 94.
 (pdftex.def)             Requested size: 455.24408pt x 376.70505pt.
 <Chapter_4/Graphics/Images/speed_plots_overdrive_2025-03-18_15-08-57.png, id=59
-0, 471.9231pt x 385.9218pt>
+4, 471.9231pt x 385.9218pt>
 File: Chapter_4/Graphics/Images/speed_plots_overdrive_2025-03-18_15-08-57.png G
 raphic file (type png)
 <use Chapter_4/Graphics/Images/speed_plots_overdrive_2025-03-18_15-08-57.png>
@@ -1829,7 +1843,7 @@ Package pdftex.def Info: Chapter_4/Graphics/Images/speed_plots_overdrive_2025-0
 3-18_15-08-57.png  used on input line 102.
 (pdftex.def)             Requested size: 455.24408pt x 372.29443pt.
 <Chapter_4/Graphics/Images/dq_current_plots_overdrive_2025-03-18_15-08-58.png, 
-id=591, 466.3824pt x 385.9218pt>
+id=595, 466.3824pt x 385.9218pt>
 File: Chapter_4/Graphics/Images/dq_current_plots_overdrive_2025-03-18_15-08-58.
 png Graphic file (type png)
 <use Chapter_4/Graphics/Images/dq_current_plots_overdrive_2025-03-18_15-08-58.p
@@ -1838,7 +1852,7 @@ Package pdftex.def Info: Chapter_4/Graphics/Images/dq_current_plots_overdrive_2
 025-03-18_15-08-58.png  used on input line 110.
 (pdftex.def)             Requested size: 455.24408pt x 376.70505pt.
 <Chapter_4/Graphics/Images/voltage_spectrum_nominal_2025-03-18_14-56-24.png, id
-=592, 481.8pt x 385.6809pt>
+=596, 481.8pt x 385.6809pt>
 File: Chapter_4/Graphics/Images/voltage_spectrum_nominal_2025-03-18_14-56-24.pn
 g Graphic file (type png)
 <use Chapter_4/Graphics/Images/voltage_spectrum_nominal_2025-03-18_14-56-24.png
@@ -1847,7 +1861,7 @@ Package pdftex.def Info: Chapter_4/Graphics/Images/voltage_spectrum_nominal_202
 5-03-18_14-56-24.png  used on input line 118.
 (pdftex.def)             Requested size: 341.43306pt x 273.32335pt.
 <Chapter_4/Graphics/Images/current_spectrum_nominal_2025-03-18_14-56-26.png, id
-=593, 470.7186pt x 385.6809pt>
+=597, 470.7186pt x 385.6809pt>
 File: Chapter_4/Graphics/Images/current_spectrum_nominal_2025-03-18_14-56-26.pn
 g Graphic file (type png)
 <use Chapter_4/Graphics/Images/current_spectrum_nominal_2025-03-18_14-56-26.png
@@ -1856,7 +1870,7 @@ Package pdftex.def Info: Chapter_4/Graphics/Images/current_spectrum_nominal_202
 5-03-18_14-56-26.png  used on input line 126.
 (pdftex.def)             Requested size: 341.43306pt x 279.76743pt.
 <Chapter_4/Graphics/Images/voltage_spectrum_overdrive_2025-03-18_15-09-00.png, 
-id=594, 481.8pt x 385.6809pt>
+id=598, 481.8pt x 385.6809pt>
 File: Chapter_4/Graphics/Images/voltage_spectrum_overdrive_2025-03-18_15-09-00.
 png Graphic file (type png)
 <use Chapter_4/Graphics/Images/voltage_spectrum_overdrive_2025-03-18_15-09-00.p
@@ -1865,7 +1879,7 @@ Package pdftex.def Info: Chapter_4/Graphics/Images/voltage_spectrum_overdrive_2
 025-03-18_15-09-00.png  used on input line 134.
 (pdftex.def)             Requested size: 341.43306pt x 273.32335pt.
 <Chapter_4/Graphics/Images/current_spectrum_overdrive_2025-03-18_15-09-01.png, 
-id=595, 484.6908pt x 385.6809pt>
+id=599, 484.6908pt x 385.6809pt>
 File: Chapter_4/Graphics/Images/current_spectrum_overdrive_2025-03-18_15-09-01.
 png Graphic file (type png)
 <use Chapter_4/Graphics/Images/current_spectrum_overdrive_2025-03-18_15-09-01.p
@@ -1883,7 +1897,7 @@ ng (PNG copy)> <./Chapter_4/Graphics/Images/current_spectrum_nominal_2025-03-18
 _14-56-26.png (PNG copy)>] [31 <./Chapter_4/Graphics/Images/voltage_spectrum_ov
 erdrive_2025-03-18_15-09-00.png (PNG copy)> <./Chapter_4/Graphics/Images/curren
 t_spectrum_overdrive_2025-03-18_15-09-01.png (PNG copy)>]
-<Chapter_4/Graphics/Images/testbench-setup.png, id=634, 823.075pt x 810.02625pt
+<Chapter_4/Graphics/Images/testbench-setup.png, id=638, 823.075pt x 810.02625pt
 >
 File: Chapter_4/Graphics/Images/testbench-setup.png Graphic file (type png)
 <use Chapter_4/Graphics/Images/testbench-setup.png>
@@ -1921,54 +1935,23 @@ Appendix A.
 
 ] [42
 
-
-]
-Appendix B.
-(/usr/local/texlive/2023/texmf-dist/tex/latex/listings/lstlang1.sty
-File: lstlang1.sty 2023/02/27 1.9 listings language file
-)
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 130.
-
-(/usr/local/texlive/2023/texmf-dist/tex/latex/listings/lstlang1.sty
-File: lstlang1.sty 2023/02/27 1.9 listings language file
-)
-(/usr/local/texlive/2023/texmf-dist/tex/latex/listings/lstmisc.sty
-File: lstmisc.sty 2023/02/27 1.9 (Carsten Heinz)
-)
-Underfull \vbox (badness 1097) has occurred while \output is active []
-
- [43]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [44]
-[45] [46]) (./main.lof)
+]) (./main.lof)
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
- [47
+ [43
 
 
 
-
-] [48
+] [44
 
 ] (./main.lot)
 \tf@lot=\write7
 \openout7 = `main.lot'.
 
- [49
+ [45
 
-] [50
-
-] (./main.loa)
-\tf@loa=\write8
-\openout8 = `main.loa'.
-
- [51
-
-]
-[52
+] [46
 
 ] (./main.bbl
 ** WARNING: IEEEtran.bst: No hyphenation pattern has been
@@ -1992,9 +1975,9 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 ** WARNING: IEEEtran.bst: No hyphenation pattern has been
 ** loaded for the language `en'. Using the pattern for
 ** the default language instead.
-[53
+[47
 
-]) [54] (./main.aux (./Cover/first_pages.aux) (./Chapter_1/Introduction.aux) (.
+]) [48] (./main.aux (./Cover/first_pages.aux) (./Chapter_1/Introduction.aux) (.
 /Chapter_2/Background.aux) (./Chapter_3/Implementation.aux)
 (./Chapter_4/Discussion.aux) (./Chapter_7/Conclusion.aux)
 (./Appendix/appendix.aux))
@@ -2005,14 +1988,14 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 24F9601F23366B3D3CD3705D6D854523;4793.
+(rerunfilecheck)             Checksum: D7D9302E4B7481E5D37EEF1F388BD7E4;4909.
  ) 
 Here is how much of TeX's memory you used:
- 63018 strings out of 476025
- 1562318 string characters out of 5790018
- 3124395 words of memory out of 5000000
- 82012 multiletter control sequences out of 15000+600000
- 579876 words of font info for 150 fonts, out of 8000000 for 9000
+ 61814 strings out of 476025
+ 1548793 string characters out of 5790018
+ 2694214 words of memory out of 5000000
+ 80982 multiletter control sequences out of 15000+600000
+ 577556 words of font info for 145 fonts, out of 8000000 for 9000
  1144 hyphenation exceptions out of 8191
  104i,19n,120p,1872b,2324s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmbsy
@@ -2029,15 +2012,14 @@ pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb
 ></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
 </usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></
 usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></us
-r/local/texlive/2023/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb></usr/local/
-texlive/2023/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/
-2023/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2023/texmf
--dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2023/texmf-dist/font
-s/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (64 pages, 2360130 bytes).
+r/local/texlive/2023/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/
+texlive/2023/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/20
+23/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2023/texmf-d
+ist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (58 pages, 2392867 bytes).
 PDF statistics:
- 1122 PDF objects out of 1200 (max. 8388607)
- 936 compressed objects within 10 object streams
- 386 named destinations out of 1000 (max. 500000)
- 500 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 908 PDF objects out of 1000 (max. 8388607)
+ 731 compressed objects within 8 object streams
+ 226 named destinations out of 1000 (max. 500000)
+ 505 words of extra memory for PDF output out of 10000 (max. 10000000)
 
