@@ -43,7 +43,7 @@ The second operating point chosen was $(120\% \cdot \omega_N , 0\text{ Nm})$. Si
         $\psi_{pm}$ & Permanent magnet flux linkage & 0.26 Vs \\ \hline
         $p$ & Pole pair number & 3 \\ \hline
     \end{tabular}
-    \caption*{Panel B: Motor parameters}
+    \caption*{Panel B: Simulated motor parameters}
 \end{subtable}
 \bigskip
 \begin{subtable}{}
@@ -149,12 +149,53 @@ Finally, the FFT magnitude plots in Fig.~\ref{fig:voltage-spectrum-op2} and Fig.
 % --> Check my notebook table
 % --> Summarise results in a table
 
+
+
+
+\FloatBarrier
+
 \section{Test bench results}
 
-% Give a high-level overview of the test-bench
+\subsection{Test bench overview}
+The complete test bench can be seen in Fig.~\ref{fig:testbench-setup} \cite{stefan_klass_high-frequency_2023}. It consists of a real-time controller, 2 reluctance synchronous machines (DUT in orange), 2 two-level voltage source inverters and measurement devices. Furthermore, the machine parameters are listed in Tab.~\ref{tab:testbench-motor-params}.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=.8\linewidth]{Chapter_4/Graphics/Images/testbench-setup.png}
+	\caption{Test bench setup}
+	\label{fig:testbench-setup}
+\end{figure}
+
+The real-time controller used is the UltraZohm platform \cite{liegmann_ultrazohmopen-source_2021}. It is based on the Xilinx Zynq UltraScale+ multiprocessor system-on-a-chip (MPSoC) and offers four ARM A53, two ARM R5, and a large field programmable gate array (FPGA). For this work, the ARM R5 core is used to run the SVPWM algorithm since it has been optimised for hard real-time applications.
+
+As already mentioned, the test bench consists of 2 inverters. Both inverters are supplied by a rectifier connected to the grid, thus receiving an RMS line-line phase voltage of 400~V. The DUT is powered by 3 \textit{Imperix PEB 8024} SiC half-bridges with a switching frequency of up to 200~kHz and embedded current sensors.
+
+Since the inverter cannot feed energy back to the grid, and in order to avoid overusing the breaking resistor, the DC-link potential of both machines is connected. This prevents the DC-link potential of the machine operating as a generator to rise by providing an alternative path for current flow through the other machine operating as a motor.
+
+\begin{table}[h]
+\centering
+	\begin{tabular}{|c|c|c|}
+        		\hline
+        		\textbf{Symbol} & \textbf{Name} & \textbf{Value} \\ \hline
+        		$P_{m,N}$ & Nominal mechanical power & 1.5 kW \\ \hline
+        		$I_N$ & Nominal current & 3.5 A \\ \hline
+        		$U_N$ & Nominal voltage (line-line) & 400 V \\ \hline
+        		$f_N$ & Nominal frequency & 50 Hz \\ \hline
+        		$n_N$ & Nominal speed & 1500 RPM \\ \hline
+        		$R_s$ & Stator resistance & 4.65 $\Omega$ \\ \hline
+        		$L_{sd}$ & Stator inductance (d-axis) & 440 mH \\ \hline
+        		$L_{sq}$ & Stator inductance (q-axis) & 143.5 mH \\ \hline
+	\end{tabular}
+\caption{Test bench motor parameters}
+\label{tab:testbench-motor-params}
+\end{table}
 
 
 
+\subsection{Time domain analysis}
+% No load apart from friction
+
+
+\subsection{Frequency domain analysis}
 
 
 

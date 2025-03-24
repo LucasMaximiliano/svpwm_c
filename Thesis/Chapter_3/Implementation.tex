@@ -207,7 +207,7 @@ Again, just like in the current control loop, because of the non-linearity gener
 
 
 \section{Space-vector pulse-width modulation algorithm}
-The SVPWM approach differs from standard PWM by processing the voltage reference as a phasor in the $\alpha \beta$-frame, instead of each separate phase in the abc-frame. This method has advantages such as less harmonic content and switching losses, which in turn lead to less torque fluctuations and heating of the machine. Due to third harmonic injection, it is also possible to achieve higher voltages at the inverter output than with standard PWM.
+The SVPWM approach differs from standard PWM by processing the voltage reference as a space-vector in the $\alpha \beta$-frame, instead of each separate phase in the abc-frame. This method has advantages such as less harmonic content and switching losses, which in turn lead to less torque fluctuations and heating of the machine. Due to third harmonic injection, it is also possible to achieve higher amplitudes of the phase voltage fundamental wave at the inverter output than with standard PWM.
 
 Recall the binary notation used to describe the states of the switches in a 2 level voltage-source inverter, presented in section \ref{sec:power-electronics}. Using this notation, all possible states of the entire inverter can be represented as in the following table. Transforming these states from the abc- to the $\alpha \beta$-frame using the Clarke transformation presented in section \ref{sec:clarke} and connecting the tip of the resulting space-vectors creates the so called space-vector hexagon shown below.
 

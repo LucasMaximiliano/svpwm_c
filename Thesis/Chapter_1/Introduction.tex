@@ -6,20 +6,27 @@
 
 
 
-Electrical motors are everywhere, from household appliances all the way to industrial machinery. A typical control architecture for such applications is depicted in Fig. \ref{fig:systemBlockDiagram}. This work focuses mainly on the modulator block, specifically on the space-vector pulse-width modulation (SVPWM) strategy and how to implement it in C for execution in a real-time capable controller.
+Electric motors are everywhere, from household appliances all the way to industrial machinery and, more recently, personal transportation systems. As this technology becomes more popular, improving its performance has a great impact on society at large. Due to recent developments in environmental research and the arising concerns about limited energy resources, efficiency has become a crucial performance target for such applications. % cite...?
 
+A typical electric motor drive system is depicted in Fig. \ref{fig:systemBlockDiagram}. The global drive efficiency depends on many factors \cite{estima_efficiency_2012} \cite{mohanraj_critical_2022}, such as
+\begin{itemize}
+	\item Drive system topology
+	\item Individual component efficiency e.g., the motor and power electronics
+	\item Control scheme
+	\item Modulation scheme
+\end{itemize}
+
+This work focuses mainly on the modulation, particularly on the space-vector pulse-width modulation (SVPWM) strategy and how to implement it in C for execution in a real-time capable controller. The SVPWM method has advantages such as reduced harmonic content and switching losses, which in turn lead to less torque fluctuations and heating of the machine. Additionally, the motor can reach higher speeds due to fully utilising the available power supply voltage.
 \begin{figure}
     \centering
-    \includegraphics[width=0.75\linewidth]{Chapter_1/Graphics/Images/baSystemBlockDiagram.drawio.png}
+    \includegraphics[width=1\linewidth]{Chapter_1/Graphics/Images/baSystemBlockDiagram.drawio.png}
     \caption{Full system block diagram of simulated electrical drive}
     \label{fig:systemBlockDiagram}
 \end{figure}
 
-The SVPWM method has advantages such as reduced harmonic content and switching losses, which in turn lead to less torque fluctuations and heating of the machine. Additionally, the motor can reach higher speeds due to fully utilising the available power supply voltage.
+% state-of-the-art
 
-% Talk about efficiency of motor drives & the state-of-the-art
-
-The thesis is organised as follows: The next chapter gives a brief introduction to the actuator (inverter) and plant (motor) modelling. Chapter 3 describes the controller design and implementation of the SVPWM algorithm, as well as the simulation and experimental results. Finally, conclusions and an outlook are given in Chapter 4.
+The thesis is organised as follows: The next chapter gives a brief introduction to the actuator (inverter) and plant (motor) modelling. Chapter 3 describes the controller design and implementation of the SVPWM algorithm. Chapter 4 discusses the simulation and experimental results. Finally, conclusions and an outlook are given in Chapter 5.
 
 %The first section is always titled “Introduction” or alternatively “Motivation”. In this first section, you briefly introduce your topic and motivate why it is interesting/important to actually think about it. E.g.\ in the first one or two paragraphs of a work related to kite power, you briefly introduce the idea/technology of kite power, also with a figure.
 %
