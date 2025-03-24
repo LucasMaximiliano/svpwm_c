@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.9)  24 MAR 2025 17:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.9)  24 MAR 2025 18:01
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1409,7 +1409,8 @@ File: l3backend-pdftex.def 2023-01-16 L3 backend support: PDF output (pdfTeX)
 
 LaTeX Warning: Label `fig:current-saturation' multiply defined.
 
-) (./Chapter_4/Discussion.aux) (./Chapter_7/Conclusion.aux)
+) (./Chapter_4/Discussion.aux)
+No file Chapter_7/Conclusion.aux.
 (./Appendix/appendix.aux))
 \openout1 = `main.aux'.
 
@@ -1909,9 +1910,9 @@ Package pdftex.def Info: Chapter_4/Graphics/Images/testbench-setup.png  used on
  <./Chapter_4/Graphics/Images/testbench-setup.png>] [33] [34
 
 ])
-\openout2 = `Chapter_7/Conclusion.aux'.
+\openout2 = `Chapter_5/Conclusion.aux'.
 
- (./Chapter_7/Conclusion.tex
+ (./Chapter_5/Conclusion.tex
 Chapter 5.
 [35
 
@@ -1919,39 +1920,39 @@ Chapter 5.
 
 
 
-] [36] [37] [38
+] [36
 
 ])
 \openout2 = `Appendix/appendix.aux'.
 
  (./Appendix/appendix.tex
 Appendix A.
-[39
+[37
 
 
 
 
-] [40] [41
+] [38] [39
 
-] [42
+] [40
 
 ]) (./main.lof)
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
- [43
+ [41
 
 
 
-] [44
+] [42
 
 ] (./main.lot)
 \tf@lot=\write7
 \openout7 = `main.lot'.
 
- [45
+ [43
 
-] [46
+] [44
 
 ] (./main.bbl
 ** WARNING: IEEEtran.bst: No hyphenation pattern has been
@@ -1975,11 +1976,11 @@ Appendix A.
 ** WARNING: IEEEtran.bst: No hyphenation pattern has been
 ** loaded for the language `en'. Using the pattern for
 ** the default language instead.
-[47
+[45
 
-]) [48] (./main.aux (./Cover/first_pages.aux) (./Chapter_1/Introduction.aux) (.
+]) [46] (./main.aux (./Cover/first_pages.aux) (./Chapter_1/Introduction.aux) (.
 /Chapter_2/Background.aux) (./Chapter_3/Implementation.aux)
-(./Chapter_4/Discussion.aux) (./Chapter_7/Conclusion.aux)
+(./Chapter_4/Discussion.aux) (./Chapter_5/Conclusion.aux)
 (./Appendix/appendix.aux))
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
@@ -1987,39 +1988,57 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 LaTeX Warning: There were multiply-defined labels.
 
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: D7D9302E4B7481E5D37EEF1F388BD7E4;4909.
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main.out':
+(rerunfilecheck)             Before: D7D9302E4B7481E5D37EEF1F388BD7E4;4909
+(rerunfilecheck)             After:  7B281771F61EDE2634AEE44DC5302E9E;4591.
  ) 
 Here is how much of TeX's memory you used:
- 61814 strings out of 476025
- 1548793 string characters out of 5790018
- 2694214 words of memory out of 5000000
- 80982 multiletter control sequences out of 15000+600000
+ 61805 strings out of 476025
+ 1548734 string characters out of 5790018
+ 2693542 words of memory out of 5000000
+ 80983 multiletter control sequences out of 15000+600000
  577556 words of font info for 145 fonts, out of 8000000 for 9000
  1144 hyphenation exceptions out of 8191
  104i,19n,120p,1872b,2324s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmbsy
-6.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.
-pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.p
-fb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pf
-b></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb>
-</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></
-usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></
-usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib6.pf
-b></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib
-8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.
-pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb
-></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></
-usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></us
-r/local/texlive/2023/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/
-texlive/2023/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/20
-23/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2023/texmf-d
-ist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (58 pages, 2392867 bytes).
+
+pdfTeX warning (dest): name{section.5.3} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.5.2} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.5.1} has been referenced but does not exist
+, replaced by a fixed one
+
+</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmbsy6.
+pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pf
+b></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
+></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb>
+</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></
+usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></us
+r/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></us
+r/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib6.pfb>
+</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib8.
+pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pf
+b></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><
+/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></
+usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></us
+r/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/
+local/texlive/2023/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/te
+xlive/2023/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2023
+/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2023/texmf-dis
+t/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (56 pages, 2387076 bytes).
 PDF statistics:
- 908 PDF objects out of 1000 (max. 8388607)
- 731 compressed objects within 8 object streams
- 226 named destinations out of 1000 (max. 500000)
+ 892 PDF objects out of 1000 (max. 8388607)
+ 717 compressed objects within 8 object streams
+ 217 named destinations out of 1000 (max. 500000)
  505 words of extra memory for PDF output out of 10000 (max. 10000000)
 
