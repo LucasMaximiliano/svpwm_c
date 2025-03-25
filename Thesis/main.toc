@@ -17,16 +17,16 @@
 \contentsline {section}{\numberline {4.1}Simulation results}{23}{section.4.1}%
 \contentsline {subsection}{\numberline {4.1.1}Time domain analysis}{23}{subsection.4.1.1}%
 \contentsline {subsection}{\numberline {4.1.2}Frequency domain analysis}{24}{subsection.4.1.2}%
-\contentsline {section}{\numberline {4.2}Test bench results}{32}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Test bench overview}{32}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Time domain analysis}{33}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Frequency domain analysis}{33}{subsection.4.2.3}%
-\contentsline {chapter}{\numberline {5}Conclusion}{35}{chapter.5}%
-\contentsline {chapter}{\numberline {A}List of symbols and abbreviations}{37}{appendix.A}%
-\contentsline {section}{\numberline {A.1}List of symbols}{37}{section.A.1}%
-\contentsline {paragraph}{General remarks:}{37}{paragraph*.34}%
-\contentsline {paragraph}{Used symbols:}{37}{paragraph*.35}%
-\contentsline {section}{\numberline {A.2}List of abbreviations}{39}{section.A.2}%
-\contentsline {chapter}{List of Figures}{41}{section*.36}%
-\contentsline {chapter}{List of Tables}{43}{section*.38}%
-\contentsline {chapter}{Bibliography}{45}{section*.40}%
+\contentsline {section}{\numberline {4.2}Test bench results}{28}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Test bench overview}{28}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Time domain analysis}{29}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Frequency domain analysis}{29}{subsection.4.2.3}%
+\contentsline {chapter}{\numberline {5}Conclusion}{31}{chapter.5}%
+\contentsline {chapter}{\numberline {A}List of symbols and abbreviations}{33}{appendix.A}%
+\contentsline {section}{\numberline {A.1}List of symbols}{33}{section.A.1}%
+\contentsline {paragraph}{General remarks:}{33}{paragraph*.30}%
+\contentsline {paragraph}{Used symbols:}{33}{paragraph*.31}%
+\contentsline {section}{\numberline {A.2}List of abbreviations}{35}{section.A.2}%
+\contentsline {chapter}{List of Figures}{37}{section*.32}%
+\contentsline {chapter}{List of Tables}{39}{section*.34}%
+\contentsline {chapter}{Bibliography}{41}{section*.36}%
