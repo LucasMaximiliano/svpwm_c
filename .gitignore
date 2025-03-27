@@ -16,6 +16,7 @@ Project/sim/2023a/compute_on_time.tlc
 Project/sim/2023a/compute_on_time_bench.c
 Project/sim/2023a/compute_on_time_bench.mexmaca64
 Project/sim/2023a/compute_on_time_bench.tlc
+Project/bench/data
 *.slxc
 *.autosave
 *.original
