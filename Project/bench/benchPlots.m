@@ -2,247 +2,119 @@
 % the test-bench.
 
 close all;
+clear;
 
-%   SVPWM =========================================================
-%%  Oscilloscope
-%%% Extract high resolution data from .csv files
-current_channel = readmatrix("data/phase-c-current_svpwm_high_res.csv");
-pwm_channel     = readmatrix("data/phase-c-pwm_svpwm_high_res.csv");
-%%% Get rid of title and other NaN entries
-time_osci_high_res    = current_channel(3:end, 1);
-current_meas_high_res = current_channel(3:end, 2);
-pwm_meas_high_res     = pwm_channel(3:end, 2);
-%%% Create PWM plot
-time_osci_high_res = time_osci_high_res*1e6;
-pwm_plot_svpwm = figure('Name', 'Phase current and PWM measurements with SVPWM', ...
-    'NumberTitle', 'off');
-yyaxis left;
-plot(time_osci_high_res, pwm_meas_high_res);
-ylabel('Phase c voltage (V)');
-ylim([-350 350]);
-yyaxis right;
-plot(time_osci_high_res, current_meas_high_res);
-ylabel('Phase c current (A)');
-xlabel('Time (us)');
-xlim([-43 100]);
-title('PWM period with SVPWM');
+%% Settings
+logging = false;
 
-timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/pwm_plot_svpwm_%s.png', char(timestamp));
-exportgraphics(pwm_plot_svpwm, filename, 'Resolution', 300);
-%%% Extract low resolution data from .csv files
-pwm_channel     = readmatrix("data/phase-c-pwm_svpwm_low_res.csv");
-%%% Get rid of title and other NaN entries
-pwm_meas_low_res     = pwm_channel(3:end, 2);
-%%%  Create PWM FFT plot
-%%%% Set fft range as a multiple (x1) of T_PWM (100e-6)
-[f, pwm_fft_magnitude] = fft_oneside_bench(pwm_meas_low_res, 10e3);
-voltage_spectrum_svpwm = figure('Name', 'Phase voltage spectrum with SVPWM', 'NumberTitle', 'off');
-stem(f, pwm_fft_magnitude);
-xlim([0 3000]);
-xlabel('Frequency (Hz)');
-ylabel('Amplitude of phase c (V)');
-title('Phase voltage spectrum with SVPWM');
+%% Extract data from .csv files
+%%% Extract SVPWM data
+current_channel_svpwm_high_res = readmatrix("data/25.03/phase-c-current_svpwm_high_res.csv");
+current_channel_svpwm_low_res  = readmatrix("data/25.03/phase-c-current_svpwm_low_res.csv");
+pwm_channel_svpwm_high_res     = readmatrix("data/25.03/phase-c-pwm_svpwm_high_res.csv");
+pwm_channel_svpwm_low_res      = readmatrix("data/25.03/phase-c-pwm_svpwm_low_res.csv");
 
-timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/voltage_spectrum_svpwm_%s.png', char(timestamp));
-exportgraphics(voltage_spectrum_svpwm, filename, 'Resolution', 300);
+ultrazohm_data_svpwm = readmatrix("data/25.03/ultrazohm_svpwm.csv");
+time_ctrl_svpwm      = ultrazohm_data_svpwm(:,1);
+i_a_svpwm            = ultrazohm_data_svpwm(:,2);
+i_b_svpwm            = ultrazohm_data_svpwm(:,3);
+i_c_svpwm            = ultrazohm_data_svpwm(:,4);
+omega_r_svpwm        = ultrazohm_data_svpwm(:,6);
+DT_a_svpwm           = ultrazohm_data_svpwm(:,17);
+DT_b_svpwm           = ultrazohm_data_svpwm(:,18);
+DT_c_svpwm           = ultrazohm_data_svpwm(:,19);
 
-%%  UltraZohm
-%%% Extract data from .csv file
-ultrazohm_data = readmatrix("data/ultrazohm_svpwm.csv");
-time_ctrl = ultrazohm_data(:,1);
-i_a       = ultrazohm_data(:,2);
-i_b       = ultrazohm_data(:,3);
-i_c       = ultrazohm_data(:,4);
-omega_r   = ultrazohm_data(:,6);
-DT_a      = ultrazohm_data(:,17);
-DT_b      = ultrazohm_data(:,18);
-DT_c      = ultrazohm_data(:,19);
-%%% Reset time axis
-time_ctrl = time_ctrl - time_ctrl(1);
-%%% Create speed plot
-speed_plot_svpwm = figure('Name', 'Motor speed measurements with SVPWM', ...
-    'NumberTitle', 'off');
-plot(time_ctrl, 60/(2*pi)*omega_r);
-hold off;
-ylabel('Motor speed (RPM)');
-xlabel('Time (s)');
-ylim([990 1008]);
-xlim([0 10]);
-title('Motor speed measurements with SVPWM');
+%%% Extract STPWM data
+current_channel_stpwm_high_res = readmatrix("data/25.03/phase-c-current_stpwm_high_res.csv");
+current_channel_stpwm_low_res  = readmatrix("data/25.03/phase-c-current_stpwm_low_res.csv");
+pwm_channel_stpwm_high_res     = readmatrix("data/25.03/phase-c-pwm_stpwm_high_res.csv");
+pwm_channel_stpwm_low_res      = readmatrix("data/25.03/phase-c-pwm_stpwm_low_res.csv");
 
-timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/speed_plot_svpwm_%s.png', char(timestamp));
-exportgraphics(speed_plot_svpwm, filename, 'Resolution', 300);
-%%% Create phase current plot
-time_ctrl = time_ctrl*1e3;
-current_plot_svpwm = figure('Name', 'Phase current measurements with SVPWM', ...
-    'NumberTitle', 'off');
-plot(time_ctrl, i_a);
-hold on;
-plot(time_ctrl, i_b);
-plot(time_ctrl, i_c);
-hold off;
-ylabel('Phase currents (A)');
-xlabel('Time (ms)');
-ylim([-2.5 2.5]);
-xlim([0 100]);
-title('Phase current measurements with SVPWM');
-legend('Phase a', 'Phase b', 'Phase c');
+ultrazohm_data_stpwm = readmatrix("data/25.03/ultrazohm_stpwm.csv");
+time_ctrl_stpwm      = ultrazohm_data_stpwm(:,1);
+i_a_stpwm            = ultrazohm_data_stpwm(:,2);
+i_b_stpwm            = ultrazohm_data_stpwm(:,3);
+i_c_stpwm            = ultrazohm_data_stpwm(:,4);
+omega_r_stpwm        = ultrazohm_data_stpwm(:,6);
+DT_a_stpwm           = ultrazohm_data_stpwm(:,8);
+DT_b_stpwm           = ultrazohm_data_stpwm(:,9);
+DT_c_stpwm           = ultrazohm_data_stpwm(:,10);
 
-timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/current_plot_svpwm_%s.png', char(timestamp));
-exportgraphics(current_plot_svpwm, filename, 'Resolution', 300);
-%%% Create phase current FFT plot
-[f, i_c_fft_magnitude] = fft_oneside_bench(i_c, 10e3);
-current_spectrum_svpwm = figure('Name', 'Phase current spectrum with SVPWM', 'NumberTitle', 'off');
-stem(f, i_c_fft_magnitude);
-xlim([0 3000]);
-xlabel('Frequency (Hz)');
-ylabel('Amplitude of phase c (A)');
-title('Phase current spectrum with SVPWM');
+%% Clean data (remove title, NaN entries, sort vectors, reset time axis)
+%%% Clean SVPWM data
+time_osci_svpwm_high_res    = current_channel_svpwm_high_res(3:end, 1);
+time_osci_svpwm_low_res     = current_channel_svpwm_low_res(3:end, 1);
+f_s_osci_svpwm_high_res     = 1 / (time_osci_svpwm_high_res(100,1) - time_osci_svpwm_high_res(99,1));
+f_s_osci_svpwm_low_res      = 1 / (time_osci_svpwm_low_res(100,1) - time_osci_svpwm_low_res(99,1));
+current_meas_svpwm_high_res = current_channel_svpwm_high_res(3:end, 2);
+current_meas_svpwm_low_res  = current_channel_svpwm_low_res(3:end, 2);
+pwm_meas_svpwm_high_res     = pwm_channel_svpwm_high_res(3:end, 2);
+pwm_meas_svpwm_low_res      = pwm_channel_svpwm_low_res(3:end, 2);
 
-timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/current_spectrum_svpwm_%s.png', char(timestamp));
-exportgraphics(current_spectrum_svpwm, filename, 'Resolution', 300);
-%%% Create duty cycle plot
-duty_cycle_plot_svpwm = figure('Name', 'Duty-cycle computation with SVPWM', ...
-    'NumberTitle', 'off');
-plot(time_ctrl, DT_a);
-hold on;
-plot(time_ctrl, DT_b);
-plot(time_ctrl, DT_c);
-hold off;
-ylabel('Duty-cycle amplitude');
-xlabel('Time (ms)');
-ylim([0 1]);
-xlim([0 100]);
-title('Duty-cycle computation with SVPWM');
-legend('Phase a', 'Phase b', 'Phase c');
+time_ctrl_svpwm             = time_ctrl_svpwm - time_ctrl_svpwm(1);
+f_s_ctrl_svpwm              = 1 / (time_ctrl_svpwm(100,1) - time_ctrl_svpwm(99,1));
+%%% Clean STPWM data
+time_osci_stpwm_high_res    = current_channel_stpwm_high_res(3:end, 1);
+time_osci_stpwm_low_res     = current_channel_stpwm_low_res(3:end, 1);
+f_s_osci_stpwm_high_res     = 1 / (time_osci_stpwm_high_res(100,1) - time_osci_stpwm_high_res(99,1));
+f_s_osci_stpwm_low_res      = 1 / (time_osci_stpwm_low_res(100,1) - time_osci_stpwm_low_res(99,1));
+current_meas_stpwm_high_res = current_channel_stpwm_high_res(3:end, 2);
+current_meas_stpwm_low_res  = current_channel_stpwm_low_res(3:end, 2);
+pwm_meas_stpwm_high_res     = pwm_channel_stpwm_high_res(3:end, 2);
+pwm_meas_stpwm_low_res      = pwm_channel_stpwm_low_res(3:end, 2);
 
-timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/duty_cycle_plot_svpwm_%s.png', char(timestamp));
-exportgraphics(duty_cycle_plot_svpwm, filename, 'Resolution', 300);
+time_ctrl_stpwm             = time_ctrl_stpwm - time_ctrl_stpwm(1);
+f_s_ctrl_stpwm              = 1 / (time_ctrl_stpwm(100,1) - time_ctrl_stpwm(99,1));
 
-%   STPWM =========================================================
-%%  Oscilloscope
-%%% Extract data from .csv files
-current_channel = readmatrix("data/phase-c-current_stpwm_high_res.csv");
-pwm_channel     = readmatrix("data/phase-c-pwm_stpwm_high_res.csv");
-%%% Get rid of title and other NaN entries
-time_osci_high_res    = current_channel(3:end, 1);
-current_meas_high_res = current_channel(3:end, 2);
-pwm_meas_high_res     = pwm_channel(3:end, 2);
-%%% Create PWM plot
-time_osci_high_res = time_osci_high_res*1e6;
-pwm_plot_stpwm = figure('Name', 'Phase current and PWM measurements with STPWM', ...
-    'NumberTitle', 'off');
-yyaxis left;
-plot(time_osci_high_res, pwm_meas_high_res);
-ylabel('Phase c voltage (V)');
-ylim([-350 350]);
-yyaxis right;
-plot(time_osci_high_res, current_meas_high_res);
-ylabel('Phase c current (A)');
-xlabel('Time (us)');
-xlim([-43 100]);
-title('PWM period with STPWM');
+%% Create plots
+% osci_pwm_plots
+% osci_pwm_fft_plots
+osci_current_fft_plots
+ctrl_current_plots
+% ctrl_current_fft_plots
+% ctrl_speed_plots
+% ctrl_DT_plots
 
-timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/pwm_plot_stpwm_%s.png', char(timestamp));
-exportgraphics(pwm_plot_stpwm, filename, 'Resolution', 300);
-%%% Extract low resolution data from .csv files
-current_channel = readmatrix("data/phase-c-current_stpwm_low_res.csv");
-pwm_channel     = readmatrix("data/phase-c-pwm_stpwm_low_res.csv");
-%%% Get rid of title and other NaN entries
-pwm_meas_low_res     = pwm_channel(3:end, 2);
-%%% Create PWM FFT plot
-[f, pwm_fft_magnitude] = fft_oneside_bench(pwm_meas_low_res, 10e3);
-voltage_spectrum_stpwm = figure('Name', 'Phase voltage spectrum with STPWM', 'NumberTitle', 'off');
-stem(f, pwm_fft_magnitude);
-xlim([0 3000]);
-xlabel('Frequency (Hz)');
-ylabel('Amplitude of phase c (V)');
-title('Phase voltage spectrum with STPWM');
+%% Logging
+if logging == true
+    
+    timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
+    
+    %%% SVPWM
+    filename  = sprintf('./plots/pwm_plot_svpwm_%s.png', char(timestamp));
+    exportgraphics(pwm_plot_svpwm, filename, 'Resolution', 300);
 
-timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/voltage_spectrum_stpwm_%s.png', char(timestamp));
-exportgraphics(voltage_spectrum_stpwm, filename, 'Resolution', 300);
+    filename  = sprintf('./plots/voltage_spectrum_svpwm_%s.png', char(timestamp));
+    exportgraphics(voltage_spectrum_svpwm, filename, 'Resolution', 300);
 
-%%  UltraZohm
-%%% Extract data from .csv file
-ultrazohm_data = readmatrix("data/ultrazohm_stpwm.csv");
-time_ctrl = ultrazohm_data(:,1);
-i_a       = ultrazohm_data(:,2);
-i_b       = ultrazohm_data(:,3);
-i_c       = ultrazohm_data(:,4);
-omega_r   = ultrazohm_data(:,6);
-DT_a      = ultrazohm_data(:,8);
-DT_b      = ultrazohm_data(:,9);
-DT_c      = ultrazohm_data(:,10);
-%%% Reset time axis
-time_ctrl = time_ctrl - time_ctrl(1);
-%%% Create speed plot
-speed_plot_stpwm = figure('Name', 'Motor speed measurements with STPWM', ...
-    'NumberTitle', 'off');
-plot(time_ctrl, 60/(2*pi)*omega_r);
-hold off;
-ylabel('Motor speed (RPM)');
-xlabel('Time (s)');
-ylim([990 1008]);
-xlim([0 10]);
-title('Motor speed measurements with STPWM');
+    filename  = sprintf('./plots/speed_plot_svpwm_%s.png', char(timestamp));
+    exportgraphics(speed_plot_svpwm, filename, 'Resolution', 300);
+    
+    filename  = sprintf('./plots/current_plot_svpwm_%s.png', char(timestamp));
+    exportgraphics(current_plot_svpwm, filename, 'Resolution', 300);
+    
+    filename  = sprintf('./plots/current_spectrum_svpwm_%s.png', char(timestamp));
+    exportgraphics(current_spectrum_svpwm, filename, 'Resolution', 300);
+    
+    filename  = sprintf('./plots/duty_cycle_plot_svpwm_%s.png', char(timestamp));
+    exportgraphics(duty_cycle_plot_svpwm, filename, 'Resolution', 300);
 
-timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/speed_plot_stpwm_%s.png', char(timestamp));
-exportgraphics(speed_plot_stpwm, filename, 'Resolution', 300);
-%%% Create phase current plot
-time_ctrl = time_ctrl*1e3;
-current_plot_stpwm = figure('Name', 'Phase current measurements with STPWM', ...
-    'NumberTitle', 'off');
-plot(time_ctrl, i_a);
-hold on;
-plot(time_ctrl, i_b);
-plot(time_ctrl, i_c);
-hold off;
-ylabel('Phase currents (A)');
-xlabel('Time (ms)');
-ylim([-2.5 2.5]);
-xlim([0 100]);
-title('Phase current measurements with STPWM');
-legend('Phase a', 'Phase b', 'Phase c');
+    %%% STPWM
+    filename  = sprintf('./plots/pwm_plot_stpwm_%s.png', char(timestamp));
+    exportgraphics(pwm_plot_stpwm, filename, 'Resolution', 300);
 
-timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/current_plot_stpwm_%s.png', char(timestamp));
-exportgraphics(current_plot_stpwm, filename, 'Resolution', 300);
-%%% Create phase current FFT plot
-[f, i_c_fft_magnitude] = fft_oneside_bench(i_c, 10e3);
-current_spectrum_stpwm = figure('Name', 'Phase current spectrum with STPWM', 'NumberTitle', 'off');
-stem(f, i_c_fft_magnitude);
-% xlim([0 3000]);
-xlabel('Frequency (Hz)');
-ylabel('Amplitude of phase c (A)');
-title('Phase current spectrum with STPWM');
+    filename  = sprintf('./plots/voltage_spectrum_stpwm_%s.png', char(timestamp));
+    exportgraphics(voltage_spectrum_stpwm, filename, 'Resolution', 300);
 
-timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/current_spectrum_stpwm_%s.png', char(timestamp));
-exportgraphics(current_spectrum_stpwm, filename, 'Resolution', 300);
-%%% Create duty cycle plot
-duty_cycle_plot_stpwm = figure('Name', 'Duty-cycle computation with STPWM', ...
-    'NumberTitle', 'off');
-plot(time_ctrl, DT_a);
-hold on;
-plot(time_ctrl, DT_b);
-plot(time_ctrl, DT_c);
-hold off;
-ylabel('Duty-cycle amplitude');
-xlabel('Time (ms)');
-ylim([0 1]);
-xlim([0 100]);
-title('Duty-cycle computation with STPWM');
-legend('Phase a', 'Phase b', 'Phase c');
+    filename  = sprintf('./plots/speed_plot_stpwm_%s.png', char(timestamp));
+    exportgraphics(speed_plot_stpwm, filename, 'Resolution', 300);
 
-timestamp = datetime('now', 'Format', 'yyyy-MM-dd_HH-mm-ss');
-filename  = sprintf('./plots/duty_cycle_plot_stpwm_%s.png', char(timestamp));
-exportgraphics(duty_cycle_plot_stpwm, filename, 'Resolution', 300);
+    filename  = sprintf('./plots/current_plot_stpwm_%s.png', char(timestamp));
+    exportgraphics(current_plot_stpwm, filename, 'Resolution', 300);
+
+    filename  = sprintf('./plots/current_spectrum_stpwm_%s.png', char(timestamp));
+    exportgraphics(current_spectrum_stpwm, filename, 'Resolution', 300);
+
+    filename  = sprintf('./plots/duty_cycle_plot_stpwm_%s.png', char(timestamp));
+    exportgraphics(duty_cycle_plot_stpwm, filename, 'Resolution', 300);
+end
