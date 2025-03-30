@@ -10,23 +10,22 @@
 \contentsline {section}{\numberline {3.2}Controller design}{10}{section.3.2}%
 \contentsline {subsection}{\numberline {3.2.1}Current control loop}{10}{subsection.3.2.1}%
 \contentsline {subsection}{\numberline {3.2.2}Speed control loop}{14}{subsection.3.2.2}%
-\contentsline {section}{\numberline {3.3}Space-vector pulse-width modulation algorithm}{16}{section.3.3}%
+\contentsline {section}{\numberline {3.3}Space vector pulse-width modulation algorithm}{16}{section.3.3}%
 \contentsline {subsection}{\numberline {3.3.1}Derivation of modulation signal}{17}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Pseudocode}{20}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.2}Pseudocode}{21}{subsection.3.3.2}%
 \contentsline {chapter}{\numberline {4}Discussion}{23}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Simulation results}{23}{section.4.1}%
 \contentsline {subsection}{\numberline {4.1.1}Time domain analysis}{23}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Frequency domain analysis}{24}{subsection.4.1.2}%
-\contentsline {section}{\numberline {4.2}Test bench results}{28}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Test bench overview}{28}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Time domain analysis}{29}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Frequency domain analysis}{29}{subsection.4.2.3}%
-\contentsline {chapter}{\numberline {5}Conclusion}{31}{chapter.5}%
-\contentsline {chapter}{\numberline {A}List of symbols and abbreviations}{33}{appendix.A}%
-\contentsline {section}{\numberline {A.1}List of symbols}{33}{section.A.1}%
-\contentsline {paragraph}{General remarks:}{33}{paragraph*.30}%
-\contentsline {paragraph}{Used symbols:}{33}{paragraph*.31}%
-\contentsline {section}{\numberline {A.2}List of abbreviations}{35}{section.A.2}%
-\contentsline {chapter}{List of Figures}{37}{section*.32}%
-\contentsline {chapter}{List of Tables}{39}{section*.34}%
-\contentsline {chapter}{Bibliography}{41}{section*.36}%
+\contentsline {subsection}{\numberline {4.1.2}Frequency domain analysis}{26}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}Test bench results}{29}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Test bench overview}{29}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Result analysis}{30}{subsection.4.2.2}%
+\contentsline {chapter}{\numberline {5}Conclusion}{33}{chapter.5}%
+\contentsline {chapter}{\numberline {A}List of symbols and abbreviations}{35}{appendix.A}%
+\contentsline {section}{\numberline {A.1}List of symbols}{35}{section.A.1}%
+\contentsline {paragraph}{General remarks:}{35}{paragraph*.36}%
+\contentsline {paragraph}{Used symbols:}{35}{paragraph*.37}%
+\contentsline {section}{\numberline {A.2}List of abbreviations}{37}{section.A.2}%
+\contentsline {chapter}{List of Figures}{39}{section*.38}%
+\contentsline {chapter}{List of Tables}{41}{section*.40}%
+\contentsline {chapter}{Bibliography}{43}{section*.42}%

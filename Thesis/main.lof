@@ -18,17 +18,23 @@
 \contentsline {figure}{\numberline {3.8}{\ignorespaces Current loop step response\relax }}{15}{figure.caption.18}%
 \contentsline {figure}{\numberline {3.9}{\ignorespaces Speed controller in the Simulink model\relax }}{16}{figure.caption.19}%
 \contentsline {figure}{\numberline {3.10}{\ignorespaces Space-vector hexagon\relax }}{17}{figure.3.10}%
-\contentsline {figure}{\numberline {3.11}{\ignorespaces Centre-aligned PWM pattern for the first SVPWM sector (between $V_1$ and $V_3$)\relax }}{18}{figure.caption.20}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Symmetrical PWM pattern for the first SVPWM sector (between $\bm {V_1}$ and $\bm {V_3}$)\relax }}{18}{figure.caption.20}%
 \contentsline {figure}{\numberline {3.12}{\ignorespaces Space-vector pulse-width modulation\relax }}{21}{figure.caption.22}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {4.1}{\ignorespaces Mechanical speed analysis (1st operating point)\relax }}{25}{figure.caption.24}%
 \contentsline {figure}{\numberline {4.2}{\ignorespaces dq-Current analysis (1st operating point)\relax }}{25}{figure.caption.25}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Mechanical speed analysis (2nd operating point)\relax }}{26}{figure.caption.26}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces dq-Current analysis (2nd operating point)\relax }}{26}{figure.caption.27}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Phase voltage spectral analysis (1st operating point)\relax }}{27}{figure.4.5}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Phase current spectral analysis (1st operating point)\relax }}{27}{figure.4.6}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces Phase voltage spectral analysis (2nd operating point)\relax }}{27}{figure.4.7}%
-\contentsline {figure}{\numberline {4.8}{\ignorespaces Phase current spectral analysis (2nd operating point)\relax }}{27}{figure.4.8}%
-\contentsline {figure}{\numberline {4.9}{\ignorespaces Test bench setup\relax }}{28}{figure.caption.28}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Duty-cycle analysis (1st operating point)\relax }}{26}{figure.caption.26}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Mechanical speed analysis (2nd operating point)\relax }}{26}{figure.caption.27}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces dq-Current analysis (2nd operating point)\relax }}{27}{figure.caption.28}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Duty-cycle analysis (2nd operating point)\relax }}{27}{figure.caption.29}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Phase voltage spectral analysis (1st operating point)\relax }}{28}{figure.4.7}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Phase current spectral analysis (1st operating point)\relax }}{28}{figure.4.8}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Phase voltage spectral analysis (2nd operating point)\relax }}{28}{figure.4.9}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Phase current spectral analysis (2nd operating point)\relax }}{28}{figure.4.10}%
+\contentsline {figure}{\numberline {4.11}{\ignorespaces Test bench setup\relax }}{29}{figure.caption.30}%
+\contentsline {figure}{\numberline {4.12}{\ignorespaces PWM analysis on the test bench\relax }}{30}{figure.caption.32}%
+\contentsline {figure}{\numberline {4.13}{\ignorespaces Speed analysis on the test bench\relax }}{31}{figure.caption.33}%
+\contentsline {figure}{\numberline {4.14}{\ignorespaces q-Current analysis on the test bench\relax }}{31}{figure.caption.34}%
+\contentsline {figure}{\numberline {4.15}{\ignorespaces Duty-cycle analysis on the test bench\relax }}{32}{figure.caption.35}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
