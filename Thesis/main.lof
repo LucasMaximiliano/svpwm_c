@@ -4,8 +4,8 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {2.1}{\ignorespaces Space-vector diagram representation of the Clarke transformation {\cite {noauthor_clarke_nodate}}\relax }}{4}{figure.caption.6}%
 \contentsline {figure}{\numberline {2.2}{\ignorespaces Space-vector diagram representation of the Park transformation {\cite {noauthor_park_nodate}}\relax }}{5}{figure.caption.7}%
-\contentsline {figure}{\numberline {2.3}{\ignorespaces Circuit diagram of a 2 level voltage-source inverter\relax }}{5}{figure.caption.8}%
-\contentsline {figure}{\numberline {2.4}{\ignorespaces Simplified circuit diagram of a 2 level voltage-source inverter\relax }}{6}{figure.caption.9}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Circuit diagram of a 2-level voltage source inverter\relax }}{5}{figure.caption.8}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Simplified circuit diagram of a 2-level voltage source inverter\relax }}{6}{figure.caption.9}%
 \contentsline {figure}{\numberline {2.5}{\ignorespaces Sine-triangle pulse-width modulation\relax }}{7}{figure.caption.10}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {3.1}{\ignorespaces Cascaded control structure of FOC in the Simulink model\relax }}{10}{figure.caption.11}%
@@ -33,8 +33,11 @@
 \contentsline {figure}{\numberline {4.10}{\ignorespaces Phase current spectral analysis (2nd operating point)\relax }}{28}{figure.4.10}%
 \contentsline {figure}{\numberline {4.11}{\ignorespaces Test bench setup\relax }}{29}{figure.caption.30}%
 \contentsline {figure}{\numberline {4.12}{\ignorespaces PWM analysis on the test bench\relax }}{30}{figure.caption.32}%
-\contentsline {figure}{\numberline {4.13}{\ignorespaces Speed analysis on the test bench\relax }}{31}{figure.caption.33}%
-\contentsline {figure}{\numberline {4.14}{\ignorespaces q-Current analysis on the test bench\relax }}{31}{figure.caption.34}%
-\contentsline {figure}{\numberline {4.15}{\ignorespaces Duty-cycle analysis on the test bench\relax }}{32}{figure.caption.35}%
+\contentsline {figure}{\numberline {4.13}{\ignorespaces Circuit diagram of a 2-level voltage source inverter with star-connected inductive load\relax }}{31}{figure.caption.33}%
+\contentsline {figure}{\numberline {4.14}{\ignorespaces Speed analysis on the test bench\relax }}{31}{figure.caption.34}%
+\contentsline {figure}{\numberline {4.15}{\ignorespaces q-Current analysis on the test bench\relax }}{32}{figure.caption.35}%
+\contentsline {figure}{\numberline {4.16}{\ignorespaces Duty-cycle analysis on the test bench\relax }}{32}{figure.caption.36}%
+\contentsline {figure}{\numberline {4.17}{\ignorespaces Voltage spectrum analysis on the test bench\relax }}{33}{figure.caption.37}%
+\contentsline {figure}{\numberline {4.18}{\ignorespaces Current spectrum analysis on the test bench\relax }}{33}{figure.caption.38}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }

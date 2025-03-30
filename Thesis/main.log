@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.9)  30 MAR 2025 13:43
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.9)  30 MAR 2025 18:30
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1937,7 +1937,7 @@ See the caption package documentation for explanation.
 File: Chapter_4/Graphics/Images/testbench-setup.png Graphic file (type png)
 <use Chapter_4/Graphics/Images/testbench-setup.png>
 Package pdftex.def Info: Chapter_4/Graphics/Images/testbench-setup.png  used on
- input line 193.
+ input line 197.
 (pdftex.def)             Requested size: 364.19664pt x 358.42732pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -1953,7 +1953,7 @@ File: Chapter_4/Graphics/Images/pwm_plot_svpwm_bench.png Graphic file (type png
 )
 <use Chapter_4/Graphics/Images/pwm_plot_svpwm_bench.png>
 Package pdftex.def Info: Chapter_4/Graphics/Images/pwm_plot_svpwm_bench.png  us
-ed on input line 231.
+ed on input line 235.
 (pdftex.def)             Requested size: 204.85844pt x 155.02551pt.
 <Chapter_4/Graphics/Images/pwm_plot_stpwm_bench.png, id=638, 509.9853pt x 385.9
 218pt>
@@ -1961,93 +1961,140 @@ File: Chapter_4/Graphics/Images/pwm_plot_stpwm_bench.png Graphic file (type png
 )
 <use Chapter_4/Graphics/Images/pwm_plot_stpwm_bench.png>
 Package pdftex.def Info: Chapter_4/Graphics/Images/pwm_plot_stpwm_bench.png  us
-ed on input line 237.
+ed on input line 241.
 (pdftex.def)             Requested size: 204.85844pt x 155.02551pt.
-<Chapter_4/Graphics/Images/speed_plot_svpwm_bench.png, id=640, 481.8pt x 385.92
+\absvshift=\dimen363
+\absvshift=\dimen364
+\absvshift=\dimen365
+\absvshift=\dimen366
+\absvshift=\dimen367
+\absvshift=\dimen368
+\absvshift=\dimen369
+\absvshift=\dimen370
+\absvshift=\dimen371
+\absvshift=\dimen372
+ [30 <./Chapter_4/Graphics/Images/pwm_plot_svpwm_bench.png (PNG copy)> <./Chapt
+er_4/Graphics/Images/pwm_plot_stpwm_bench.png (PNG copy)>]
+<Chapter_4/Graphics/Images/speed_plot_svpwm_bench.png, id=646, 481.8pt x 385.92
 18pt>
 File: Chapter_4/Graphics/Images/speed_plot_svpwm_bench.png Graphic file (type p
 ng)
 <use Chapter_4/Graphics/Images/speed_plot_svpwm_bench.png>
 Package pdftex.def Info: Chapter_4/Graphics/Images/speed_plot_svpwm_bench.png  
-used on input line 250.
+used on input line 297.
 (pdftex.def)             Requested size: 204.85844pt x 164.0882pt.
-<Chapter_4/Graphics/Images/speed_plot_stpwm_bench.png, id=641, 481.8pt x 385.92
+<Chapter_4/Graphics/Images/speed_plot_stpwm_bench.png, id=647, 481.8pt x 385.92
 18pt>
 File: Chapter_4/Graphics/Images/speed_plot_stpwm_bench.png Graphic file (type p
 ng)
 <use Chapter_4/Graphics/Images/speed_plot_stpwm_bench.png>
 Package pdftex.def Info: Chapter_4/Graphics/Images/speed_plot_stpwm_bench.png  
-used on input line 256.
+used on input line 302.
 (pdftex.def)             Requested size: 204.85844pt x 164.0882pt.
-<Chapter_4/Graphics/Images/current_dq_plot_svpwm_bench.png, id=643, 473.3685pt 
+<Chapter_4/Graphics/Images/current_dq_plot_svpwm_bench.png, id=649, 473.3685pt 
 x 385.9218pt>
 File: Chapter_4/Graphics/Images/current_dq_plot_svpwm_bench.png Graphic file (t
 ype png)
 <use Chapter_4/Graphics/Images/current_dq_plot_svpwm_bench.png>
 Package pdftex.def Info: Chapter_4/Graphics/Images/current_dq_plot_svpwm_bench.
-png  used on input line 267.
+png  used on input line 312.
 (pdftex.def)             Requested size: 204.85844pt x 167.01488pt.
-<Chapter_4/Graphics/Images/current_dq_plot_stpwm_bench.png, id=644, 473.3685pt 
+<Chapter_4/Graphics/Images/current_dq_plot_stpwm_bench.png, id=650, 473.3685pt 
 x 385.9218pt>
 File: Chapter_4/Graphics/Images/current_dq_plot_stpwm_bench.png Graphic file (t
 ype png)
 <use Chapter_4/Graphics/Images/current_dq_plot_stpwm_bench.png>
 Package pdftex.def Info: Chapter_4/Graphics/Images/current_dq_plot_stpwm_bench.
-png  used on input line 273.
+png  used on input line 317.
 (pdftex.def)             Requested size: 204.85844pt x 167.01488pt.
- [30 <./Chapter_4/Graphics/Images/pwm_plot_svpwm_bench.png (PNG copy)> <./Chapt
-er_4/Graphics/Images/pwm_plot_stpwm_bench.png (PNG copy)>]
-<Chapter_4/Graphics/Images/duty_cycle_plot_svpwm_bench.png, id=652, 475.7775pt 
+
+[31 <./Chapter_4/Graphics/Images/speed_plot_svpwm_bench.png (PNG copy)> <./Chap
+ter_4/Graphics/Images/speed_plot_stpwm_bench.png (PNG copy)>]
+<Chapter_4/Graphics/Images/duty_cycle_plot_svpwm_bench.png, id=658, 475.7775pt 
 x 385.9218pt>
 File: Chapter_4/Graphics/Images/duty_cycle_plot_svpwm_bench.png Graphic file (t
 ype png)
 <use Chapter_4/Graphics/Images/duty_cycle_plot_svpwm_bench.png>
 Package pdftex.def Info: Chapter_4/Graphics/Images/duty_cycle_plot_svpwm_bench.
-png  used on input line 286.
+png  used on input line 329.
 (pdftex.def)             Requested size: 204.85844pt x 166.1669pt.
-<Chapter_4/Graphics/Images/duty_cycle_plot_stpwm_bench.png, id=653, 475.7775pt 
+<Chapter_4/Graphics/Images/duty_cycle_plot_stpwm_bench.png, id=659, 475.7775pt 
 x 385.9218pt>
 File: Chapter_4/Graphics/Images/duty_cycle_plot_stpwm_bench.png Graphic file (t
 ype png)
 <use Chapter_4/Graphics/Images/duty_cycle_plot_stpwm_bench.png>
 Package pdftex.def Info: Chapter_4/Graphics/Images/duty_cycle_plot_stpwm_bench.
-png  used on input line 292.
+png  used on input line 334.
 (pdftex.def)             Requested size: 204.85844pt x 166.1669pt.
+<Chapter_4/Graphics/Images/voltage_spectrum_svpwm_bench.png, id=663, 481.8pt x 
+385.9218pt>
+File: Chapter_4/Graphics/Images/voltage_spectrum_svpwm_bench.png Graphic file (
+type png)
+<use Chapter_4/Graphics/Images/voltage_spectrum_svpwm_bench.png>
+Package pdftex.def Info: Chapter_4/Graphics/Images/voltage_spectrum_svpwm_bench
+.png  used on input line 344.
+(pdftex.def)             Requested size: 204.85844pt x 164.0882pt.
+<Chapter_4/Graphics/Images/voltage_spectrum_stpwm_bench.png, id=664, 481.8pt x 
+385.9218pt>
+File: Chapter_4/Graphics/Images/voltage_spectrum_stpwm_bench.png Graphic file (
+type png)
+<use Chapter_4/Graphics/Images/voltage_spectrum_stpwm_bench.png>
+Package pdftex.def Info: Chapter_4/Graphics/Images/voltage_spectrum_stpwm_bench
+.png  used on input line 349.
+(pdftex.def)             Requested size: 204.85844pt x 164.0882pt.
+ [32 <./Chapter_4/Graphics/Images/current_dq_plot_svpwm_bench.png (PNG copy)> <
+./Chapter_4/Graphics/Images/current_dq_plot_stpwm_bench.png (PNG copy)> <./Chap
+ter_4/Graphics/Images/duty_cycle_plot_svpwm_bench.png (PNG copy)> <./Chapter_4/
+Graphics/Images/duty_cycle_plot_stpwm_bench.png (PNG copy)>]
+<Chapter_4/Graphics/Images/current_spectrum_svpwm_bench.png, id=671, 478.9092pt
+ x 385.9218pt>
+File: Chapter_4/Graphics/Images/current_spectrum_svpwm_bench.png Graphic file (
+type png)
+<use Chapter_4/Graphics/Images/current_spectrum_svpwm_bench.png>
+Package pdftex.def Info: Chapter_4/Graphics/Images/current_spectrum_svpwm_bench
+.png  used on input line 361.
+(pdftex.def)             Requested size: 204.85844pt x 165.0775pt.
+<Chapter_4/Graphics/Images/current_spectrum_stpwm_bench.png, id=672, 478.9092pt
+ x 385.9218pt>
+File: Chapter_4/Graphics/Images/current_spectrum_stpwm_bench.png Graphic file (
+type png)
+<use Chapter_4/Graphics/Images/current_spectrum_stpwm_bench.png>
+Package pdftex.def Info: Chapter_4/Graphics/Images/current_spectrum_stpwm_bench
+.png  used on input line 366.
+(pdftex.def)             Requested size: 204.85844pt x 165.0775pt.
+ [33 <./Chapter_4/Graphics/Images/voltage_spectrum_svpwm_bench.png (PNG copy)> 
+<./Chapter_4/Graphics/Images/voltage_spectrum_stpwm_bench.png (PNG copy)> <./Ch
+apter_4/Graphics/Images/current_spectrum_svpwm_bench.png (PNG copy)> <./Chapter
+_4/Graphics/Images/current_spectrum_stpwm_bench.png (PNG copy)>] [34
 
-[31 <./Chapter_4/Graphics/Images/speed_plot_svpwm_bench.png (PNG copy)> <./Chap
-ter_4/Graphics/Images/speed_plot_stpwm_bench.png (PNG copy)> <./Chapter_4/Graph
-ics/Images/current_dq_plot_svpwm_bench.png (PNG copy)> <./Chapter_4/Graphics/Im
-ages/current_dq_plot_stpwm_bench.png (PNG copy)>] [32 <./Chapter_4/Graphics/Ima
-ges/duty_cycle_plot_svpwm_bench.png (PNG copy)> <./Chapter_4/Graphics/Images/du
-ty_cycle_plot_stpwm_bench.png (PNG copy)>])
+])
 \openout2 = `Chapter_5/Conclusion.aux'.
 
  (./Chapter_5/Conclusion.tex
 Chapter 5.
-[33
+[35
 
 
 
 
 
-
-] [34
+] [36
 
 ])
 \openout2 = `Appendix/appendix.aux'.
 
  (./Appendix/appendix.tex
 Appendix A.
-[35
+[37
 
 
 
 
-] [36] [37
+] [38] [39
 
-] [38
+] [40
 
-]) (./main.lof [39
+]) (./main.lof [41
 
 
 
@@ -2055,14 +2102,14 @@ Appendix A.
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
- [40] (./main.lot)
+ [42] (./main.lot)
 \tf@lot=\write7
 \openout7 = `main.lot'.
 
- [41
+ [43
 
 
-] [42
+] [44
 
 ] (./main.bbl
 ** WARNING: IEEEtran.bst: No hyphenation pattern has been
@@ -2086,10 +2133,30 @@ Appendix A.
 ** WARNING: IEEEtran.bst: No hyphenation pattern has been
 ** loaded for the language `en'. Using the pattern for
 ** the default language instead.
-[43
+[45
 
-]) [44] (./main.aux (./Cover/first_pages.aux) (./Chapter_1/Introduction.aux) (.
-/Chapter_2/Background.aux) (./Chapter_3/Implementation.aux)
+]
+** WARNING: IEEEtran.bst: No hyphenation pattern has been
+** loaded for the language `en'. Using the pattern for
+** the default language instead.
+
+Underfull \hbox (badness 7433) in paragraph at lines 124--128
+[]\T1/ptm/m/n/12 ``Understanding FFTs and Win-dow-ing,'' Na-tional In-stru-
+ []
+
+
+Underfull \hbox (badness 3557) in paragraph at lines 124--128
+\T1/ptm/m/n/12 ments Corp., Tech. Rep., Oct. 2024. [On-line]. Avail-
+ []
+
+
+Underfull \hbox (badness 3428) in paragraph at lines 124--128
+\T1/ptm/m/n/12 able: []$https : / / www . ni . com / en / shop / data-[]acquisi
+tion / measurement-[]fundamentals /
+ []
+
+) [46] (./main.aux (./Cover/first_pages.aux) (./Chapter_1/Introduction.aux)
+(./Chapter_2/Background.aux) (./Chapter_3/Implementation.aux)
 (./Chapter_4/Discussion.aux) (./Chapter_5/Conclusion.aux)
 (./Appendix/appendix.aux))
 
@@ -2099,13 +2166,13 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 34E890E3CF05EBF7E922F90DA293ED52;4373.
+(rerunfilecheck)             Checksum: E3706046BDD891438CDB0EA432E6F753;4373.
  ) 
 Here is how much of TeX's memory you used:
- 61897 strings out of 476025
- 1552394 string characters out of 5790018
- 2694734 words of memory out of 5000000
- 81060 multiletter control sequences out of 15000+600000
+ 62508 strings out of 476025
+ 1572066 string characters out of 5790018
+ 2695044 words of memory out of 5000000
+ 81661 multiletter control sequences out of 15000+600000
  577556 words of font info for 145 fonts, out of 8000000 for 9000
  1144 hyphenation exceptions out of 8191
  104i,19n,120p,1872b,2324s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -2128,10 +2195,10 @@ b></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
 cal/texlive/2023/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texliv
 e/2023/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2023/tex
 mf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (54 pages, 3921350 bytes).
+Output written on main.pdf (56 pages, 4207527 bytes).
 PDF statistics:
- 909 PDF objects out of 1000 (max. 8388607)
- 722 compressed objects within 8 object streams
- 219 named destinations out of 1000 (max. 500000)
- 533 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 937 PDF objects out of 1000 (max. 8388607)
+ 744 compressed objects within 8 object streams
+ 225 named destinations out of 1000 (max. 500000)
+ 553 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -182,6 +182,10 @@ Finally, the FFT magnitude plots in Fig.~\ref{fig:voltage-spectrum-op2} and Fig.
 
 
 
+
+
+
+
 \FloatBarrier
 
 \section{Test bench results}
@@ -240,19 +244,61 @@ A full PWM period for SVPWM and STPWM can be seen in Fig.~\ref{fig:pwm-bench}. A
 \label{fig:pwm-bench}
 \end{figure}
 
-% FINISH EXPLAINING PWM !
+The image shows how different switching instances impact the voltage and current signals at the machine terminals. When the c-phase voltage switches e.g., from $-V_{dc}/2$ to $+V_{dc}/2$ at $t=0\text{ s}$, the c-phase current increases dramatically. This is caused by a non-ideal switching behaviour of the real power electronics components. Since the switches cannot change states instantly, there is a brief period of time during which both power electronics components in the same inverter leg conduct, creating a direct connection between the DC-link rails.
+
+At the same time, the sharp change of the current flow caused by switching from $-V_{dc}/2$ to $+V_{dc}/2$, combined with the inductive load of the electric motor, leads the c-phase voltage to overshoot past $+V_{dc}/2$. It is important to note that switches in the other phases have a similar effect on the c-phase voltage and current signals. That is because all phases are linked together via the star-point connection of the DUT, as displayed in Fig.~\ref{fig:inverter-circuit-with-load}. 
+\begin{figure}[h]
+	\centering
+	\begin{circuitikz}
+		% Switches
+		\draw (2,2) node[spdt,xscale=-1,yscale=1,anchor=in] (Swa) {};
+	    	\draw (0,0) node[spdt,xscale=-1,yscale=-1,anchor=in] (Swb) {};
+	    	\draw (-2,-2) node[spdt,xscale=-1,yscale=-1,anchor=in] (Swc) {};
+		% Supply
+		\draw (-5,0) to[short,o-] (-6,0) node[rground] {};
+		\draw (-5,3) to[open,o-o,v=$V_{dc}/2$] (-5,0);
+		\draw (-5,0) to[open,o-o,v=$V_{dc}/2$] (-5,-3);
+		\draw (-5,3) to[short,o-] (0.8,3);
+		\draw (-5,-3) to[short,o-] (0.8,-3);
+		% Pull-up
+		\draw (0.8,3) to[short] (Swa.out 1);
+		\draw (-1.18,3) to[short,*-] (Swb.out 2);
+		\draw (-3.19,3) to[short,*-] (Swc.out 2);
+		% Pull-down
+		\draw (0.8,-3) to[short] (Swa.out 2);
+		\draw (-1.18,-3) to[short,*-] (Swb.out 1);
+		\draw (-3.19,-3) to[short,*-] (Swc.out 1);
+		% Out
+		\draw (Swa.in) to[short,-o] (3,2) to[open,o-o,v=$v_{a0}$] (3,1);
+		\draw (3,0.95) node[rground] {};
+		\draw (Swb.in) to[short,-o] (3,0) to[open,o-o,v=$v_{b0}$] (3,-1);
+		\draw (3,-1.05) node[rground] {};
+		\draw (Swc.in) to[short,-o] (3,-2) to[open,o-o,v=$v_{c0}$] (3,-3);
+		\draw (3,-3.05) node[rground] {};
+		% Load
+		\draw (3,2) to[european inductor, v=$v_a$] (7,2);
+		\draw (3,0) to[european inductor, v=$v_b$] (7,0);
+		\draw (3,-2) to[european inductor, v=$v_c$] (7,-2);
+		\draw (7,2) to[open,v=$v_{ab}$] (7,0);
+		\draw (7,0) to[open,v=$v_{bc}$] (7,-2);
+		\draw (7,2) -- (8,2) to[short,-*] (8,0) -- (8,-2) -- (7,-2);
+		\draw (7,0) -- (8,0);
+		% Labels
+		\draw (8,0) node[label={[font=\footnotesize]east:M}] {};
+	\end{circuitikz}
+	\caption{Circuit diagram of a 2-level voltage source inverter with star-connected inductive load}
+	\label{fig:inverter-circuit-with-load}
+\end{figure}
 
 Unlike in the simulation, due to measurement noise, it is harder to delimit the steady-state error band with the raw experimental results for the motor speed. However, by using a low-pass filter with a crossover frequency of 500~Hz, the resulting SVPWM plot in Fig.~\ref{fig:speed-bench} seems slightly denser around the reference value, suggesting less ripple.
 \begin{figure}[ht]
 \begin{minipage}{0.45\textwidth}
 	\centering
-	% Osci PWM SVPWM
    	\includegraphics[width=\textwidth]{Chapter_4/Graphics/Images/speed_plot_svpwm_bench.png}
 \end{minipage}
 \hspace{0.05\textwidth}
 \begin{minipage}{0.45\textwidth}
 	\centering
-	% Osci PWM STPWM
    	\includegraphics[width=\textwidth]{Chapter_4/Graphics/Images/speed_plot_stpwm_bench.png}
 \end{minipage}
 \caption{Speed analysis on the test bench}
@@ -263,13 +309,11 @@ The d- and q-axis current signals, on the other hand, remained unchanged due to 
 \begin{figure}[ht]
 \begin{minipage}{0.45\textwidth}
 	\centering
-	% Osci PWM SVPWM
    	\includegraphics[width=\textwidth]{Chapter_4/Graphics/Images/current_dq_plot_svpwm_bench.png}
 \end{minipage}
 \hspace{0.05\textwidth}
 \begin{minipage}{0.45\textwidth}
 	\centering
-	% Osci PWM STPWM
    	\includegraphics[width=\textwidth]{Chapter_4/Graphics/Images/current_dq_plot_stpwm_bench.png}
 \end{minipage}
 \caption{q-Current analysis on the test bench}
@@ -282,21 +326,48 @@ Fig.~\ref{fig:duty-cycle-bench} shows the normalised duty-cycle signals for both
 \begin{figure}[ht]
 \begin{minipage}{0.45\textwidth}
 	\centering
-	% Osci PWM SVPWM
    	\includegraphics[width=\textwidth]{Chapter_4/Graphics/Images/duty_cycle_plot_svpwm_bench.png}
 \end{minipage}
 \hspace{0.05\textwidth}
 \begin{minipage}{0.45\textwidth}
 	\centering
-	% Osci PWM STPWM
    	\includegraphics[width=\textwidth]{Chapter_4/Graphics/Images/duty_cycle_plot_stpwm_bench.png}
 \end{minipage}
 \caption{Duty-cycle analysis on the test bench}
 \label{fig:duty-cycle-bench}
 \end{figure}
 
+The voltage and current spectra for both modulation schemes are depicted in Fig.~\ref{fig:voltage-spectrum-bench} and Fig.~\ref{fig:current-spectrum-bench}, respectively. In order to improve the quality of the FFT, the signals were sampled over a longer period of time, albeit at the cost of sampling resolution. The modulation signal was sampled with an oscilloscope at 10~MS/s and the current signal was sampled by embedded sensors in the inverter with a frequency of 10~kHz. Moreover, a flat top window was implemented to optimise the amplitude accuracy of the FFT \cite{noauthor_understanding_2024}.
+\begin{figure}[ht]
+\begin{minipage}{0.45\textwidth}
+	\centering
+   	\includegraphics[width=\textwidth]{Chapter_4/Graphics/Images/voltage_spectrum_svpwm_bench.png}
+\end{minipage}
+\hspace{0.05\textwidth}
+\begin{minipage}{0.45\textwidth}
+	\centering
+   	\includegraphics[width=\textwidth]{Chapter_4/Graphics/Images/voltage_spectrum_stpwm_bench.png}
+\end{minipage}
+\caption{Voltage spectrum analysis on the test bench}
+\label{fig:voltage-spectrum-bench}
+\end{figure}
 
+Here, the outcome is similar to simulation. For the same speed reference, the voltage amplitude at the fundamental frequency of 33~Hz is practically equal: 140~V for SVPWM and 142~V for STPWM. Once again, SVPWM has a clearly visible third harmonic component that is not present in the STPWM spectrum.
 
+As for the current, both modulation strategies share an almost identical amplitude value at the fundamental frequency of 33~Hz: 1.94~A for SVPWM and 1.97~A for STPWM. The difference, as explained above, could be related to changes in the effect of friction given temperature alterations during the measurements. Like before, the absence of a third harmonic component in SVPWM and STPWM alike is also noted.
+\begin{figure}[ht]
+\begin{minipage}{0.45\textwidth}
+	\centering
+   	\includegraphics[width=\textwidth]{Chapter_4/Graphics/Images/current_spectrum_svpwm_bench.png}
+\end{minipage}
+\hspace{0.05\textwidth}
+\begin{minipage}{0.45\textwidth}
+	\centering
+   	\includegraphics[width=\textwidth]{Chapter_4/Graphics/Images/current_spectrum_stpwm_bench.png}
+\end{minipage}
+\caption{Current spectrum analysis on the test bench}
+\label{fig:current-spectrum-bench}
+\end{figure}
 
 
 \cleardoublepage

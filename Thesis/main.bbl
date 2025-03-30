@@ -119,4 +119,11 @@ E.~Liegmann, T.~Schindler, P.~Karamanakos, A.~Dietz, and R.~Kennel,
   \url{https://ieeexplore.ieee.org/abstract/document/9590016}
 \BIBentrySTDinterwordspacing
 
+\bibitem{noauthor_understanding_2024}
+\BIBentryALTinterwordspacing
+``\BIBforeignlanguage{en}{Understanding {FFTs} and {Windowing}},'' National
+  Instruments Corp., Tech. Rep., Oct. 2024. [Online]. Available:
+  \url{https://www.ni.com/en/shop/data-acquisition/measurement-fundamentals/analog-fundamentals/understanding-ffts-and-windowing.html}
+\BIBentrySTDinterwordspacing
+
 \end{thebibliography}
