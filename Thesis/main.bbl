@@ -21,6 +21,15 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
+\bibitem{saber_plug-vehicles_2011}
+\BIBentryALTinterwordspacing
+A.~Y. Saber and G.~K. Venayagamoorthy, ``Plug-in {Vehicles} and {Renewable}
+  {Energy} {Sources} for {Cost} and {Emission} {Reductions},'' \emph{IEEE
+  Transactions on Industrial Electronics}, vol.~58, no.~4, pp. 1229--1238, Apr.
+  2011, conference Name: IEEE Transactions on Industrial Electronics. [Online].
+  Available: \url{https://ieeexplore.ieee.org/abstract/document/5446386}
+\BIBentrySTDinterwordspacing
+
 \bibitem{estima_efficiency_2012}
 \BIBentryALTinterwordspacing
 J.~O. Estima and A.~J. Marques~Cardoso, ``Efficiency {Analysis} of {Drive}
@@ -38,6 +47,14 @@ D.~Mohanraj, J.~Gopalakrishnan, B.~Chokkalingam, and L.~Mihet-Popa, ``Critical
   {Torque} {Ripple}—{Review},'' \emph{IEEE Access}, vol.~10, pp.
   73\,635--73\,674, 2022, conference Name: IEEE Access. [Online]. Available:
   \url{https://ieeexplore.ieee.org/abstract/document/9810943}
+\BIBentrySTDinterwordspacing
+
+\bibitem{holmes_pulse_2003}
+\BIBentryALTinterwordspacing
+D.~G. Holmes and T.~A. Lipo, \emph{\BIBforeignlanguage{en}{Pulse {Width}
+  {Modulation} for {Power} {Converters}}}.\hskip 1em plus 0.5em minus
+  0.4em\relax IEEE, 2003. [Online]. Available:
+  \url{http://ieeexplore.ieee.org/xpl/bkabstractplus.jsp?bkn=5264450}
 \BIBentrySTDinterwordspacing
 
 \bibitem{krause_paul_c_analysis_2013}
@@ -70,14 +87,6 @@ D.~Schröder and J.~Böcker, \emph{\BIBforeignlanguage{de}{Elektrische
   {Antriebe} – {Regelung} von {Antriebssystemen}}}.\hskip 1em plus 0.5em
   minus 0.4em\relax Berlin, Heidelberg: Springer, 2021. [Online]. Available:
   \url{http://link.springer.com/10.1007/978-3-662-62700-6}
-\BIBentrySTDinterwordspacing
-
-\bibitem{holmes_pulse_2003}
-\BIBentryALTinterwordspacing
-D.~G. Holmes and T.~A. Lipo, \emph{\BIBforeignlanguage{en}{Pulse {Width}
-  {Modulation} for {Power} {Converters}}}.\hskip 1em plus 0.5em minus
-  0.4em\relax IEEE, 2003. [Online]. Available:
-  \url{http://ieeexplore.ieee.org/xpl/bkabstractplus.jsp?bkn=5264450}
 \BIBentrySTDinterwordspacing
 
 \bibitem{holtz_pulsewidth_1994}

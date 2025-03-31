@@ -21,45 +21,45 @@ Database file #1: ./Bibliography/References.bib
 Warning--empty author in noauthor_understanding_2024
 
 Done.
-You've used 13 entries,
+You've used 14 entries,
             4087 wiz_defined-function locations,
-            909 strings with 10650 characters,
-and the built_in function-call counts, 8393 in all, are:
-= -- 673
-> -- 162
-< -- 54
-+ -- 94
-- -- 33
-* -- 460
-:= -- 1330
-add.period$ -- 26
-call.type$ -- 13
-change.case$ -- 15
-chr.to.int$ -- 126
-cite$ -- 14
-duplicate$ -- 604
-empty$ -- 694
-format.name$ -- 35
-if$ -- 1898
+            918 strings with 10991 characters,
+and the built_in function-call counts, 9475 in all, are:
+= -- 774
+> -- 181
+< -- 67
++ -- 106
+- -- 35
+* -- 517
+:= -- 1496
+add.period$ -- 28
+call.type$ -- 14
+change.case$ -- 17
+chr.to.int$ -- 156
+cite$ -- 15
+duplicate$ -- 674
+empty$ -- 763
+format.name$ -- 38
+if$ -- 2148
 int.to.chr$ -- 0
-int.to.str$ -- 13
-missing$ -- 111
-newline$ -- 86
-num.names$ -- 9
-pop$ -- 279
+int.to.str$ -- 14
+missing$ -- 121
+newline$ -- 91
+num.names$ -- 10
+pop$ -- 292
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 2
-skip$ -- 623
+skip$ -- 708
 stack$ -- 0
-substring$ -- 327
-swap$ -- 472
-text.length$ -- 12
+substring$ -- 400
+swap$ -- 543
+text.length$ -- 15
 text.prefix$ -- 0
 top$ -- 5
-type$ -- 13
+type$ -- 14
 warning$ -- 1
-while$ -- 27
-width$ -- 15
-write$ -- 166
+while$ -- 32
+width$ -- 16
+write$ -- 181
 (There was 1 warning)
