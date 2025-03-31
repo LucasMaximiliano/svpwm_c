@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.9)  31 MAR 2025 10:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.9)  31 MAR 2025 11:31
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1468,12 +1468,12 @@ Package caption Info: End \AtBeginDocument code.
 \openout2 = `Cover/first_pages.aux'.
 
  (./Cover/first_pages.tex
-<Cover/TUM_Logo_color.pdf, id=147, 742.775pt x 391.4625pt>
+<Cover/TUM_Logo_color.pdf, id=155, 742.775pt x 391.4625pt>
 File: Cover/TUM_Logo_color.pdf Graphic file (type pdf)
 <use Cover/TUM_Logo_color.pdf>
 Package pdftex.def Info: Cover/TUM_Logo_color.pdf  used on input line 15.
 (pdftex.def)             Requested size: 113.81102pt x 59.97719pt.
-<Cover/TUM_Wappen.pdf, id=149, 137.51375pt x 136.51pt>
+<Cover/TUM_Wappen.pdf, id=157, 137.51375pt x 136.51pt>
 File: Cover/TUM_Wappen.pdf Graphic file (type pdf)
 <use Cover/TUM_Wappen.pdf>
 Package pdftex.def Info: Cover/TUM_Wappen.pdf  used on input line 34.
@@ -1486,7 +1486,7 @@ al/texlive/2023/texmf-dist/fonts/enc/dvips/base/8r.enc} <./Cover/TUM_Logo_color
 .pdf> <./Cover/TUM_Wappen.pdf>] [2
 
 ]
-<Cover/TUM.pdf, id=171, 54.02504pt x 28.452pt>
+<Cover/TUM.pdf, id=179, 54.02504pt x 28.452pt>
 File: Cover/TUM.pdf Graphic file (type pdf)
 <use Cover/TUM.pdf>
 Package pdftex.def Info: Cover/TUM.pdf  used on input line 42.
@@ -1547,7 +1547,7 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
 (/usr/local/texlive/2023/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-<Chapter_1/Graphics/Images/baSystemBlockDiagram.drawio.png, id=267, 520.94624pt
+<Chapter_1/Graphics/Images/baSystemBlockDiagram.drawio.png, id=277, 520.94624pt
  x 522.95375pt>
 File: Chapter_1/Graphics/Images/baSystemBlockDiagram.drawio.png Graphic file (t
 ype png)
@@ -1577,7 +1577,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 ]
-<Chapter_2/Graphics/Images/clarke_transform_axes.png, id=297, 248.93pt x 256.96
+<Chapter_2/Graphics/Images/clarke_transform_axes.png, id=307, 248.93pt x 256.96
 pt>
 File: Chapter_2/Graphics/Images/clarke_transform_axes.png Graphic file (type pn
 g)
@@ -1595,7 +1595,7 @@ Overfull \hbox (45.88098pt too wide) detected at line 126
 [] \OT1/cmr/m/n/12 = [] [] []
  []
 
-<Chapter_2/Graphics/Images/park_transform_axes.png, id=301, 268.00125pt x 236.8
+<Chapter_2/Graphics/Images/park_transform_axes.png, id=311, 268.00125pt x 236.8
 85pt>
 File: Chapter_2/Graphics/Images/park_transform_axes.png Graphic file (type png)
 
@@ -1663,14 +1663,14 @@ LaTeX Font Info:    Font shape `U/lasy/b/n' in size <6> not available
 LaTeX Font Warning: Font shape `U/stmry/b/n' undefined
 (Font)              using `U/stmry/m/n' instead on input line 24.
 
-<Chapter_3/Graphics/Images/cascaded_control.png, id=347, 3287.28125pt x 1007.76
+<Chapter_3/Graphics/Images/cascaded_control.png, id=357, 3287.28125pt x 1007.76
 5pt>
 File: Chapter_3/Graphics/Images/cascaded_control.png Graphic file (type png)
 <use Chapter_3/Graphics/Images/cascaded_control.png>
 Package pdftex.def Info: Chapter_3/Graphics/Images/cascaded_control.png  used o
 n input line 28.
 (pdftex.def)             Requested size: 455.24408pt x 139.54842pt.
-<Chapter_3/Graphics/Images/baCurrentControl.drawio.png, id=350, 595.22375pt x 2
+<Chapter_3/Graphics/Images/baCurrentControl.drawio.png, id=360, 595.22375pt x 2
 97.11pt>
 File: Chapter_3/Graphics/Images/baCurrentControl.drawio.png Graphic file (type 
 png)
@@ -1682,7 +1682,7 @@ Package pdftex.def Info: Chapter_3/Graphics/Images/baCurrentControl.drawio.png
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [10 <./Chapter_3/Graphics/Images/cascaded_control.png>]
-<Chapter_3/Graphics/Images/baCurrentController1.drawio.png, id=364, 440.64626pt
+<Chapter_3/Graphics/Images/baCurrentController1.drawio.png, id=374, 440.64626pt
  x 298.11375pt>
 File: Chapter_3/Graphics/Images/baCurrentController1.drawio.png Graphic file (t
 ype png)
@@ -1700,20 +1700,20 @@ Overfull \hbox (2.07178pt too wide) detected at line 128
  []
 
 [12 <./Chapter_3/Graphics/Images/baCurrentController1.drawio.png>]
-<Chapter_3/Graphics/Images/d-pi-simulink.png, id=397, 946.53625pt x 525.965pt>
+<Chapter_3/Graphics/Images/d-pi-simulink.png, id=407, 946.53625pt x 525.965pt>
 File: Chapter_3/Graphics/Images/d-pi-simulink.png Graphic file (type png)
 <use Chapter_3/Graphics/Images/d-pi-simulink.png>
 Package pdftex.def Info: Chapter_3/Graphics/Images/d-pi-simulink.png  used on i
 nput line 144.
 (pdftex.def)             Requested size: 409.71689pt x 227.66934pt.
-<Chapter_3/Graphics/Images/q-pi-simulink.png, id=398, 872.25874pt x 567.11874pt
+<Chapter_3/Graphics/Images/q-pi-simulink.png, id=408, 872.25874pt x 567.11874pt
 >
 File: Chapter_3/Graphics/Images/q-pi-simulink.png Graphic file (type png)
 <use Chapter_3/Graphics/Images/q-pi-simulink.png>
 Package pdftex.def Info: Chapter_3/Graphics/Images/q-pi-simulink.png  used on i
 nput line 150.
 (pdftex.def)             Requested size: 409.71689pt x 266.38142pt.
-<Chapter_3/Graphics/Images/current-sat.png, id=399, 1086.0575pt x 374.39874pt>
+<Chapter_3/Graphics/Images/current-sat.png, id=409, 1086.0575pt x 374.39874pt>
 File: Chapter_3/Graphics/Images/current-sat.png Graphic file (type png)
 <use Chapter_3/Graphics/Images/current-sat.png>
 Package pdftex.def Info: Chapter_3/Graphics/Images/current-sat.png  used on inp
@@ -1727,7 +1727,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [13 <./Chapter_3/Graphics/Images/d-pi-simulink.png>]
-<Chapter_3/Graphics/Images/baSpeedControl.drawio.png, id=413, 770.88pt x 290.08
+<Chapter_3/Graphics/Images/baSpeedControl.drawio.png, id=423, 770.88pt x 290.08
 376pt>
 File: Chapter_3/Graphics/Images/baSpeedControl.drawio.png Graphic file (type pn
 g)
@@ -1739,7 +1739,7 @@ sed on input line 167.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<Chapter_3/Graphics/Images/pt1_current_loop_approx.png, id=414, 470.2368pt x 38
+<Chapter_3/Graphics/Images/pt1_current_loop_approx.png, id=424, 470.2368pt x 38
 5.9218pt>
 File: Chapter_3/Graphics/Images/pt1_current_loop_approx.png Graphic file (type 
 png)
@@ -1756,7 +1756,7 @@ Underfull \vbox (badness 4660) has occurred while \output is active []
  [14 <./Chapter_3/Graphics/Images/q-pi-simulink.png> <./Chapter_3/Graphics/Imag
 es/current-sat.png>] [15 <./Chapter_3/Graphics/Images/baSpeedControl.drawio.png
 > <./Chapter_3/Graphics/Images/pt1_current_loop_approx.png (PNG copy)>]
-<Chapter_3/Graphics/Images/simSpeedController.pdf, id=434, 794.01288pt x 303.29
+<Chapter_3/Graphics/Images/simSpeedController.pdf, id=444, 794.01288pt x 303.29
 922pt>
 File: Chapter_3/Graphics/Images/simSpeedController.pdf Graphic file (type pdf)
 <use Chapter_3/Graphics/Images/simSpeedController.pdf>
@@ -1794,7 +1794,7 @@ Chapter 4.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<Chapter_4/Graphics/Images/speed_plots_nominal.png, id=561, 477.7047pt x 385.92
+<Chapter_4/Graphics/Images/speed_plots_nominal.png, id=571, 477.7047pt x 385.92
 18pt>
 File: Chapter_4/Graphics/Images/speed_plots_nominal.png Graphic file (type png)
 
@@ -1802,7 +1802,7 @@ File: Chapter_4/Graphics/Images/speed_plots_nominal.png Graphic file (type png)
 Package pdftex.def Info: Chapter_4/Graphics/Images/speed_plots_nominal.png  use
 d on input line 72.
 (pdftex.def)             Requested size: 295.90587pt x 239.05704pt.
-<Chapter_4/Graphics/Images/dq_current_plots_nominal.png, id=565, 472.164pt x 38
+<Chapter_4/Graphics/Images/dq_current_plots_nominal.png, id=575, 472.164pt x 38
 5.9218pt>
 File: Chapter_4/Graphics/Images/dq_current_plots_nominal.png Graphic file (type
  png)
@@ -1818,7 +1818,7 @@ Package pdftex.def Info: Chapter_4/Graphics/Images/dq_current_plots_nominal.png
 
 
 ]
-<Chapter_4/Graphics/Images/duty_cycle_svpwm_nominal.png, id=574, 483.9681pt x 3
+<Chapter_4/Graphics/Images/duty_cycle_svpwm_nominal.png, id=584, 483.9681pt x 3
 85.9218pt>
 File: Chapter_4/Graphics/Images/duty_cycle_svpwm_nominal.png Graphic file (type
  png)
@@ -1826,7 +1826,7 @@ File: Chapter_4/Graphics/Images/duty_cycle_svpwm_nominal.png Graphic file (type
 Package pdftex.def Info: Chapter_4/Graphics/Images/duty_cycle_svpwm_nominal.png
   used on input line 95.
 (pdftex.def)             Requested size: 204.85844pt x 163.358pt.
-<Chapter_4/Graphics/Images/duty_cycle_stpwm_nominal.png, id=575, 483.9681pt x 3
+<Chapter_4/Graphics/Images/duty_cycle_stpwm_nominal.png, id=585, 483.9681pt x 3
 85.9218pt>
 File: Chapter_4/Graphics/Images/duty_cycle_stpwm_nominal.png Graphic file (type
  png)
@@ -1834,7 +1834,7 @@ File: Chapter_4/Graphics/Images/duty_cycle_stpwm_nominal.png Graphic file (type
 Package pdftex.def Info: Chapter_4/Graphics/Images/duty_cycle_stpwm_nominal.png
   used on input line 100.
 (pdftex.def)             Requested size: 204.85844pt x 163.358pt.
-<Chapter_4/Graphics/Images/speed_plots_overdrive.png, id=577, 477.7047pt x 385.
+<Chapter_4/Graphics/Images/speed_plots_overdrive.png, id=587, 477.7047pt x 385.
 9218pt>
 File: Chapter_4/Graphics/Images/speed_plots_overdrive.png Graphic file (type pn
 g)
@@ -1843,7 +1843,7 @@ Package pdftex.def Info: Chapter_4/Graphics/Images/speed_plots_overdrive.png  u
 sed on input line 110.
 (pdftex.def)             Requested size: 295.90587pt x 239.05704pt.
  [24]
-<Chapter_4/Graphics/Images/dq_current_plots_overdrive.png, id=587, 472.164pt x 
+<Chapter_4/Graphics/Images/dq_current_plots_overdrive.png, id=598, 472.164pt x 
 385.9218pt>
 File: Chapter_4/Graphics/Images/dq_current_plots_overdrive.png Graphic file (ty
 pe png)
@@ -1851,7 +1851,7 @@ pe png)
 Package pdftex.def Info: Chapter_4/Graphics/Images/dq_current_plots_overdrive.p
 ng  used on input line 118.
 (pdftex.def)             Requested size: 295.90587pt x 241.86006pt.
-<Chapter_4/Graphics/Images/duty_cycle_svpwm_overdrive.png, id=589, 483.9681pt x
+<Chapter_4/Graphics/Images/duty_cycle_svpwm_overdrive.png, id=600, 483.9681pt x
  385.9218pt>
 File: Chapter_4/Graphics/Images/duty_cycle_svpwm_overdrive.png Graphic file (ty
 pe png)
@@ -1859,7 +1859,7 @@ pe png)
 Package pdftex.def Info: Chapter_4/Graphics/Images/duty_cycle_svpwm_overdrive.p
 ng  used on input line 128.
 (pdftex.def)             Requested size: 204.85844pt x 163.358pt.
-<Chapter_4/Graphics/Images/duty_cycle_stpwm_overdrive.png, id=590, 483.9681pt x
+<Chapter_4/Graphics/Images/duty_cycle_stpwm_overdrive.png, id=601, 483.9681pt x
  385.9218pt>
 File: Chapter_4/Graphics/Images/duty_cycle_stpwm_overdrive.png Graphic file (ty
 pe png)
@@ -1872,7 +1872,7 @@ r_4/Graphics/Images/dq_current_plots_nominal.png (PNG copy)>] [26 <./Chapter_4/
 Graphics/Images/duty_cycle_svpwm_nominal.png (PNG copy)> <./Chapter_4/Graphics/
 Images/duty_cycle_stpwm_nominal.png (PNG copy)> <./Chapter_4/Graphics/Images/sp
 eed_plots_overdrive.png (PNG copy)>]
-<Chapter_4/Graphics/Images/voltage_spectrum_nominal.png, id=604, 481.8pt x 385.
+<Chapter_4/Graphics/Images/voltage_spectrum_nominal.png, id=614, 481.8pt x 385.
 6809pt>
 File: Chapter_4/Graphics/Images/voltage_spectrum_nominal.png Graphic file (type
  png)
@@ -1886,7 +1886,7 @@ Package caption Warning: The option `hypcap=true' will be ignored for this
 (caption)                particular \caption on input line 149.
 See the caption package documentation for explanation.
 
-<Chapter_4/Graphics/Images/current_spectrum_nominal.png, id=605, 470.7186pt x 3
+<Chapter_4/Graphics/Images/current_spectrum_nominal.png, id=615, 470.7186pt x 3
 85.6809pt>
 File: Chapter_4/Graphics/Images/current_spectrum_nominal.png Graphic file (type
  png)
@@ -1905,7 +1905,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [27 <./Chapter_4/Graphics/Images/dq_current_plots_overdrive.png (PNG copy)> <.
 /Chapter_4/Graphics/Images/duty_cycle_svpwm_overdrive.png (PNG copy)> <./Chapte
 r_4/Graphics/Images/duty_cycle_stpwm_overdrive.png (PNG copy)>]
-<Chapter_4/Graphics/Images/voltage_spectrum_overdrive.png, id=617, 481.8pt x 38
+<Chapter_4/Graphics/Images/voltage_spectrum_overdrive.png, id=627, 481.8pt x 38
 5.6809pt>
 File: Chapter_4/Graphics/Images/voltage_spectrum_overdrive.png Graphic file (ty
 pe png)
@@ -1919,7 +1919,7 @@ Package caption Warning: The option `hypcap=true' will be ignored for this
 (caption)                particular \caption on input line 171.
 See the caption package documentation for explanation.
 
-<Chapter_4/Graphics/Images/current_spectrum_overdrive.png, id=618, 484.6908pt x
+<Chapter_4/Graphics/Images/current_spectrum_overdrive.png, id=628, 484.6908pt x
  385.6809pt>
 File: Chapter_4/Graphics/Images/current_spectrum_overdrive.png Graphic file (ty
 pe png)
@@ -1932,7 +1932,7 @@ Package caption Warning: The option `hypcap=true' will be ignored for this
 (caption)                particular \caption on input line 179.
 See the caption package documentation for explanation.
 
-<Chapter_4/Graphics/Images/testbench-setup.png, id=622, 823.075pt x 810.02625pt
+<Chapter_4/Graphics/Images/testbench-setup.png, id=632, 823.075pt x 810.02625pt
 >
 File: Chapter_4/Graphics/Images/testbench-setup.png Graphic file (type png)
 <use Chapter_4/Graphics/Images/testbench-setup.png>
@@ -1947,7 +1947,7 @@ hapter_4/Graphics/Images/current_spectrum_nominal.png (PNG copy)> <./Chapter_4/
 Graphics/Images/voltage_spectrum_overdrive.png (PNG copy)> <./Chapter_4/Graphic
 s/Images/current_spectrum_overdrive.png (PNG copy)>] [29 <./Chapter_4/Graphics/
 Images/testbench-setup.png>]
-<Chapter_4/Graphics/Images/pwm_plot_svpwm_bench.png, id=640, 509.9853pt x 385.9
+<Chapter_4/Graphics/Images/pwm_plot_svpwm_bench.png, id=650, 509.9853pt x 385.9
 218pt>
 File: Chapter_4/Graphics/Images/pwm_plot_svpwm_bench.png Graphic file (type png
 )
@@ -1955,7 +1955,7 @@ File: Chapter_4/Graphics/Images/pwm_plot_svpwm_bench.png Graphic file (type png
 Package pdftex.def Info: Chapter_4/Graphics/Images/pwm_plot_svpwm_bench.png  us
 ed on input line 235.
 (pdftex.def)             Requested size: 204.85844pt x 155.02551pt.
-<Chapter_4/Graphics/Images/pwm_plot_stpwm_bench.png, id=641, 509.9853pt x 385.9
+<Chapter_4/Graphics/Images/pwm_plot_stpwm_bench.png, id=651, 509.9853pt x 385.9
 218pt>
 File: Chapter_4/Graphics/Images/pwm_plot_stpwm_bench.png Graphic file (type png
 )
@@ -1975,7 +1975,7 @@ ed on input line 241.
 \absvshift=\dimen372
  [30 <./Chapter_4/Graphics/Images/pwm_plot_svpwm_bench.png (PNG copy)> <./Chapt
 er_4/Graphics/Images/pwm_plot_stpwm_bench.png (PNG copy)>]
-<Chapter_4/Graphics/Images/speed_plot_svpwm_bench.png, id=649, 481.8pt x 385.92
+<Chapter_4/Graphics/Images/speed_plot_svpwm_bench.png, id=659, 481.8pt x 385.92
 18pt>
 File: Chapter_4/Graphics/Images/speed_plot_svpwm_bench.png Graphic file (type p
 ng)
@@ -1983,7 +1983,7 @@ ng)
 Package pdftex.def Info: Chapter_4/Graphics/Images/speed_plot_svpwm_bench.png  
 used on input line 297.
 (pdftex.def)             Requested size: 204.85844pt x 164.0882pt.
-<Chapter_4/Graphics/Images/speed_plot_stpwm_bench.png, id=650, 481.8pt x 385.92
+<Chapter_4/Graphics/Images/speed_plot_stpwm_bench.png, id=660, 481.8pt x 385.92
 18pt>
 File: Chapter_4/Graphics/Images/speed_plot_stpwm_bench.png Graphic file (type p
 ng)
@@ -1991,7 +1991,7 @@ ng)
 Package pdftex.def Info: Chapter_4/Graphics/Images/speed_plot_stpwm_bench.png  
 used on input line 302.
 (pdftex.def)             Requested size: 204.85844pt x 164.0882pt.
-<Chapter_4/Graphics/Images/current_dq_plot_svpwm_bench.png, id=652, 473.3685pt 
+<Chapter_4/Graphics/Images/current_dq_plot_svpwm_bench.png, id=662, 473.3685pt 
 x 385.9218pt>
 File: Chapter_4/Graphics/Images/current_dq_plot_svpwm_bench.png Graphic file (t
 ype png)
@@ -1999,7 +1999,7 @@ ype png)
 Package pdftex.def Info: Chapter_4/Graphics/Images/current_dq_plot_svpwm_bench.
 png  used on input line 312.
 (pdftex.def)             Requested size: 204.85844pt x 167.01488pt.
-<Chapter_4/Graphics/Images/current_dq_plot_stpwm_bench.png, id=653, 473.3685pt 
+<Chapter_4/Graphics/Images/current_dq_plot_stpwm_bench.png, id=663, 473.3685pt 
 x 385.9218pt>
 File: Chapter_4/Graphics/Images/current_dq_plot_stpwm_bench.png Graphic file (t
 ype png)
@@ -2010,7 +2010,7 @@ png  used on input line 317.
 
 [31 <./Chapter_4/Graphics/Images/speed_plot_svpwm_bench.png (PNG copy)> <./Chap
 ter_4/Graphics/Images/speed_plot_stpwm_bench.png (PNG copy)>]
-<Chapter_4/Graphics/Images/duty_cycle_plot_svpwm_bench.png, id=661, 475.7775pt 
+<Chapter_4/Graphics/Images/duty_cycle_plot_svpwm_bench.png, id=671, 475.7775pt 
 x 385.9218pt>
 File: Chapter_4/Graphics/Images/duty_cycle_plot_svpwm_bench.png Graphic file (t
 ype png)
@@ -2018,7 +2018,7 @@ ype png)
 Package pdftex.def Info: Chapter_4/Graphics/Images/duty_cycle_plot_svpwm_bench.
 png  used on input line 329.
 (pdftex.def)             Requested size: 204.85844pt x 166.1669pt.
-<Chapter_4/Graphics/Images/duty_cycle_plot_stpwm_bench.png, id=662, 475.7775pt 
+<Chapter_4/Graphics/Images/duty_cycle_plot_stpwm_bench.png, id=672, 475.7775pt 
 x 385.9218pt>
 File: Chapter_4/Graphics/Images/duty_cycle_plot_stpwm_bench.png Graphic file (t
 ype png)
@@ -2026,7 +2026,7 @@ ype png)
 Package pdftex.def Info: Chapter_4/Graphics/Images/duty_cycle_plot_stpwm_bench.
 png  used on input line 334.
 (pdftex.def)             Requested size: 204.85844pt x 166.1669pt.
-<Chapter_4/Graphics/Images/voltage_spectrum_svpwm_bench.png, id=666, 481.8pt x 
+<Chapter_4/Graphics/Images/voltage_spectrum_svpwm_bench.png, id=676, 481.8pt x 
 385.9218pt>
 File: Chapter_4/Graphics/Images/voltage_spectrum_svpwm_bench.png Graphic file (
 type png)
@@ -2034,7 +2034,7 @@ type png)
 Package pdftex.def Info: Chapter_4/Graphics/Images/voltage_spectrum_svpwm_bench
 .png  used on input line 344.
 (pdftex.def)             Requested size: 204.85844pt x 164.0882pt.
-<Chapter_4/Graphics/Images/voltage_spectrum_stpwm_bench.png, id=667, 481.8pt x 
+<Chapter_4/Graphics/Images/voltage_spectrum_stpwm_bench.png, id=677, 481.8pt x 
 385.9218pt>
 File: Chapter_4/Graphics/Images/voltage_spectrum_stpwm_bench.png Graphic file (
 type png)
@@ -2046,7 +2046,7 @@ Package pdftex.def Info: Chapter_4/Graphics/Images/voltage_spectrum_stpwm_bench
 ./Chapter_4/Graphics/Images/current_dq_plot_stpwm_bench.png (PNG copy)> <./Chap
 ter_4/Graphics/Images/duty_cycle_plot_svpwm_bench.png (PNG copy)> <./Chapter_4/
 Graphics/Images/duty_cycle_plot_stpwm_bench.png (PNG copy)>]
-<Chapter_4/Graphics/Images/current_spectrum_svpwm_bench.png, id=674, 478.9092pt
+<Chapter_4/Graphics/Images/current_spectrum_svpwm_bench.png, id=684, 478.9092pt
  x 385.9218pt>
 File: Chapter_4/Graphics/Images/current_spectrum_svpwm_bench.png Graphic file (
 type png)
@@ -2054,7 +2054,7 @@ type png)
 Package pdftex.def Info: Chapter_4/Graphics/Images/current_spectrum_svpwm_bench
 .png  used on input line 361.
 (pdftex.def)             Requested size: 204.85844pt x 165.0775pt.
-<Chapter_4/Graphics/Images/current_spectrum_stpwm_bench.png, id=675, 478.9092pt
+<Chapter_4/Graphics/Images/current_spectrum_stpwm_bench.png, id=685, 478.9092pt
  x 385.9218pt>
 File: Chapter_4/Graphics/Images/current_spectrum_stpwm_bench.png Graphic file (
 type png)
@@ -2166,13 +2166,13 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: E3706046BDD891438CDB0EA432E6F753;4373.
+(rerunfilecheck)             Checksum: 1C8FB188D06E7B3E7C478220B424FFD9;4553.
  ) 
 Here is how much of TeX's memory you used:
- 62510 strings out of 476025
- 1572121 string characters out of 5790018
- 2695085 words of memory out of 5000000
- 81662 multiletter control sequences out of 15000+600000
+ 62516 strings out of 476025
+ 1572172 string characters out of 5790018
+ 2695090 words of memory out of 5000000
+ 81663 multiletter control sequences out of 15000+600000
  577556 words of font info for 145 fonts, out of 8000000 for 9000
  1144 hyphenation exceptions out of 8191
  104i,19n,120p,1786b,2324s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -2195,10 +2195,10 @@ b></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
 cal/texlive/2023/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texliv
 e/2023/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2023/tex
 mf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (56 pages, 4218124 bytes).
+Output written on main.pdf (56 pages, 4218708 bytes).
 PDF statistics:
- 942 PDF objects out of 1000 (max. 8388607)
- 749 compressed objects within 8 object streams
- 226 named destinations out of 1000 (max. 500000)
- 553 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 956 PDF objects out of 1000 (max. 8388607)
+ 763 compressed objects within 8 object streams
+ 231 named destinations out of 1000 (max. 500000)
+ 569 words of extra memory for PDF output out of 10000 (max. 10000000)
 
