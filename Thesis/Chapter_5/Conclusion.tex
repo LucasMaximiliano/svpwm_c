@@ -4,7 +4,6 @@
 
 \chapter{Conclusion} \label{chapter:conclusion}
 
-\section{Summary}
 The goals of this project were
 \begin{enumerate}
 	\item to implement a SVPWM algorithm in C code,
@@ -13,9 +12,13 @@ The goals of this project were
 \end{enumerate}
 Within this work, all goals have been successfully achieved.
 
-The SVPWM code produced better results in simulation, displaying an improved dynamic behaviour, less harmonic content and a bigger voltage operating range when compared to STPWM. Experiments at the test bench offer further evidence of an improved performance, albeit with less clear conclusions caused e.g., by measurement noise and other non-idealities.
+The SVPWM code produced better results in simulation, displaying an improved dynamic behaviour, less harmonic content and a bigger voltage operating range when compared to STPWM. Experiments at the test bench offer further evidence of an improved performance, albeit with less clear conclusions in some cases caused e.g., by measurement noise and other non-idealities.
 
-\section{Outlook}
+Having a functioning prototype with the completion of this work unlocks several possibilities to expand upon. One of which is improving the numerical performance of the C code. Using pre-implemented, general purpose numeric computing libraries has the benefit of accelerating development. However, it may cost on the performance side. Improving this aspect of the code could prove advantageous, specially in real-time sensitive systems such as motor drives.
+
+Another option is to work on the physical test bench setup. Upgrading the measurement process e.g., by adding filters to the current measurements would allow for a more in-depth analysis of the implemented SVPWM algorithm. A thorough statistical approach to validation would also help improve the robustness of the experimental results.
+
+Finally, using SVPWM is helpful when implementing certain types of encoder-less control strategies. It is possible to deduce the motor angle by analysing the current ripple $di/dt$. Current measurements are able to determine $di$, whereas $dt$ can be calculated from the space vector on-times. A STPWM approach is not as straight forward, since the duty-cycle information alone does not relate directly to switching events in the inverter.
 
 %
 %ToDo:

@@ -21,8 +21,6 @@
 \contentsline {subsection}{\numberline {4.2.1}Test bench overview}{29}{subsection.4.2.1}%
 \contentsline {subsection}{\numberline {4.2.2}Result analysis}{30}{subsection.4.2.2}%
 \contentsline {chapter}{\numberline {5}Conclusion}{35}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Summary}{35}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Outlook}{35}{section.5.2}%
 \contentsline {chapter}{\numberline {A}List of symbols and abbreviations}{37}{appendix.A}%
 \contentsline {section}{\numberline {A.1}List of symbols}{37}{section.A.1}%
 \contentsline {paragraph}{General remarks:}{37}{paragraph*.39}%
