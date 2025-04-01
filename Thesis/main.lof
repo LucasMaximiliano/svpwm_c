@@ -2,8 +2,8 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {1.1}{\ignorespaces Typical system block diagram of an electrical drive\relax }}{2}{figure.caption.4}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Space-vector diagram representation of the Clarke transformation {\cite {noauthor_clarke_nodate}}\relax }}{4}{figure.caption.6}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces Space-vector diagram representation of the Park transformation {\cite {noauthor_park_nodate}}\relax }}{5}{figure.caption.7}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Space vector diagram representation of the Clarke transformation {\cite {noauthor_clarke_nodate}}\relax }}{4}{figure.caption.6}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Space vector diagram representation of the Park transformation {\cite {noauthor_park_nodate}}\relax }}{5}{figure.caption.7}%
 \contentsline {figure}{\numberline {2.3}{\ignorespaces Circuit diagram of a 2-level voltage source inverter\relax }}{5}{figure.caption.8}%
 \contentsline {figure}{\numberline {2.4}{\ignorespaces Simplified circuit diagram of a 2-level voltage source inverter\relax }}{6}{figure.caption.9}%
 \contentsline {figure}{\numberline {2.5}{\ignorespaces Sine-triangle pulse-width modulation\relax }}{7}{figure.caption.10}%
@@ -17,9 +17,9 @@
 \contentsline {figure}{\numberline {3.7}{\ignorespaces Speed control loop block diagram\relax }}{15}{figure.caption.17}%
 \contentsline {figure}{\numberline {3.8}{\ignorespaces Current loop step response\relax }}{15}{figure.caption.18}%
 \contentsline {figure}{\numberline {3.9}{\ignorespaces Speed controller in the Simulink model\relax }}{16}{figure.caption.19}%
-\contentsline {figure}{\numberline {3.10}{\ignorespaces Space-vector hexagon\relax }}{17}{figure.3.10}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Space vector hexagon\relax }}{17}{figure.3.10}%
 \contentsline {figure}{\numberline {3.11}{\ignorespaces Symmetrical PWM pattern for the first SVPWM sector (between $\bm {V_1}$ and $\bm {V_3}$)\relax }}{18}{figure.caption.20}%
-\contentsline {figure}{\numberline {3.12}{\ignorespaces Space-vector pulse-width modulation\relax }}{21}{figure.caption.22}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Space vector pulse-width modulation\relax }}{21}{figure.caption.22}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {4.1}{\ignorespaces Mechanical speed analysis (1st operating point)\relax }}{25}{figure.caption.24}%
 \contentsline {figure}{\numberline {4.2}{\ignorespaces dq-Current analysis (1st operating point)\relax }}{25}{figure.caption.25}%

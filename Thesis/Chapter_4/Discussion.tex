@@ -9,7 +9,7 @@ The goal of this chapter is to examine the results of the present work. To do th
 
 \section{Simulation results}
 
-The system is examined in two distinct operating points $(\omega_r , M_M)$. Additionally, the concrete simulation parameters used are listed in Tab.~\ref{tab:sim-params}. The first operating point is when the machine works under nominal conditions i.e., $(\omega_N , M_N)$. After 0.1~s the speed reference steps up to $\omega_N$. After the speed signal has settled, the machine load steps up to $M_N$ at 0.3~s (see Fig.~\ref{fig:speed-op1}).
+The system is examined in two distinct operating points $(\omega_r , M_M)$. Additionally, the concrete simulation parameters used are listed in Table~\ref{tab:sim-params}. The first operating point is when the machine works under nominal conditions i.e., $(\omega_N , M_N)$. After 0.1~s the speed reference steps up to $\omega_N$. After the speed signal has settled, the machine load steps up to $M_N$ at 0.3~s (see Fig.~\ref{fig:speed-op1}).
 
 The second operating point chosen was $(120\% \cdot \omega_N , 0\text{ Nm})$. Similarly to the first operating point, the speed reference steps up to $120\% \cdot \omega_N$ after 0.1~s of simulation time. Now there is no machine load step.
 
@@ -65,7 +65,7 @@ The second operating point chosen was $(120\% \cdot \omega_N , 0\text{ Nm})$. Si
 
 
 \subsection{Time domain analysis}
-Both modulation strategies are able to reach the first operating point with almost no steady-state error, as seen in Fig.~\ref{fig:speed-op1}. However, SVPWM shows a better dynamic performance: Due to a smaller decrease in the actual speed, when the load changes, down to 302.8~rad/s compared to 292.8~rad/s from STPWM, it is able to recover back to the nominal speed faster. A slightly quicker rise time of 19~ms, as opposed to 21~ms from STPWM, is also noted.
+Both modulation strategies are able to reach the first operating point with almost no steady-state error, as seen in Fig.~\ref{fig:speed-op1}. However, SVPWM shows a better dynamic performance: Due to a smaller decrease in the actual speed, when the load changes, down to 302.8~rad/s compared to 292.8~rad/s from STPWM, it is able to recover back to the nominal speed faster. The rise time and the amount of overshoot are virtually the same in the two cases.
 % Speed OP1 (time)
 \begin{figure}[ht]
 	\centering
@@ -87,7 +87,7 @@ Less $i_{sq}$ ripple is beneficial as it leads to less torque ripple (see \ref{e
 
 The non-normalised duty-cycle signals for SVPWM and STPWM, under nominal conditions, can be found in Fig.~\ref{fig:duty-cycle-op1}. The characteristic shapes i.e., a pure sinusoidal signal for STPWM and a modified sine-wave with third harmonic injection for SVPWM, correspond to the expected results. Even though both signals have not yet reached the maximum duty-cycle for this operating point, the voltage reserve for SVPWM is much bigger than for STPWM.
 
-For the same output voltage fundamental, SVPWM requires a maximum duty-cycle amplitude of 263~V, whereas STPWM requires 304~V, around 15\% more. Given the maximum available voltage of $V_{dc}/\sqrt{3}\approx 310.3$~V, the voltage reserve for SVPWM amounts to 47.3~V and for STPWM to 6.3~V.
+For the same output voltage fundamental, SVPWM requires a maximum duty-cycle amplitude of 263~V, whereas STPWM requires 304~V, around 14\% more. Given the maximum available voltage of $V_{dc}/\sqrt{3}\approx 310.3$~V, the voltage reserve for SVPWM amounts to 47.3~V and for STPWM to 6.3~V.
 % Duty-cycle OP1 (time)
 \begin{figure}[ht]
 \begin{minipage}{0.45\textwidth}
@@ -191,7 +191,7 @@ Finally, the FFT magnitude plots in Fig.~\ref{fig:voltage-spectrum-op2} and Fig.
 \section{Test bench results}
 
 \subsection{Test bench overview}
-The complete test bench can be seen in Fig.~\ref{fig:testbench-setup} \cite{stefan_klass_high-frequency_2023}. It consists of a real-time controller, one reluctance synchronous machine (DUT in orange), one induction machine as load (blue), two two-level voltage source inverters and measurement devices. Furthermore, the machine parameters are listed in Tab.~\ref{tab:testbench-motor-params}.
+The complete test bench can be seen in Fig.~\ref{fig:testbench-setup} \cite{stefan_klass_high-frequency_2023}. It consists of a real-time controller, one reluctance synchronous machine (DUT in orange), one induction machine as load (blue), two two-level voltage source inverters and measurement devices. Furthermore, the machine parameters are listed in Table~\ref{tab:testbench-motor-params}.
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=.8\linewidth]{Chapter_4/Graphics/Images/testbench-setup.png}
@@ -322,7 +322,7 @@ The d- and q-axis current signals, on the other hand, remained unchanged due to 
 
 Additionally, notice how both the reference and the measured value for the q-axis current have a faint offset between modulation strategies. The mean value of the SVPWM reference is 1.36~A and the mean value of the STPWM reference is 1.39~A. It is hypothesised that, by making the SVPWM measurements after the STPWM measurements, the increase in temperature caused by longer operation of the machine improved the lubrication effect on the bearings, thus reducing the friction torque on the rotor.
 
-Fig.~\ref{fig:duty-cycle-bench} shows the normalised duty-cycle signals for both modulation strategies. Apart from measurement noise, the same overall shape from the simulated signals can be identified. Furthermore, comparing the SVPWM amplitude of 63\% with the STPWM amplitude of 76\% gives a ratio of 83\%, which is close to the expected result of 85\%. It means that SVPWM also has a bigger voltage reserve in the above test scenario.
+Fig.~\ref{fig:duty-cycle-bench} shows the normalised duty-cycle signals for both modulation strategies. Apart from measurement noise, the same overall shape from the simulated signals can be identified. Furthermore, comparing the SVPWM amplitude of 69\% with the STPWM amplitude of 77\% gives a ratio of 89.6\%, which is close to the expected result of 86.5\%. It means that SVPWM also has a bigger voltage reserve in the above test scenario.
 \begin{figure}[ht]
 \begin{minipage}{0.45\textwidth}
 	\centering

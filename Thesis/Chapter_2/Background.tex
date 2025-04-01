@@ -44,7 +44,7 @@ The PMSM behaviour can be described by the following set of differential equatio
     \caption{List of variables in the motor model}
 \end{table}
 
-In order to arrive at the rotor reference frame used above, starting from the abc reference frame typically used in 3 phase systems, it is necessary to perform the Clarke and Park coordinate transformations. Both transformations are alternative ways of representing a 3 phase system using space-vectors. The core difference between them is that the Clarke transformation uses a reference frame attached to the stator of the motor, while the Park transformation uses a reference frame attached to the rotor of the motor, thus rotating.
+In order to arrive at the rotor reference frame used above, starting from the abc reference frame typically used in 3 phase systems, it is necessary to perform the Clarke and Park coordinate transformations. Both transformations are alternative ways of representing a 3 phase system using space vectors. The core difference between them is that the Clarke transformation uses a reference frame attached to the stator of the motor, while the Park transformation uses a reference frame attached to the rotor of the motor, thus rotating.
 
 \subsection{Clarke transformation}
 \label{sec:clarke}
@@ -94,13 +94,13 @@ The Clarke coordinate transformation can be computed by the following matrix-vec
     \centering
     \begin{figure}[H]
     	\includegraphics[width=0.7\textwidth]{Chapter_2/Graphics/Images/clarke_transform_axes.png}
-    	\caption{Space-vector diagram \\ representation of the Clarke \\ transformation \protect{\cite{noauthor_clarke_nodate}}}
+    	\caption{Space vector diagram \\ representation of the Clarke \\ transformation \protect{\cite{noauthor_clarke_nodate}}}
     \end{figure}
 \end{minipage}
 
 \vspace{0.5cm}
 
-Note that, in order to represent the position of a space-vector in the cross-section view of the motor (2D plane), only 2 parameters are necessary. The Clarke transformation uses the information about how each stator coil is 120$^{\circ}$ apart to reduce the amount of parameters used to describe the position of the space-vector from 3 in the abc-frame to just 2 in the $\alpha \beta$-frame.
+Note that, in order to represent the position of a space vector in the cross-section view of the motor (2D plane), only 2 parameters are necessary. The Clarke transformation uses the information about how each stator coil is 120$^{\circ}$ apart to reduce the amount of parameters used to describe the position of the space vector from 3 in the abc-frame to just 2 in the $\alpha \beta$-frame.
 
 \subsection{Park transformation}
 The Park coordinate transformation can be computed by the following matrix-vector product for an a- to q-axis alignment, as well as its corresponding inverse transformation \cite{krause_paul_c_analysis_2013}.
@@ -148,7 +148,7 @@ The Park coordinate transformation can be computed by the following matrix-vecto
     \centering
     \begin{figure}[H]
     	\includegraphics[width=0.7\textwidth]{Chapter_2/Graphics/Images/park_transform_axes.png}
-	\caption{Space-vector diagram \\ representation of the Park \\ transformation \protect{\cite{noauthor_park_nodate}}}
+	\caption{Space vector diagram \\ representation of the Park \\ transformation \protect{\cite{noauthor_park_nodate}}}
     \end{figure}
 \end{minipage}
 
@@ -162,7 +162,7 @@ Here, like in the Clarke transformation above, only 2 coordinates d and q result
 
 \section{Power electronics model}
 \label{sec:power-electronics}
-In this work, a 2 level voltage-source inverter topology is used. Assuming a constant DC-link voltage, that is to say, abstracting away the rectifier stage, the inverter circuit diagram looks like the figure below.
+In this work, a 2-level voltage source inverter topology is used. Assuming a constant DC-link voltage, that is to say, abstracting away the rectifier stage, the inverter circuit diagram looks like the figure below.
 
 \begin{figure}[h]
 	\centering
