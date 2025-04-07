@@ -4,11 +4,11 @@
 
 %%% SVPWM
 time_ctrl_svpwm_scaled = time_ctrl_svpwm*1e3;
-% Correct 15% diff. in DT normalization -----
-DT_a_svpwm = DT_a_svpwm/1.15;
-DT_b_svpwm = DT_b_svpwm/1.15;
-DT_c_svpwm = DT_c_svpwm/1.15;
-% -------------------------------------------
+% Correct ~15% diff. in DT normalization -------
+DT_a_svpwm = DT_a_svpwm/1.135 + 0.5*0.135/1.135;
+DT_b_svpwm = DT_b_svpwm/1.135 + 0.5*0.135/1.135;
+DT_c_svpwm = DT_c_svpwm/1.135 + 0.5*0.135/1.135;
+% ----------------------------------------------
 duty_cycle_plot_svpwm = figure('Name', 'Duty-cycle computation with SVPWM', ...
     'NumberTitle', 'off');
 plot(time_ctrl_svpwm_scaled, DT_a_svpwm);

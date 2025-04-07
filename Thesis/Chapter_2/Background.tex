@@ -6,14 +6,14 @@
 
 
 
-This chapter gives a brief overview of the theoretical background which is needed to understand this work. It begins with the dynamic modelling of the motor. There, a short review of the Clarke and Park coordinate transformations is presented. This chapter also provides information on the modelling of the power electronics used for simulation i.e., the basic functionality of 2 level voltage source inverters and the role of modulation for their operation.
+This chapter gives a brief overview of the theoretical background needed to understand this work. It begins with the dynamic modelling of the motor. There, a short review of the Clarke and Park coordinate transformations is presented. This chapter also provides information on the modelling of the power electronics used for simulation i.e., the basic functionality of 2-level voltage source inverters and the role of modulation for their operation.
 
 
 
 \section{Motor model}
-The motor selected for simulation is an isotropic permanent magnet synchronous machine (PMSM). This machine was selected for simplicity reasons: Its isotropic property i.e., that the stator inductance $L_s$ is scalar, causes the absence of reluctance torque. Using permanent magnets also simplifies the rotor, as there is no circuitry needed to generate a magnetic field.
+The motor selected for simulation is an isotropic permanent magnet synchronous machine (PMSM). This machine was chosen for simplicity reasons: Its isotropic property i.e., that the stator inductance $L_s$ is scalar, causes the absence of reluctance torque. Using permanent magnets also simplifies the rotor, as no circuitry is needed to generate a magnetic field.
 
-The PMSM behaviour can be described by the following set of differential equations in the rotor reference frame:
+The following set of differential equations in the rotor reference frame describes the PMSM behaviour:
 
 \begin{equation}
 \label{eq:dyn-sys}
@@ -44,7 +44,7 @@ The PMSM behaviour can be described by the following set of differential equatio
     \caption{List of variables in the motor model}
 \end{table}
 
-In order to arrive at the rotor reference frame used above, starting from the abc reference frame typically used in 3 phase systems, it is necessary to perform the Clarke and Park coordinate transformations. Both transformations are alternative ways of representing a 3 phase system using space vectors. The core difference between them is that the Clarke transformation uses a reference frame attached to the stator of the motor, while the Park transformation uses a reference frame attached to the rotor of the motor, thus rotating.
+In order to arrive at the rotor reference frame used above, starting from the abc reference frame typically used in three-phase systems, it is necessary to perform the Clarke and Park coordinate transformations. Both transformations are used to represent a three-phase system with two-dimensional space vectors. When applying the Clarke transformation, the resulting system is described using a reference frame attached to the motor's stator. After applying the Park transformation, the frame is attached to the motor rotor, thus rotating.
 
 \subsection{Clarke transformation}
 \label{sec:clarke}
@@ -100,7 +100,7 @@ The Clarke coordinate transformation can be computed by the following matrix-vec
 
 \vspace{0.5cm}
 
-Note that, in order to represent the position of a space vector in the cross-section view of the motor (2D plane), only 2 parameters are necessary. The Clarke transformation uses the information about how each stator coil is 120$^{\circ}$ apart to reduce the amount of parameters used to describe the position of the space vector from 3 in the abc-frame to just 2 in the $\alpha \beta$-frame.
+Note that to represent the position of a space vector in the cross-section view of the motor (2D plane), only two parameters are necessary. The Clarke transformation uses the information about how each stator coil is 120$^{\circ}$ apart to reduce the amount of parameters used to describe the position of the space vector from three in the abc-frame to just two in the $\alpha \beta$-frame.
 
 \subsection{Park transformation}
 The Park coordinate transformation can be computed by the following matrix-vector product for an a- to q-axis alignment, as well as its corresponding inverse transformation \cite{krause_paul_c_analysis_2013}.
@@ -154,7 +154,7 @@ The Park coordinate transformation can be computed by the following matrix-vecto
 
 \vspace{0.5cm}
 
-Here, like in the Clarke transformation above, only 2 coordinates d and q result from the operation. However, the Park transformation additionally rotates the dq-frame by $\theta_{elec}$, which represents the electrical angle of the rotor.
+Here, like in the Clarke transformation above, only two coordinates, d and q, result from the operation. However, the Park transformation additionally rotates the dq-frame by $\theta_{elec}$, which represents the electrical angle of the rotor.
 
 
 
@@ -196,7 +196,7 @@ In this work, a 2-level voltage source inverter topology is used. Assuming a con
 	\label{fig:real-inverter-circuit}
 \end{figure}
 
-Every "leg" of the inverter consists of a complementary structure with 2 transistors responsible for generating one of the 3 system phases. In this concrete example, the transistors used are IGBTs, but other types such as power MOSFETs can also be implemented. These transistor pairs act as a single pole double throw (SPDT) switch, hence the following simplification of the circuit diagram.
+Every leg of the inverter consists of a complementary structure with two transistors responsible for generating one of the three phase voltages. In this concrete example, the transistors used are IGBTs, but other types, such as power MOSFETs, can also be implemented. These transistor pairs act as a single pole double throw (SPDT) switch, hence the following simplification of the circuit diagram.
 
 \begin{figure}[h]
 	\centering
@@ -238,11 +238,11 @@ Every "leg" of the inverter consists of a complementary structure with 2 transis
 	\label{fig:inverter-circuit}
 \end{figure}
 
-The SPDTs are considered ideal, meaning that there is no delay or interlock time during a change of state of the switches. Their states are each described by a boolean variable where 1 represents a connection to the positive DC-link potential and 0 represents a connection to the negative DC-link potential. The a, b and c phase voltages are accessed by tapping the output voltage of the switches, hence the labelling of the inverter legs in Fig. \ref{fig:inverter-circuit}. 
+The SPDTs are considered ideal, meaning that there is no delay or interlock time during a change of state of the switches. Their states are each described by a boolean variable where "1" represents a connection to the positive DC-link potential and "0" represents a connection to the negative DC-link potential. The a, b and c phase voltages are accessed by tapping the output voltage of the switches, hence the labelling of the inverter legs in Fig. \ref{fig:inverter-circuit}. 
 
 By controlling when each switch changes state, it is possible to alter the shape of the a, b and c phase voltages in a process called \textit{modulation}. There are different modulation techniques, such as pulse-width modulation (PWM). It is a prominent choice for many applications.
 
-A common implementation of this method consists of the comparison between a desired sinusoidal voltage reference for each separate phase and a triangle wave carrier signal, known as sine-triangle pulse-width modulation (STPWM). The result of this comparison will create a switching signal that is fed directly to the inverter leg: If the sinusoidal reference is bigger than the triangle wave carrier, then the switch state is 1; otherwise it is 0 (see Fig. \ref{fig:sine-triangle-pwm}). 
+A common implementation of this method consists of comparing a desired sinusoidal voltage reference for each separate phase and a triangle wave carrier signal, known as sine-triangle pulse-width modulation (STPWM). The result of this comparison will create a switching signal that is fed directly to the inverter leg: If the sinusoidal reference is bigger than the triangle wave carrier, then the switch state is "1"; otherwise, it is "0" (see Fig. \ref{fig:sine-triangle-pwm}). 
 
 \begin{figure}[h]
 \centering
@@ -292,8 +292,8 @@ A common implementation of this method consists of the comparison between a desi
         			xlabel style={at={(axis description cs:1,0.15)}, anchor=west},
         			ylabel style={at={(axis description cs:0,1)}, anchor=south},
 			xtick = \empty,
-			ytick = {1},
-			yticklabels = {1},
+			ytick = {-.0015, 1},
+			yticklabels = {0, 1},
     		]
         			% Switching signal
         			\addplot[black, thick, samples=1000, domain=0:2] {
@@ -311,110 +311,5 @@ A common implementation of this method consists of the comparison between a desi
 \end{figure}
 
 PWM is based on averaging. Even though the switching signal itself is not a perfect sine wave, a spectral analysis of it shows that the fundamental frequency component accurately represents the reference signal.
-
-
-
-
-
-% Old text from template ================
-
-%\section{Problem Description}
-%
-%Any new section should start with a brief introduction of the section, before a new subsection starts. Here, you could give a brief introduction (a few sentences) about your general modeling approach, e.g.: “In the following, a mathematical model of the kite is derived. Based on Newton's mechanics, the dynamic equations and equations for each force component are given.” The title of this section can also be changed e.g.\ to “System Description” or “Model Equations” or similar.
-%
-%\subsection{Dynamic Equations}
-%
-%Newton's mechanics and the following assumptions are implied:
-%%\Assumption{All speeds are below the speed of light, i.e.\ $v \ll \c{c}$ where $v$ is a speed (e.g.\ the speed of the kite) and $\c{c}$ is the speed of light.}
-%\Assumption{The kite is assumed as point mass with mass $m_\t{k}$.}
-%\Assumption{The flat earth is assumed as inertial (unaccelerated), cartesian reference frame, in which the kite's position is described by position vector $\v{r}_\t{k}^\t{i}$.}
-%\Assumption{\dots}
-%For describing your model, highlight important assumptions with which the real world is abstracted in math. Thereby, it becomes clearer for which cases the model (and controller) is valid, or which limitations must be implied. You may use such assumption boxes in the text as you develop your model/controller step-by-step, or you list all implied assumptions at the beginning of the problem description.
-%
-%\dots\ text \dots
-%
-%\subsection{Gravitational Force}
-%
-%Text, math, assumptions, etc.
-%
-%\subsection{Further Subsections \dots}
-%
-%Text, math, assumptions, etc.
-%
-%\subsection{Control Problem Formulation}
-%
-%Now you have transformed the real world into a simplified (based on assumptions) mathematical model. In the last subsection of the problem description, you could explicitly state the control problem you are trying to solve, e.g.: “The control problem can be formulated as follows: Find a controller, that stabilizes the system~(x)--(y), i.e.\ all eigenvalues of the closed loop system have negative real parts,
-%\begin{align}
-%	\forall i \in [1, n]: \Re\{\lambda_i\} < 0,
-%\end{align}
-%where $\lambda_i$ is an eigenvalue.”
-%
-%
-%\section{Proposed Solution}
-%
-%In this section, you describe your proposed solution. The title can also be changed to “Control Design” or “Design of a Control Method” or similar. Here you can also proof the stability, or formulate a theorem and push its proof to the appendix. Several subsections may be used.
-%
-%
-%\section{Implementation and Results}
-%
-%Briefly describe how you verified your solution, e.g.\ describe the employed simulation software or the built demonstrator. State relevant parameters in a table, as in Tab.~\ref{SimulationParameters}. Note also the correct use of indices of variables to be non-italic.
-%
-%\begin{table}[h!]
-%		\setlength{\tabcolsep}{1pt}
-%		\centering
-%		\caption{Relevant Simulation Parameters.}
-%		\label{SimulationParameters}
-%		\begin{tabular}{lrl}
-%				\\\hline
-%								\textbf{Parameter}
-%						&
-%								\multicolumn{2}{l}{\textbf{Symbol \& Value}}
-%				\\\hline
-%								tether voltage
-%						&
-%								$U_\t{te}$
-%						&
-%								$= \unit[8]{kV}$
-%				\\
-%								tether current
-%						&
-%								$I_\t{te}$
-%						&
-%								$= \unit[100]{A}$
-%				\\
-%								controller parameters \,
-%						&
-%								$(K_\t{P}, K_\t{I})$
-%						&
-%								$= \big(\unit[-0.5]{A/V}, \unit[-3.5]{A/(Vs)}\big)$
-%				\\\hline
-%		\end{tabular}
-%\end{table}
-%
-%Show and describe relevant simulated or measured data to give proof of the validity of the assumptions and proposed solution. Use matlab2tikz (\url{https://github.com/matlab2tikz/matlab2tikz}) for high quality plots as in Fig.~\ref{Matlab2TikzExample.tikz}. Note that the legend is placed in the caption as an elegant way to avoid a legend box on top of the plotted data or to avoid repetitions (e.g.\ blue is always phase $\alpha$). Use appropriate axis scalings and dimensions, and keep them consistent if you compare different results. Note also that only the last plot has labels on the x-axis. Have a look into the Matlab script \texttt{Matlab2TikzExample.m} with which the figure was generated.
-%
-%\begin{figure}[h!]
-%    \centering
-%	  %\setlength\figureheight{4cm}
-%	  %\setlength\figurewidth{7cm}
-%	\input{Chapter_2/Graphics/Matlab2TikzExample.tikz}
-%    \caption{Measurement results: From top to bottom, voltage $u_{\{\cdot\}}$ and current $i_{\{\cdot\}}$ of the machine, with blue line for phase $\alpha$ and red line for phase $\beta$.}
-%    \label{Matlab2TikzExample.tikz}
-%\end{figure}
-%
-%
-%
-%
-%\section{Discussion}
-%
-%Results can be discussed and interpreted already in the results section. However, you can also just present the results there, and discuss and interpret them a special discussion section. Here you can also compare two possible variants of your controller or give a more thorough comparison of your approach to an earlier published approach.
-%
-%
-%
-%
-%
-%\section{Conclusions and Outlook}
-%
-%Every paper ends with the section “Conclusion(s)” or “Conclusion(s) and Outlook”. Briefly summarized your work including motivation and general problem, your proposed approach and a summary of important/relevant results. The latter can have qualitative and quantitative statements, e.g.\ “The system showed stable behavior in experiments. An efficiency of up to $\unit[x]{\%}$ was achieved.” You may also give a short outlook on possible further steps or plans. However, the outlook should be relatively short---your work should be considered as finished.
 
 \cleardoublepage

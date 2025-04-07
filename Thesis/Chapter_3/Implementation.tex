@@ -6,22 +6,22 @@
 
 
 
-This chapter details the implementation of the project. First, the programming framework including the used software tools is described. Next, the design process of Field-Oriented Control (FOC) as a key part of the validation structure is explained in depth. The main focus of the chapter, however, lies at the description of the space vector pulse-width modulation (SVPWM) technique and how it can be translated into C code for running in a real-time control system.
+This chapter details the implementation of the project. First, the programming framework, including the used software tools, is described. Next, the design process of Field-Oriented Control (FOC) as a key part of the validation structure is explained in depth. The main focus of the chapter, however, lies in the description of the space vector pulse-width modulation (SVPWM) technique and how it can be translated into C code for running in a real-time control system.
 
 
 \section{Programming framework}
-Most of the simulation is run on the MATLAB Simulink environment. MathWorks' vast support for different numerical computation algorithms, as well as the ease of use via graphical interface, make Simulink a good choice for modelling the motor control system used to test the SVPWM algorithm implemented in this work. The algorithm itself is written in C code so it can be easily ported to a microcontroller in a real-time control system. The GNU Scientific Library (GSL) is used for pre-implemented numerical computation algorithms in C \cite{noauthor_gsl_nodate}.
+Most of the simulation runs on the MATLAB Simulink environment. MathWorks' vast support for different numerical computation algorithms, as well as the ease of use via a graphical interface, make Simulink a good choice for modelling the motor control system used to test the SVPWM algorithm implemented in this work. The algorithm itself is written in C code so it can be easily ported to a microcontroller in a real-time control system. The GNU Scientific Library (GSL) is used for pre-implemented numerical computation algorithms in C \cite{noauthor_gsl_nodate}.
 
-The interface between C code and MATLAB Simulink is established by using the \texttt{legacy\_code} function in MATLAB. This function is specially useful because it automatically creates the S-function necessary for running the C code as a MATLAB Simulink block. The user needs only specify the location of the C files, the desired compiler and linker flags, as well as the function prototype for the generated block.
+The interface between C code and MATLAB Simulink is established by using a MATLAB function called \texttt{legacy\_code}. This function is handy because it automatically creates the S-function necessary for running the C code as a MATLAB Simulink block. The user only needs to specify the location of the C files, the desired compiler and linker flags, as well as the function prototype for the generated block.
 
-During the development with C, a minimal unit testing framework was used. All functions have gone through smoke tests and random tests to access and debug their behaviour. The tests were performed by calculating the expected results analytically and then comparing them with the solutions achieved via software.
+During the development with C, a minimal unit testing framework was used. All functions have gone through smoke and random tests to access and debug their behaviour. The tests were performed by calculating the expected results analytically and then comparing them with the solutions achieved via software.
 
 
 
 \section{Controller design}
 The controller selected for simulation is a FOC. This controller receives a speed reference as the input and computes the phase voltages needed for the motor to achieve the desired velocity. Furthermore, it requires observations of the motor speed and phase currents to operate.
 
-The FOC follows a cascaded control architecture consisting of 2 loops: The inner control loop takes care of regulating the phase voltages $\bm{u_{sdq0}}^* = [u_{sd}^*, u_{sq}^*, 0]^T$ based on a phase current reference $\bm{i_{sdq0}}^* = [i_{sd}^*, i_{sq}^*, 0]^T$, whereas the outer control loop is responsible for generating the aforementioned phase current reference based on a speed reference $\omega_r^*$. In this implementation, PI controllers are used in both loops.
+The FOC follows a cascaded control architecture consisting of two loops: The inner control loop takes care of regulating the stator voltages $\bm{u_{sdq0}}^* = [u_{sd}^*, u_{sq}^*, 0]^T$ based on a stator current reference $\bm{i_{sdq0}}^* = [i_{sd}^*, i_{sq}^*, 0]^T$, whereas the outer control loop is responsible for generating the aforementioned stator current reference based on a speed reference $\omega_r^*$. In this implementation, proportional integral (PI) controllers are used in both loops.
 
 \begin{figure}[h]
 	\centering
@@ -29,7 +29,7 @@ The FOC follows a cascaded control architecture consisting of 2 loops: The inner
 	\caption{Cascaded control structure of FOC in the Simulink model}
 \end{figure}
 
-Note that the d-axis current reference $i_{sd}^*$ is permanently set to zero and that the implemented speed controller only provides a q-axis current reference $i_{sq}^*$. This is due to the fact that the machine is never operated in field-weakening mode, avoiding the need for a flux controller. Note also that the current controller receives the electrical speed of the motor $\omega_{elec}$ as input. This quantity can be computed from the mechanical speed $\omega_r$ as shown below, where $p$ is the pole pair number of the rotor.
+Note that the d-axis current reference $i_{sd}^*$ is permanently set to zero and that the implemented speed controller only provides a q-axis current reference $i_{sq}^*$. This is because the machine is never operated in field-weakening mode, avoiding the need for a flux controller. Note also that the current controller receives the electrical speed of the motor $\omega_{elec}$ as input. This quantity can be computed from the mechanical speed $\omega_r$ as shown below, where $p$ is the pole pair number of the rotor.
 \begin{equation}
 	\label{eq:omega-elec}
 	\omega_{elec}=p\cdot \omega_r
@@ -38,34 +38,36 @@ Note that the d-axis current reference $i_{sd}^*$ is permanently set to zero and
 
 
 \subsection{Current control loop}
-The current control loop is shown in Fig. \ref{fig:current-loop}. Because the stator time constant $T_s=\frac{L_s}{R_s}$ is much bigger than the inverter and current filter time constants, $T_{inv}$ and $T_{g,i}$, the control plant can be simplified to a PT2 system by combining the smaller time constants into a single one \cite{schroder_elektrische_2021}. The corresponding transfer function is 
+The current control loop is shown in Fig. \ref{fig:current-loop}. Because the stator time constant $T_s=\frac{L_s}{R_s}=0.0101$~s is much bigger than the inverter and current filter time constants, $T_{inv}=0.0001$~s and $T_{g,i}=0.0001$~s, the control plant can be simplified as a PT2 system by combining the smaller time constants into a single time constant $T_{\sigma}=T_{inv}+T_{g,i}$ \cite{schroder_elektrische_2021}. The corresponding transfer function is 
 \begin{equation}
 	G(s)=\frac{K_{inv}}{1+s(T_{inv}+T_{g,i})}\frac{1/R_s}{1+s\frac{L_s}{R_s}}=\frac{K_{inv}/R_s}{[1+s(T_{inv}+T_{g,i})]\cdot (1+s\frac{L_s}{R_s})}
 \end{equation}
 
+\clearpage
+
 \begin{figure}[h]
 	\centering
-	\includegraphics[width=0.7\textwidth]{Chapter_3/Graphics/Images/baCurrentControl.drawio.png}
+	\includegraphics[width=0.7\textwidth]{Chapter_3/Graphics/Images/baCurrentControl.drawio.pdf}
 	\caption{Current control loop block diagram}
 	\label{fig:current-loop}
 \end{figure}
 
-The \textit{modulus optimum} (MO) optimisation method delivers the following controller transfer function, with $T_n$ and $V_R$ defined below
+The \textit{modulus optimum} (MO) optimisation method delivers the following controller transfer function, with the integral time constant $T_n$ and the controller gain $V_R$:
 \begin{equation}
-	G_K(s)=V_R\frac{1+sT_n}{sT_n}=\underbrace{V_R}_{K_P}+\frac{\overbrace{V_R/T_n}^{K_I}}{s}
+	G_K(s)=V_R\frac{1+sT_n}{sT_n}=K_P+\frac{K_I}{s}
 \end{equation}
 \begin{equation}
 	T_n=T_1=T_s=\frac{L_s}{R_s}
 \end{equation}
 \begin{equation}
-	V_R=\frac{T_1}{2T_{\sigma}V_S}=\frac{L_s}{2(T_{inv}+T_{g,i})K_{inv}}
+	V_R=\frac{T_1}{2T_{\sigma}V_S}=\frac{L_s}{2(T_{inv}+T_{g,i})K_{inv}} \quad , \quad V_S=\frac{K_{inv}}{R_s}
 \end{equation}
-With $V_R$ and $T_n$ it is possible to arrive at the controller gains
+With $V_R$ and $T_n$ it is possible to derive the controller gains for the parallel PI structure
 \begin{equation}
-	K_P=\frac{L_s}{2(T_{inv}+T_{g,i})K_{inv}}
+	K_P=V_R=\frac{L_s}{2(T_{inv}+T_{g,i})K_{inv}}
 \end{equation}
 \begin{equation}
-	K_I=K_P\frac{R_s}{L_s}
+	K_I=\frac{V_R}{T_n}=K_P\frac{R_s}{L_s}
 \end{equation}
 
 The inverter output voltage is limited by the available DC-link voltage of $\sqrt{2}U_N$. In order to represent this physical constraint in the drive system model, the controller output is saturated as follows:
@@ -74,14 +76,14 @@ The inverter output voltage is limited by the available DC-link voltage of $\sqr
 	\label{eq:saturation}
 \end{equation}
 
-Should the current controller request a higher voltage at the output, then the saturation block scales both d and q components down equally, so as to only affect the magnitude of the voltage vector.
+Should the current controller request a higher voltage at the output, then the saturation block scales both d and q components down equally so as to only affect the magnitude of the voltage vector.
 \begin{equation}
 	\bm{u_{sdq0,sat}}^*=\frac{\sqrt{2}U_N/\sqrt{3}}{||\bm{u_{sdq0}}^*||}\bm{u_{sdq0}}^*
 \end{equation}
 
 \begin{figure}[h]
 	\centering
-	\includegraphics[width=0.5\textwidth]{Chapter_3/Graphics/Images/baCurrentController1.drawio.png}
+	\includegraphics[width=0.5\textwidth]{Chapter_3/Graphics/Images/baCurrentController1.drawio.pdf}
 	\caption{Current control with saturation}
 	\label{fig:current-saturation}
 \end{figure}
@@ -91,7 +93,7 @@ The non-linearity introduced by the saturation block can lead to windup in the i
 To avoid this problem, an anti-windup mechanism is used. The clamping method for anti-windup temporarily deactivates the integral path of the PI controller whenever the following conditions are met:
 \begin{enumerate}
 	\item The controller is saturated i.e., $||\bm{u_{sdq0}}^*|| > \frac{\sqrt{2}U_N}{\sqrt{3}}$
-	\item The controller output has the same sign as the error signal i.e., the controller is requesting an increase of the absolute value at the output
+	\item The controller output has the same sign as the error signal i.e., the controller is requesting an increase in the absolute value at the output
 \end{enumerate} 
 
 Additionally, it is possible to use the motor model to compensate for the electromotive force (EMF) by means of feedforward control. Recall the differential equations for the d- and q-axis currents shown in (\ref{eq:dyn-sys}). By using (\ref{eq:omega-elec}) and solving for the d- and q-axis voltages, it follows that
@@ -118,7 +120,7 @@ The voltage components highlighted can be identified as EMF due to their depende
 Following the forward path of the control loop yields the result below. The equation shows that the EMF compensation eliminates this disturbance so that the controller can act directly on the voltages that are really applied to the motor.
 \begin{equation}
 	\begin{bmatrix}
-			K_{inv} \cdot u_{sd}^* - K_{inv} \cdot -\frac{L_s}{K_{inv}}\omega_{elec}i_{sq} \\
+			K_{inv} \cdot u_{sd}^* - K_{inv} \cdot \Big(-\frac{L_s}{K_{inv}}\omega_{elec}i_{sq}\Big) \\
 			K_{inv} \cdot u_{sq}^* + K_{inv} \cdot \Big( \frac{\psi_{pm}}{K_{inv}}\omega_{elec} + \frac{L_s}{K_{inv}}\omega_{elec} i_{sd} \Big)
 	\end{bmatrix} = 
 	\begin{bmatrix}
@@ -161,15 +163,18 @@ The final PI controller with saturation, anti-windup and EMF compensation is the
 \FloatBarrier
 
 \subsection{Speed control loop}
-The speed control loop is shown in Fig. \ref{fig:speed-loop}. Here, the entire current control loop is represented by a single PT1 system with unity gain and the time constant $T_{sub}=2(T_{inv}+T_{g,i})-T_{g,i}$ \cite{schroder_elektrische_2021}. Fig.~\ref{fig:pt1-current-loop-approx} shows how the current loop step response resembles that of a PT1 system. 
+The speed control loop is shown in Fig. \ref{fig:speed-loop}. Here, the entire current control loop is represented by a single PT1 system with unity gain and the time constant $T_{sub}=2(T_{inv}+T_{g,i})-T_{g,i}$ \cite{schroder_elektrische_2021}. Fig.~\ref{fig:pt1-current-loop-approx} shows the current loop step response. 
 \begin{figure}[h]
 	\centering
-	\includegraphics[width=0.7\textwidth]{Chapter_3/Graphics/Images/baSpeedControl.drawio.png}
+	\includegraphics[width=0.7\textwidth]{Chapter_3/Graphics/Images/baSpeedControl.drawio.pdf}
 	\caption{Speed control loop block diagram}
 	\label{fig:speed-loop}
 \end{figure}
 
-A step to half the nominal current rating of the machine is provided after 0.1~s of simulation time. At around 0.15~s of simulation time, the q-axis current drops to a level slightly above 0~A. At that point the machine has finished accelerating and only requires enough current to compensate for the friction torque.
+A step to half the nominal current rating of the machine is provided after 0.1~s. At around 0.15~s, the q-axis current drops to a level slightly above 0~A. At that point, the machine has finished accelerating and only requires enough current to compensate for the friction torque. The absence of overshoot and oscillation before 0.15~s resembles the behaviour of a PT1 system, justifying the approximation of the current control loop, which is actually a PT2 system.
+
+\newpage
+
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.5\textwidth]{Chapter_3/Graphics/Images/pt1_current_loop_approx.png}
@@ -177,16 +182,17 @@ A step to half the nominal current rating of the machine is provided after 0.1~s
 	\label{fig:pt1-current-loop-approx}
 \end{figure}
 
-Similarly to the inner loop, the electrical time constants are added together to simplify the system as IT1 \cite{schroder_elektrische_2021}. The control plant transfer function obtained from these simplifications is
-$$G(s)=\frac{1}{1+s(T_{sub}+T_{g,w})}\frac{\frac{3}{2}p\psi_{pm}}{sJ}$$
-$$\Rightarrow G(s)=\frac{\frac{3}{2}p\Psi_{pm}}{sJ[1+s(2T_{inv}+T_{g,i}+T_{g,w})]}$$
+Similarly to the inner loop, the smaller time constants $T_{sub}=0.0003$~s and $T_{g,w}=0.0001$~s are added together to simplify the system as IT1: $T_{\sigma}=T_{sub}+T_{g,w}$ \cite{schroder_elektrische_2021}. The control plant transfer function obtained from these simplifications is
+\begin{equation}
+	G(s)=\frac{1}{1+s(T_{sub}+T_{g,w})}\frac{\frac{3}{2}p\psi_{pm}}{sJ}=\frac{\frac{3}{2}p\Psi_{pm}}{sJ[1+s(2T_{inv}+T_{g,i}+T_{g,w})]}
+\end{equation}
 
 The \textit{symmetrical optimum} (SO) optimisation method delivers the following expressions for the controller transfer function parameters
 \begin{equation}
 	T_n=4T_{\sigma}=4(2T_{inv}+T_{g,i}+T_{g,w})
 \end{equation}
 \begin{equation}
-	V_R=\frac{T_1}{2T_{\sigma}V_S}=\frac{J}{3p\Psi_{pm}(2T_{inv}+T_{g,i}+T_{g,w})}
+	V_R=\frac{T_1}{2T_{\sigma}V_S}=\frac{J}{3p\Psi_{pm}(2T_{inv}+T_{g,i}+T_{g,w})} \quad , \quad T_1=J \quad , \quad V_S=\frac{3}{2}p\psi_{pm}
 \end{equation}
 These lead to the controller gains
 \begin{equation}
@@ -196,7 +202,7 @@ These lead to the controller gains
 	K_I=\frac{K_P}{4(2T_{inv}+T_{g,i}+T_{g,\omega})}
 \end{equation}
 
-Here, just like in the current control loop, the controller output is saturated so it cannot surpass the nominal current value of the motor. If the nominal current $I_N$ is given as an RMS value, the inequality below is ensured. Should the controller request a current reference greater than the nominal value, then the actual output passed onto the current control loop is $\sqrt{2}I_N$.
+Here, just like in the current control loop, the controller output is saturated, so it cannot surpass the nominal current value of the motor. Overcurrent can damage the motor and must be avoided. If the nominal current $I_N$ is given as an RMS value, the inequality below is ensured. Should the controller request a current reference greater than the nominal value, then the actual output passed onto the current control loop is $\sqrt{2}I_N$.
 
 \begin{equation}
 	|i_{sq}^*| \leq \sqrt{2}I_N
@@ -218,7 +224,7 @@ Again, just like in the current control loop, because of the non-linearity gener
 \section{Space vector pulse-width modulation algorithm}
 The SVPWM approach differs from standard PWM by processing the voltage reference as a space vector in the $\alpha \beta$-frame, instead of each separate phase in the abc-frame. This method has advantages such as less harmonic content. Due to third harmonic injection, it is also possible to achieve higher amplitudes of the phase voltage fundamental wave at the inverter output than with STPWM \cite{holmes_pulse_2003}.
 
-Recall the binary notation used to describe the states of the switches in a 2-level voltage source inverter, presented in section \ref{sec:power-electronics}. Using this notation, all possible states of the entire inverter can be represented as in Table~\ref{tab:inverter-configs}. Transforming these states from the abc- to the $\alpha \beta$-frame using the Clarke transformation presented in section \ref{sec:clarke} and connecting the tip of the resulting space vectors creates the so called space vector hexagon shown below.
+Recall the binary notation used to describe the states of the switches in a 2-level voltage source inverter, presented in section \ref{sec:power-electronics}. Using this notation, all possible states of the entire inverter can be represented as in Table~\ref{tab:inverter-configs}. Transforming these states from the abc- to the $\alpha \beta$-frame using the Clarke transformation presented in section \ref{sec:clarke} and connecting the tip of the resulting space vectors creates the so-called space vector hexagon shown below.
 
 \vspace{0.5cm}
 
@@ -306,16 +312,16 @@ Recall the binary notation used to describe the states of the switches in a 2-le
 
 Notice how the special cases $\bm{V_0}$ and $\bm{V_7}$ are not part of the hexagon: Both configurations i.e., connecting all phases to the negative DC-link potential and connecting all phases to the positive DC-link potential, respectively, generate a zero vector at the origin of the $\alpha \beta$-frame.
 
-In order to represent an arbitrary voltage reference $\bm{v_{\alpha \beta}}^*$ using the available space vectors  $\{\bm{V_0},\bm{V_1},...,\bm{V_7}\}$, an average is built between neighbouring inverter configurations within a PWM cycle. In case of symmetrical PWM it is only needed to analyse half of the PWM period $T_{PWM}$ due to the symmetry of the switching signal, as shown in Fig. \ref{fig:symmetrical-pwm}.
+In order to represent an arbitrary voltage reference $\bm{v_{\alpha \beta}}^*$ using the available space vectors  $\{\bm{V_0},\bm{V_1},...,\bm{V_7}\}$, an average is built between neighbouring inverter configurations within a PWM cycle. In the case of symmetrical PWM, it is only needed to analyse half of the PWM period $T_{PWM}$ due to the symmetry of the switching signal, as shown in Fig. \ref{fig:symmetrical-pwm}.
 
-By adjusting the on-times $T_{ON,i}=2t_i,i\in\{0,1,...,7\}$, it is possible to scale the space vectors so that the desired voltage is achieved \cite{holmes_pulse_2003}. The scaling process is shown exemplary in (\ref{eq:pwm}) for $\bm{v_{\alpha \beta}^*}$ in Fig.~\ref{fig:hexagon}.
+By adjusting the on-times $T_{ON,i}=2t_i\, ,\,i\in\{0,1,...,7\}$, it is possible to scale the space vectors so that the desired voltage is achieved \cite{holmes_pulse_2003}. The scaling process is shown exemplary in (\ref{eq:pwm}) for $\bm{v_{\alpha \beta}^*}$ in Fig.~\ref{fig:hexagon}.
 
 \begin{equation}
 	\frac{T_{ON,1}}{T_{PWM}}\bm{V_1}+\frac{T_{ON,3}}{T_{PWM}}\bm{V_3}=\frac{t_1}{T_{PWM}/2}\bm{V_1}+\frac{t_3}{T_{PWM}/2}\bm{V_3}=\bm{v_{\alpha \beta}}^*
 	\label{eq:pwm}
 \end{equation}
 
-There are many subsets of $\{\bm{V_0},\bm{V_1},...,\bm{V_7}\}$ that could serve as a basis in the $\alpha \beta$-plane to generate the voltage reference $\bm{v_{\alpha \beta}}^*$.  However, toggling between the space vectors that delimit the hexagon sector where $\bm{v_{\alpha \beta}}^*$ lies has the advantage of minimising switching. Neighbouring inverter configurations in the hexagon only have to change the state of a single switch to go from one configuration to the other. For this behaviour to also be true during the start and finish of the half PWM period, it has to beginn and end with the zero vectors $\bm{V_0}$ and $\bm{V_7}$.
+There are many subsets of $\{\bm{V_0},\bm{V_1},...,\bm{V_7}\}$ that could serve as a basis in the $\alpha \beta$-plane to generate the voltage reference $\bm{v_{\alpha \beta}}^*$.  However, toggling between the space vectors that delimit the hexagon sector where $\bm{v_{\alpha \beta}}^*$ lies has the advantage of minimising switching. Neighbouring inverter configurations in the hexagon only have to change the state of a single switch to go from one configuration to the other. For this behaviour to also be true during the start and finish of the half PWM period, it has to begin and end with the zero vectors $\bm{V_0}$ and $\bm{V_7}$, respectively.
 
 \begin{figure}[ht]
 	\centering
@@ -346,21 +352,21 @@ There are many subsets of $\{\bm{V_0},\bm{V_1},...,\bm{V_7}\}$ that could serve 
 		%% Axis
 		\draw[->] (0,3) -- (12.5,3) node[right] {$t$};
 		\draw[->] (0,2) -- (0,4) node[above] {$v_a$};
-    		%% Wave form
+    		%% Waveform
 		\draw[thick] (0,2.5) -- (1,2.5) -- (1,3.5) -- (11,3.5) -- (11,2.5) -- (12.5,2.5);
 		
 		% Phase b
 		%% Axis
 		\draw[->] (0,0) -- (12.5,0) node[right] {$t$};
 		\draw[->] (0,-1) -- (0,1) node[above] {$v_b$};
-    		%% Wave form
+    		%% Waveform
 		\draw[thick] (0,-0.5) -- (3,-0.5) -- (3,0.5) -- (9,0.5) -- (9,-0.5) -- (12.5,-0.5);
 		
 	     	% Phase c
 		%% Axis
 		\draw[->] (0,-3) -- (12.5,-3) node[right] {$t$};
 		\draw[->] (0,-4) -- (0,-2) node[above] {$v_c$};
-    		%% Wave form
+    		%% Waveform
 		\draw[thick] (0,-3.5) -- (5,-3.5) -- (5,-2.5) -- (7,-2.5) -- (7,-3.5) -- (12.5,-3.5);
 		
 	\end{tikzpicture}
@@ -370,7 +376,7 @@ There are many subsets of $\{\bm{V_0},\bm{V_1},...,\bm{V_7}\}$ that could serve 
 
 
 
-\subsection{Derivation of modulation signal}
+\subsection{Derivation of the modulation signal}
 Representing space vectors as imaginary numbers where the real axis is aligned with the $\alpha$-axis and the imaginary axis is aligned with the $\beta$-axis, equation (\ref{eq:pwm}) can be expressed in cartesian form as
 \begin{equation}
 	t_1\frac{2}{3}V_{dc}+t_3\frac{2}{3}V_{dc} \Big(\cos \frac{\pi}{3}+j\sin \frac{\pi}{3} \Big)=V_{ref}\frac{T_{PWM}}{2}(\cos \varphi_{ref}+j\sin \varphi_{ref}) 
@@ -448,7 +454,7 @@ The same procedure can be repeated for all hexagon sectors \cite{holmes_pulse_20
 	\label{tab:on-times}
 \end{table}
 
-Finally, the on-times for phases a, b and c can be computed as a linear combination of the space vectors, where the space vector on-times derived above are the weights and $t_j , j \in \{a,b,c\}$ are the resulting on-times for the phases. The mapping in Table~\ref{tab:inverter-configs} defines the corresponding transformation matrix.
+Finally, the on-times for phases a, b and c can be computed as a linear combination of the space vectors, where the space vector on-times derived above are the weights and $t_j \, , \, j \in \{a,b,c\}$ are the resulting on-times for the phases. The mapping in Table~\ref{tab:inverter-configs} defines the corresponding transformation matrix.
 
 \begin{equation}
 	\begin{bmatrix}
@@ -477,12 +483,12 @@ In order to create the inverter switching signal, the duty-cycle $DT_j$ must be 
 	DT_j = \frac{T_{ON,j}}{T_{PWM}} = \frac{t_j}{T_{PWM}/2}
 \end{equation}
 
-Because the standard triangle wave carrier in Simulink ranges from -1 to 1 and the duty-cycle $DT_j$ is defined in the interval $[0,1]$, it is necessary to adjust the duty-cycle signal. This is achieved by scaling $DT_j$ by 2 and shifting it down by 1 before comparing with the carrier. Thus, the modulation signal $r_j$ equals
+Because the standard triangle wave carrier in Simulink ranges from -1 to 1 and the duty-cycle $DT_j$ is defined in the interval $[0,1]$, it is necessary to adjust the duty-cycle signal. This is achieved by scaling $DT_j$ by two and shifting it down by one before comparing it with the carrier. Thus, the modulation signal $r_j$ equals
 \begin{equation}
 	r_j = 2DT_j - 1
 \end{equation}
 
-Alternatively, re-defining the carrier to fit inside the range of 0 to 1 is also possible. The resulting modulation process is shown in Fig.~\ref{fig:space-vector-pwm}. The carrier and modulation signal are not normalised in the figure so the image stays consistent with the sine-triangle PWM example from Fig.~\ref{fig:sine-triangle-pwm}. This can be realised by adding the inverter gain to both signals.
+Alternatively, re-defining the carrier to fit inside the range of 0 to 1 is also possible. The resulting modulation process is shown in Fig.~\ref{fig:space-vector-pwm}. The carrier and modulation signals are not normalised in the figure so the image stays consistent with the sine-triangle PWM example from Fig.~\ref{fig:sine-triangle-pwm}. This can be realised by adding the inverter gain to both signals.
 
 \begin{figure}[h]
 \centering
@@ -540,8 +546,8 @@ Alternatively, re-defining the carrier to fit inside the range of 0 to 1 is also
         			xlabel style={at={(axis description cs:1,0)}, anchor=west},
         			ylabel style={at={(axis description cs:0,1)}, anchor=south},
 			xtick = \empty,
-			ytick = {1},
-			yticklabels = {1},
+			ytick = {.0015, 1},
+			yticklabels = {0, 1},
     		]
         			% Switching signal
         			\addplot[black, thick, samples=1000, domain=0:2] {
@@ -553,7 +559,7 @@ Alternatively, re-defining the carrier to fit inside the range of 0 to 1 is also
 	\label{fig:space-vector-pwm}
 \end{figure}
 
-At first glance, the presence of additional harmonic content in the reference signal may seem like an issue, but it is truly a benefit. The maximum available voltage for the output of the inverter is the DC-link voltage. With a pure sine reference e.g., as in sine-triangle PWM, the RMS value of the fundamental waveform at the output can only reach about 85\% of the full DC-link voltage. However, by adding a third harmonic component, it is possible to raise the RMS value by the missing 15\%, despite the resulting reference signal still being limited to the DC-link voltage \cite{holtz_pulsewidth_1994}.
+At first glance, the presence of additional harmonic content in the reference signal may seem like an issue, but it is truly a benefit. The maximum available voltage for the output of the inverter is the DC-link voltage. With a pure sine reference e.g., as in sine-triangle PWM, the RMS value of the fundamental waveform at the output can only reach about 86.6\% of the full DC-link voltage. However, adding a third harmonic component makes it possible to raise the RMS value by the missing 13.4\%, despite the resulting reference signal still being limited to the DC-link voltage \cite{holtz_pulsewidth_1994}.
 
 \FloatBarrier
 
@@ -565,45 +571,47 @@ The algorithm described above can be translated into pseudocode as shown in Alg.
 \begin{algorithmic}[1]
 \REQUIRE $\bm{v_{dq}}^* , \theta_{elec}$ \COMMENT{Input: Desired output voltage in dq-frame and current motor angle}
 \ENSURE $[t_a; t_b; t_c]$ \COMMENT{Output: On-time for phase voltages in abc-frame}
+\STATE $[t_a; t_b,; t_c] \gets 0$
 \STATE $\bm{v_{\alpha \beta}}^* \gets park\_to\_clarke(\bm{v_{dq}}^*, \theta_{elec})$
 % Sector 1
 \IF{$0 \leq \arg(\bm{v_{\alpha \beta}}) \land \arg(\bm{v_{\alpha \beta}}) < \frac{\pi}{3}$ \COMMENT{Hexagon sector 1}}
     \STATE $t_1 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})+\frac{\pi}{6})$
     \STATE $t_3 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{\pi}{2})$
     \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_1 - t_3)$
-    \RETURN $[t_a; t_b,; t_c] = [t_1+t_3+t_7; t_3+t_7; t_7]$
+    \RETURN $[t_a; t_b,; t_c] \gets [t_1+t_3+t_7; t_3+t_7; t_7]$
 % Sector 2
 \ELSIF{$\frac{\pi}{3} \leq \arg(\bm{v_{\alpha \beta}}) \land \arg(\bm{v_{\alpha \beta}}) < \frac{2\pi}{3}$ \COMMENT{Hexagon sector 2}}
     \STATE $t_3 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{\pi}{6})$
     \STATE $t_2 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{5\pi}{6})$
     \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_3 - t_2)$
-    \RETURN $[t_a; t_b; t_c] = [t_3+t_7; t_3+t_2+t_7; t_7]$
+    \RETURN $[t_a; t_b; t_c] \gets [t_3+t_7; t_3+t_2+t_7; t_7]$
 % Sector 3
 \ELSIF{$\frac{2\pi}{3} \leq \arg(\bm{v_{\alpha \beta}}) \land \arg(\bm{v_{\alpha \beta}}) < \pi$ \COMMENT{Hexagon sector 3}}
     \STATE $t_2 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{\pi}{2})$
     \STATE $t_6 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{7\pi}{6})$
     \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_2 - t_6)$
-    \RETURN $[t_a; t_b; t_c] = [t_7; t_2+t_6+t_7; t_6+t_7]$
+    \RETURN $[t_a; t_b; t_c] \gets [t_7; t_2+t_6+t_7; t_6+t_7]$
 % Sector 4
 \ELSIF{$-\pi \leq \arg(\bm{v_{\alpha \beta}}) \land \arg(\bm{v_{\alpha \beta}}) < -\frac{2\pi}{3}$ \COMMENT{Hexagon sector 4}}
     \STATE $t_6 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{5\pi}{6})$
     \STATE $t_4 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{3\pi}{2})$
     \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_6 - t_4)$
-    \RETURN $[t_a; t_b; t_c] = [t_7; t_6+t_7; t_6+t_4+t_7]$
+    \RETURN $[t_a; t_b; t_c] \gets [t_7; t_6+t_7; t_6+t_4+t_7]$
 % Sector 5
 \ELSIF{$-\frac{2\pi}{3} \leq \arg(\bm{v_{\alpha \beta}}) \land \arg(\bm{v_{\alpha \beta}}) < -\frac{\pi}{3}$ \COMMENT{Hexagon sector 5}}
     \STATE $t_4 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{7\pi}{6})$
     \STATE $t_5 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{11\pi}{6})$
     \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_4 - t_5)$
-    \RETURN $[t_a; t_b; t_c] = [t_5+t_7; t_7; t_4+t_5+t_7]$
+    \RETURN $[t_a; t_b; t_c] \gets [t_5+t_7; t_7; t_4+t_5+t_7]$
 % Sector 6
 \ELSIF{$-\frac{\pi}{3} \leq \arg(v_{\alpha \beta}) \land \arg(\bm{v_{\alpha \beta}}) < 0$ \COMMENT{Hexagon sector 6}}
     \STATE $t_5 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{3\pi}{2})$
     \STATE $t_1 \gets \sqrt{3} \frac{\|\bm{v_{\alpha \beta}}\|}{V_{dc}} \frac{T_{PWM}}{2} \cdot \cos(\arg(\bm{v_{\alpha \beta}})-\frac{\pi}{6})$
     \STATE $t_7 \gets \frac{1}{2} \cdot (\frac{T_{PWM}}{2} - t_5 - t_1)$
-    \RETURN $[t_a; t_b; t_c] = [t_5+t_1+t_7; t_7; t_5+t_7]$
+    \RETURN $[t_a; t_b; t_c] \gets [t_5+t_1+t_7; t_7; t_5+t_7]$
 \ELSE
 	\STATE $print(\text{ERROR: reference arg out of range})$
+	\RETURN
 \ENDIF
 \end{algorithmic}
 \label{alg:svpwm}

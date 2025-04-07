@@ -4,14 +4,14 @@
 
 \chapter{Discussion}
 
-The goal of this chapter is to examine the results of the present work. To do that, the performance of SVPWM is compared to STPWM by analysing the system in the time and in the frequency domains. This analysis is carried out firstly with the MATLAB simulation described in the previous chapter. Afterwards, the SVPWM algorithm is executed on a test-bench to evaluate the sim-to-real gap and how much it affects performance.
+This chapter aims to examine the results of the present work. To do that, the performance of SVPWM is compared to that of STPWM by analysing the system in the time and frequency domains. First, this analysis is carried out using MATLAB to simulate the control scheme described in the previous chapter. Afterwards, the SVPWM algorithm is executed on a test bench to evaluate the sim-to-real gap and how much it affects performance.
 
 
 \section{Simulation results}
 
 The system is examined in two distinct operating points $(\omega_r , M_M)$. Additionally, the concrete simulation parameters used are listed in Table~\ref{tab:sim-params}. The first operating point is when the machine works under nominal conditions i.e., $(\omega_N , M_N)$. After 0.1~s the speed reference steps up to $\omega_N$. After the speed signal has settled, the machine load steps up to $M_N$ at 0.3~s (see Fig.~\ref{fig:speed-op1}).
 
-The second operating point chosen was $(120\% \cdot \omega_N , 0\text{ Nm})$. Similarly to the first operating point, the speed reference steps up to $120\% \cdot \omega_N$ after 0.1~s of simulation time. Now there is no machine load step.
+The second operating point chosen was $(120\% \cdot \omega_N , 0\text{ Nm})$. Similarly to the first operating point, the speed reference steps up to $120\% \cdot \omega_N$ after 0.1~s of simulation time. Now, there is no machine load step.
 
 \begin{table}[h]
 \begin{subtable}{}
@@ -65,30 +65,31 @@ The second operating point chosen was $(120\% \cdot \omega_N , 0\text{ Nm})$. Si
 
 
 \subsection{Time domain analysis}
-Both modulation strategies are able to reach the first operating point with almost no steady-state error, as seen in Fig.~\ref{fig:speed-op1}. However, SVPWM shows a better dynamic performance: Due to a smaller decrease in the actual speed, when the load changes, down to 302.8~rad/s compared to 292.8~rad/s from STPWM, it is able to recover back to the nominal speed faster. The rise time and the amount of overshoot are virtually the same in the two cases.
+Both modulation strategies are able to reach the first operating point with almost no steady-state error, as seen in Fig.~\ref{fig:speed-op1}. However, SVPWM shows a better dynamic performance: Due to a smaller decrease in the actual speed, when the load changes down to 302.8~rad/s compared to 292.8~rad/s from STPWM, it can recover back to the nominal speed faster. The rise time and the amount of overshoot are virtually the same in the two cases.
 % Speed OP1 (time)
 \begin{figure}[ht]
 	\centering
-	\includegraphics[width=0.65\textwidth]{Chapter_4/Graphics/Images/speed_plots_nominal.png}
+	\includegraphics[width=0.7\textwidth]{Chapter_4/Graphics/Images/speed_plots_nominal.png}
 	\caption{Mechanical speed analysis (1st operating point)}
 	\label{fig:speed-op1}
 \end{figure}
 
-The stator current for the first operating point is shown in Fig.~\ref{fig:current-op1}. Here, SVPWM has the superior tracking performance. The steady-state error band of SVPWM for $i_{sq}$ measures to 418~mA, whereas with STPWM it measures to 673.4~mA.
+The stator current for the first operating point is shown in Fig.~\ref{fig:current-op1}. Here, SVPWM has the superior tracking performance. The steady-state error band of SVPWM for $ i_{sq}$ measures 418~mA, whereas with STPWM, it measures 673.4~mA.
 
-Less $i_{sq}$ ripple is beneficial as it leads to less torque ripple (see \ref{eq:dyn-sys}), which in turn leads to less vibration of the machine. It is also visible in Fig.~\ref{fig:current-op1} that, during acceleration of the machine, SVPWM reacts better to changes of the reference.
+Less $i_{sq}$ ripple is beneficial as it leads to less torque ripple (see \ref{eq:dyn-sys}), which in turn leads to less vibration of the machine. It is also visible in Fig.~\ref{fig:current-op1} that, during acceleration of the machine, SVPWM reacts better to changes in the reference.
 % Current OP1 (time)
 \begin{figure}[ht]
 	\centering
-	\includegraphics[width=0.65\textwidth]{Chapter_4/Graphics/Images/dq_current_plots_nominal.png}
+	\includegraphics[width=0.7\textwidth]{Chapter_4/Graphics/Images/dq_current_plots_nominal.png}
 	\caption{dq-Current analysis (1st operating point)}
 	\label{fig:current-op1}
 \end{figure}
 
-The non-normalised duty-cycle signals for SVPWM and STPWM, under nominal conditions, can be found in Fig.~\ref{fig:duty-cycle-op1}. The characteristic shapes i.e., a pure sinusoidal signal for STPWM and a modified sine-wave with third harmonic injection for SVPWM, correspond to the expected results. Even though both signals have not yet reached the maximum duty-cycle for this operating point, the voltage reserve for SVPWM is much bigger than for STPWM.
+The modulation signals for SVPWM and STPWM, under nominal conditions, can be found in Fig.~\ref{fig:mod-sig-op1}. The characteristic shapes i.e., a pure sinusoidal signal for STPWM and a modified sine-wave with third harmonic injection for SVPWM, correspond to the expected results. Even though both signals have not yet reached the maximum duty-cycle for this operating point, the voltage reserve for SVPWM is much bigger than for STPWM.
 
-For the same output voltage fundamental, SVPWM requires a maximum duty-cycle amplitude of 263~V, whereas STPWM requires 304~V, around 14\% more. Given the maximum available voltage of $V_{dc}/\sqrt{3}\approx 310.3$~V, the voltage reserve for SVPWM amounts to 47.3~V and for STPWM to 6.3~V.
-% Duty-cycle OP1 (time)
+For the same output voltage fundamental, SVPWM requires a maximum modulation signal amplitude of 263~V, whereas STPWM requires 304~V, around 15.6\% more. Given the maximum available voltage of $V_{dc}/\sqrt{3}\approx 310.3$~V, the voltage reserve for SVPWM amounts to 47.3~V and for STPWM to 6.3~V.
+\clearpage
+% Modulation signal OP1 (time)
 \begin{figure}[ht]
 \begin{minipage}{0.45\textwidth}
 	\centering
@@ -99,15 +100,15 @@ For the same output voltage fundamental, SVPWM requires a maximum duty-cycle amp
 	\centering
    	\includegraphics[width=\textwidth]{Chapter_4/Graphics/Images/duty_cycle_stpwm_nominal.png}
 \end{minipage}
-\caption{Duty-cycle analysis (1st operating point)}
-\label{fig:duty-cycle-op1}
+\caption{Modulation signal analysis (1st operating point)}
+\label{fig:mod-sig-op1}
 \end{figure}
 
-In contrast to $(\omega_N, M_N)$, Fig.~\ref{fig:speed-op2} demonstrates that the second operating point at $(120\% \cdot \omega_N, 0\text{ Nm})$ was exclusively achieved by SVPWM. The absence of load torque and the high speed reference were chosen to force the maximum available voltage to be impressed by the inverter, while still remaining close to its linear operation region. Whereas SVPWM reached $120\%\cdot\omega_N=376.99\text{ rad/s}$, STPWM only managed $110\% \cdot \omega_N=344.5\text{ rad/s}$.
+In contrast to $(\omega_N, M_N)$, Fig.~\ref{fig:speed-op2} demonstrates that the second operating point at $(120\% \cdot \omega_N, 0\text{ Nm})$ was exclusively achieved by SVPWM. The absence of load torque and the high speed reference were chosen to force the maximum available voltage to be impressed by the inverter, while still remaining in its linear operation region. STPWM, conversely, only managed $110\% \cdot \omega_N=344.5\text{ rad/s}$.
 % Speed OP2 (time)
 \begin{figure}[ht]
 	\centering
-	\includegraphics[width=0.65\textwidth]{Chapter_4/Graphics/Images/speed_plots_overdrive.png}
+	\includegraphics[width=0.6\textwidth]{Chapter_4/Graphics/Images/speed_plots_overdrive.png}
 	\captionof{figure}{Mechanical speed analysis (2nd operating point)}
 	\label{fig:speed-op2}
 \end{figure}
@@ -115,12 +116,12 @@ In contrast to $(\omega_N, M_N)$, Fig.~\ref{fig:speed-op2} demonstrates that the
 % Current OP2 (time)
 \begin{figure}[ht]
 	\centering
-	\includegraphics[width=0.65\textwidth]{Chapter_4/Graphics/Images/dq_current_plots_overdrive.png}
+	\includegraphics[width=0.6\textwidth]{Chapter_4/Graphics/Images/dq_current_plots_overdrive.png}
 	\caption{dq-Current analysis (2nd operating point)}
 	\label{fig:current-op2}
 \end{figure}
 
-Notice how the duty-cycle for STPWM in Fig.~\ref{fig:duty-cycle-op2} has no voltage reserve available as it hits the maximum amplitude of $V_{dc}/\sqrt{3}\approx 310.3$~V. The SVPWM duty-cycle, on the other hand, has an amplitude value of 295~V and a corresponding voltage reserve of 15.3~V.
+Notice how the modulation signal for STPWM in Fig.~\ref{fig:mod-sig-op2} has no voltage reserve available as it hits the maximum amplitude of $V_{dc}/\sqrt{3}\approx 310.3$~V. The SVPWM modulation signal, on the other hand, has an amplitude value of 295~V and a corresponding voltage reserve of 15.3~V.
 % Duty-cycle OP2 (time)
 \begin{figure}[ht]
 \begin{minipage}{0.45\textwidth}
@@ -132,14 +133,14 @@ Notice how the duty-cycle for STPWM in Fig.~\ref{fig:duty-cycle-op2} has no volt
 	\centering
    	\includegraphics[width=\textwidth]{Chapter_4/Graphics/Images/duty_cycle_stpwm_overdrive.png}
 \end{minipage}
-\caption{Duty-cycle analysis (2nd operating point)}
-\label{fig:duty-cycle-op2}
+\caption{Modulation signal analysis (2nd operating point)}
+\label{fig:mod-sig-op2}
 \end{figure}
 
 \subsection{Frequency domain analysis}
-For the spectral analysis of the inverter output, first a one-sided Fast Fourier Transform (FFT) of the a-phase voltage is performed with the machine in the operating point $(\omega_N, M_N)$. The resulting amplitude plot can be seen in Fig.~\ref{fig:voltage-spectrum-op1}. Since both modulation schemes can reach this operating point, as observed earlier during the time domain analysis, the amplitude of the fundamental frequency at $f_N=150\text{ Hz}$ is very similar: 262.5~V for SVPWM and 262.7~V for STPWM.
+For the spectral analysis of the inverter output, a one-sided Fast Fourier Transform (FFT) of the a-phase voltage is first performed with the machine in the operating point $(\omega_N, M_N)$. The resulting amplitude plot can be seen in Fig.~\ref{fig:voltage-spectrum-op1}. Since both modulation schemes can reach this operating point, as observed earlier during the time domain analysis, the amplitude of the fundamental frequency at $f_N=150\text{ Hz}$ is very similar: 262.5~V for SVPWM and 262.7~V for STPWM.
 
-It is important to note the substantial third harmonic component in the voltage spectrum of SVPWM. This is the result of third harmonic injection and not present when using STPWM. It is also exclusive to the phase voltage spectrum and does not occur in the current spectrum, as seen in Fig.~\ref{fig:current-spectrum-op1}. This is due to the floating star-point connection of the motor phases, which prevents harmonic content to appear in the stator current and, by extension, in the motor torque.
+It is important to note the substantial third harmonic component in the voltage spectrum of SVPWM. This results from third harmonic injection and is not present when using STPWM. It is also exclusive to the phase voltage spectrum and does not occur in the current spectrum, as seen in Fig.~\ref{fig:current-spectrum-op1}. This is due to the floating star-point connection of the motor phases, which prevents harmonic content from appearing in the stator current and, by extension, in the motor torque.
 
 \vspace{0.5cm}
 \begin{minipage}{0.45\textwidth}
@@ -159,9 +160,9 @@ It is important to note the substantial third harmonic component in the voltage 
 \end{minipage}
 \vspace{0.5cm}
 
-Using the method of symmetric components, it is possible to decompose the currents in a 3 phase system into a positive, negative and zero sequence component. Current harmonics of order $3n$, like the ones generated by SVPWM, contribute to the zero sequence component. In a star-point configuration of a balanced system where the star-point is connected to neutral, the resulting zero sequence component flows back through the neutral wire \cite{chicco_100_2019}. However, because the PMSM is in a floating star-point configuration, there is no neutral wire and so no resulting $3n$ order harmonics.
+Using the method of symmetric components, it is possible to decompose the currents in a three-phase system into a positive, negative and zero sequence component. Current harmonics of order $3n$, like the ones generated by SVPWM, contribute to the zero sequence component. In a star-point configuration of a balanced system where the star-point is connected to neutral, the resulting zero sequence component flows back through the neutral wire \cite{chicco_100_2019}. However, because the PMSM is in a floating star-point configuration, there is no neutral wire, and so there are no resulting $3n$ order harmonics.
 
-Finally, the FFT magnitude plots in Fig.~\ref{fig:voltage-spectrum-op2} and Fig.~\ref{fig:current-spectrum-op2} show the phase voltage and phase current spectra of the machine when operated at $(120\% \cdot \omega_N , 0\text{ Nm})$. The result corroborates previous conclusions made in the time domain: A bigger voltage spike of 294~V at the fundamental frequency of 150~Hz demonstrates how higher speeds can indeed be achieved by SVPWM, compared to STPWM, which saturated at $267\text{V}\approx V_{dc}/2 \cdot \sqrt{2}$. Since SVPWM can reach a higher speed, friction effects are greater and require a slightly bigger machine torque, hence the larger current spike frequency in Fig.~\ref{fig:current-spectrum-op2} at 150~Hz.
+Finally, the FFT magnitude plots in Fig.~\ref{fig:voltage-spectrum-op2} and Fig.~\ref{fig:current-spectrum-op2} show the phase voltage and phase current spectra of the machine when operated at $(120\% \cdot \omega_N , 0\text{ Nm})$. The result corroborates previous conclusions made in the time domain: A bigger voltage spike of 294~V at the fundamental frequency of 150~Hz demonstrates how higher speeds can indeed be achieved by SVPWM, compared to STPWM, which saturated at $267\text{V}\approx V_{dc}/2$. Since SVPWM can reach a higher speed, friction effects are more significant and require a slightly bigger machine torque, hence the larger current amplitude in Fig.~\ref{fig:current-spectrum-op2} at 150~Hz.
 
 \vspace{0.5cm}
 \begin{minipage}{0.45\textwidth}
@@ -194,7 +195,7 @@ Finally, the FFT magnitude plots in Fig.~\ref{fig:voltage-spectrum-op2} and Fig.
 The complete test bench can be seen in Fig.~\ref{fig:testbench-setup} \cite{stefan_klass_high-frequency_2023}. It consists of a real-time controller, one reluctance synchronous machine (DUT in orange), one induction machine as load (blue), two two-level voltage source inverters and measurement devices. Furthermore, the machine parameters are listed in Table~\ref{tab:testbench-motor-params}.
 \begin{figure}[h]
 	\centering
-	\includegraphics[width=.8\linewidth]{Chapter_4/Graphics/Images/testbench-setup.png}
+	\includegraphics[width=.7\linewidth]{Chapter_4/Graphics/Images/testbench-setup.png}
 	\caption{Test bench setup}
 	\label{fig:testbench-setup}
 \end{figure}
@@ -203,7 +204,7 @@ The real-time controller used is the UltraZohm platform \cite{liegmann_ultrazohm
 
 As already mentioned, the test bench consists of two inverters. A rectifier connected to the grid is part of the load inverter and also supplies the DC-link to the DUT inverter, thus providing an RMS line-line phase voltage of 400~V. The DUT is powered by 3 \textit{Imperix PEB 8024} SiC half-bridges with a switching frequency of up to 200~kHz and embedded current sensors.
 
-Since the inverter cannot feed energy back to the grid, and in order to avoid overusing the breaking resistor, the DC-link potential of both machines is connected. This allows an exchange of energy between the machines so that the grid only needs to cover for the losses.
+Since the inverter cannot feed energy back to the grid, and in order to avoid overusing the braking resistor, the DC-link potential of both machines is connected. This allows an energy exchange between the machines so that the grid only needs to cover the losses.
 \begin{table}[h]
 \centering
 	\begin{tabular}{|c|c|c|}
@@ -227,7 +228,7 @@ Since the inverter cannot feed energy back to the grid, and in order to avoid ov
 \subsection{Result analysis}
 The real system performance is evaluated at the operating point $(1000\text{ RPM}, 0\text{ Nm})$. The chosen speed is well within the nominal range of the DUT. Although the load machine is turned off, as in the second simulated operating point, friction torque must still be taken into account.
 
-A full PWM period for SVPWM and STPWM can be seen in Fig.~\ref{fig:pwm-bench}. An oscilloscope with a sampling rate of 10~GS/s was used to probe the actual modulation and current signals being fed to the c-phase of the DUT. The left axis on each plot relates to the modulated signal, whereas the right axis relates to the current signal.
+A whole PWM period for SVPWM and STPWM can be seen in Fig.~\ref{fig:pwm-bench}. An oscilloscope with a sampling rate of 10~GS/s was used to probe the actual modulation and current signals being fed to the c-phase of the DUT. A circuit diagram with the measured quantities can be seen in Fig.~\ref{fig:inverter-circuit-with-load}. The left axis on each plot relates to the modulated signal $v_c$, whereas the right axis relates to the current signal $i_c$.
 \begin{figure}[ht]
 \begin{minipage}{0.45\textwidth}
 	\centering
@@ -244,53 +245,52 @@ A full PWM period for SVPWM and STPWM can be seen in Fig.~\ref{fig:pwm-bench}. A
 \label{fig:pwm-bench}
 \end{figure}
 
-The image shows how different switching instances impact the voltage and current signals at the machine terminals. When the c-phase voltage switches e.g., from $-V_{dc}/2$ to $+V_{dc}/2$ at $t=0\text{ s}$, the c-phase current increases dramatically. This is caused by a non-ideal switching behaviour of the real power electronics components. Since the switches cannot change states instantly, there is a brief period of time during which both power electronics components in the same inverter leg conduct, creating a direct connection between the DC-link rails.
-
-At the same time, the sharp change of the current flow caused by switching from $-V_{dc}/2$ to $+V_{dc}/2$, combined with the inductive load of the electric motor, leads the c-phase voltage to overshoot past $+V_{dc}/2$. It is important to note that switches in the other phases have a similar effect on the c-phase voltage and current signals. That is because all phases are linked together via the star-point connection of the DUT, as displayed in Fig.~\ref{fig:inverter-circuit-with-load}. 
+The image shows how different switching instances impact the voltage and current signals. When the c-phase voltage switches e.g., from $-V_{dc}/2$ to $+V_{dc}/2$ at $t=0\text{ s}$, the c-phase current increases dramatically. This is caused by
+parasitic capacitances being charged and discharged due to the strong changes in the phase voltage.
 \begin{figure}[h]
 	\centering
-	\begin{circuitikz}
+	\begin{circuitikz}[scale=1]
 		% Switches
-		\draw (2,2) node[spdt,xscale=-1,yscale=1,anchor=in] (Swa) {};
+		\draw (1.5,2) node[spdt,xscale=-1,yscale=1,anchor=in] (Swa) {};
 	    	\draw (0,0) node[spdt,xscale=-1,yscale=-1,anchor=in] (Swb) {};
-	    	\draw (-2,-2) node[spdt,xscale=-1,yscale=-1,anchor=in] (Swc) {};
+	    	\draw (-1.5,-2) node[spdt,xscale=-1,yscale=-1,anchor=in] (Swc) {};
 		% Supply
-		\draw (-5,0) to[short,o-] (-6,0) node[rground] {};
-		\draw (-5,3) to[open,o-o,v=$V_{dc}/2$] (-5,0);
-		\draw (-5,0) to[open,o-o,v=$V_{dc}/2$] (-5,-3);
-		\draw (-5,3) to[short,o-] (0.8,3);
-		\draw (-5,-3) to[short,o-] (0.8,-3);
+		\draw ($(Swa.out 1)+(0,0.7)$) to[short,-o] ++(-4.5,0);
+		\draw ($(Swa.out 2)+(0,-4.7)$) to[short,-o] ++ (-4.5,0);
+		\draw ($(Swa.out 1)+(-4.5,0.7)$) to[open,o-o,v=$V_{dc}/2$] ++(0,-3);
+		\draw ($(Swa.out 1)+(-4.5,-2.3)$) to[short,o-] ($(Swa.out 1)+(-5,-2.3)$) node[rground] {};
+		\draw ($(Swa.out 1)+(-4.5,-2.3)$) to[open,o-o,v=$V_{dc}/2$] ++(0,-3);
 		% Pull-up
-		\draw (0.8,3) to[short] (Swa.out 1);
-		\draw (-1.18,3) to[short,*-] (Swb.out 2);
-		\draw (-3.19,3) to[short,*-] (Swc.out 2);
+		\draw (Swa.out 1) to[short] ++(0,0.7);
+		\draw (Swb.out 2) to[short,-*] ++(0,2.7);
+		\draw (Swc.out 2) to[short,-*] ++(0,4.7);
 		% Pull-down
-		\draw (0.8,-3) to[short] (Swa.out 2);
-		\draw (-1.18,-3) to[short,*-] (Swb.out 1);
-		\draw (-3.19,-3) to[short,*-] (Swc.out 1);
+		\draw (Swa.out 2) to[short] ++(0,-4.7);
+		\draw (Swb.out 1) to[short,-*] ++(0,-2.7);
+		\draw (Swc.out 1) to[short,-*]  ++(0,-0.7);
 		% Out
-		\draw (Swa.in) to[short,-o] (3,2) to[open,o-o,v=$v_{a0}$] (3,1);
-		\draw (3,0.95) node[rground] {};
-		\draw (Swb.in) to[short,-o] (3,0) to[open,o-o,v=$v_{b0}$] (3,-1);
-		\draw (3,-1.05) node[rground] {};
-		\draw (Swc.in) to[short,-o] (3,-2) to[open,o-o,v=$v_{c0}$] (3,-3);
-		\draw (3,-3.05) node[rground] {};
+		\draw (Swa.in) to[short,-o] ++(0.5,0) to[open,o-o,v=$v_{a0}$] ++(0,-1) node[rground] {};
+		\draw (Swb.in) to[short,-o] ++(2,0) to[open,o-o,v=$v_{b0}$] ++(0,-1) node[rground] {};
+		\draw (Swc.in) to[short,-o] ++(3.5,0) to[open,o-o,v=$v_{c0}$] ++(0,-1) node[rground] {};
 		% Load
-		\draw (3,2) to[european inductor, v=$v_a$] (7,2);
-		\draw (3,0) to[european inductor, v=$v_b$] (7,0);
-		\draw (3,-2) to[european inductor, v=$v_c$] (7,-2);
-		\draw (7,2) to[open,v=$v_{ab}$] (7,0);
-		\draw (7,0) to[open,v=$v_{bc}$] (7,-2);
-		\draw (7,2) -- (8,2) to[short,-*] (8,0) -- (8,-2) -- (7,-2);
-		\draw (7,0) -- (8,0);
+		\draw ($(Swa.in)+(0.5,0)$) to[short,o-] ++(1,0) to[european inductor] ++(2,0) to[generic,i=$i_a$] ++(2,0) to[short] ++(0.5,0);
+		\draw ($(Swa.in)+(1.25,-0.5)$) to[open,v=$v_a$] ($(Swa.in)+(5.75,-0.5)$);
+		\draw ($(Swb.in)+(2,0)$) to[short,o-] ++(1,0) to[european inductor] ++(2,0) to[generic,i=$i_b$] ++(2,0) to[short,-*] ++(0.5,0);
+		\draw ($(Swb.in)+(2.75,-0.5)$) to[open,v=$v_b$] ($(Swb.in)+(7.25,-0.5)$);
+		\draw ($(Swc.in)+(3.5,0)$) to[short,o-] ++(1,0) to[european inductor] ++(2,0) to[generic,i=$i_c$] ++(2,0) to[short] ++(0.5,0);
+		\draw ($(Swc.in)+(4.25,-0.5)$) to[open,v=$v_c$] ($(Swc.in)+(8.75,-0.5)$);
+		\draw ($(Swa.in)+(1.5,0)$) to[open,v=$v_{ab}$] ($(Swb.in)+(3,0)$);
+		\draw ($(Swb.in)+(3,0)$) to[open,v=$v_{bc}$] ($(Swc.in)+(4.5,0)$);
+		\draw ($(Swa.in)+(6,0)$) -- ($(Swc.in)+(9,0)$);
 		% Labels
-		\draw (8,0) node[label={[font=\footnotesize]east:M}] {};
+		\draw (7.5,0) node[label={[font=\footnotesize]east:M}] {};
 	\end{circuitikz}
-	\caption{Circuit diagram of a 2-level voltage source inverter with star-connected inductive load}
+	\caption{Circuit diagram of a 2-level voltage source inverter with star-connected ohmic-inductive load}
 	\label{fig:inverter-circuit-with-load}
 \end{figure}
 
 Unlike in the simulation, due to measurement noise, it is harder to delimit the steady-state error band with the raw experimental results for the motor speed. However, by using a low-pass filter with a crossover frequency of 500~Hz, the resulting SVPWM plot in Fig.~\ref{fig:speed-bench} seems slightly denser around the reference value, suggesting less ripple.
+\newpage
 \begin{figure}[ht]
 \begin{minipage}{0.45\textwidth}
 	\centering
@@ -305,7 +305,7 @@ Unlike in the simulation, due to measurement noise, it is harder to delimit the 
 \label{fig:speed-bench}
 \end{figure}
 
-The d- and q-axis current signals, on the other hand, remained unchanged due to the lack of a low-pass filter. The amount of high frequency noise was therefore too great to make a conclusive argument about the magnitude of the steady-state error band. Fig.~\ref{fig:dq-current-bench}  plots the q-axis current against time. Since the current controller in the test bench runs the Maximum Torque per Ampere (MTPA) algorithm, $i_{sq}$ and $i_{sd}$ have the same numeric value. That is why, to avoid overcrowding the figure, only $i_{sq}$ is shown.
+The d- and q-axis current signals, on the other hand, remained unchanged due to the lack of a low-pass filter. The amount of high-frequency noise was, therefore, too great to make a conclusive argument about the magnitude of the steady-state error band. Fig.~\ref{fig:dq-current-bench}  plots the q-axis current against time. Since the current controller in the test bench runs the Maximum Torque per Ampere (MTPA) algorithm, $i_{sq}$ and $i_{sd}$ have the same numeric value. That is why, to avoid overcrowding the figure, only $i_{sq}$ is shown.
 \begin{figure}[ht]
 \begin{minipage}{0.45\textwidth}
 	\centering
@@ -320,9 +320,10 @@ The d- and q-axis current signals, on the other hand, remained unchanged due to 
 \label{fig:dq-current-bench}
 \end{figure}
 
-Additionally, notice how both the reference and the measured value for the q-axis current have a faint offset between modulation strategies. The mean value of the SVPWM reference is 1.36~A and the mean value of the STPWM reference is 1.39~A. It is hypothesised that, by making the SVPWM measurements after the STPWM measurements, the increase in temperature caused by longer operation of the machine improved the lubrication effect on the bearings, thus reducing the friction torque on the rotor.
+% Just a guess... would need to analyse further
+%Additionally, notice how both the reference and the measured value for the q-axis current have a faint offset between modulation strategies. The mean value of the SVPWM reference is 1.36~A and the mean value of the STPWM reference is 1.39~A. It is hypothesised that, by making the SVPWM measurements after the STPWM measurements, the increase in temperature caused by the longer operation of the machine improved the lubrication effect on the bearings, thus reducing the friction torque on the rotor.
 
-Fig.~\ref{fig:duty-cycle-bench} shows the normalised duty-cycle signals for both modulation strategies. Apart from measurement noise, the same overall shape from the simulated signals can be identified. Furthermore, comparing the SVPWM amplitude of 69\% with the STPWM amplitude of 77\% gives a ratio of 89.6\%, which is close to the expected result of 86.5\%. It means that SVPWM also has a bigger voltage reserve in the above test scenario.
+Fig.~\ref{fig:duty-cycle-bench} shows the normalised duty-cycle signals for both modulation strategies. Apart from measurement noise, the same overall shape from the simulated signals can be identified. Furthermore, comparing the maximum SVPWM duty-cycle of 69\% with the maximum STPWM duty-cycle of 77\% gives a ratio of 89.6\%, which is close to the expected result of 86.6\%. It means that SVPWM also has a bigger voltage reserve in the above test scenario.
 \begin{figure}[ht]
 \begin{minipage}{0.45\textwidth}
 	\centering
@@ -337,7 +338,7 @@ Fig.~\ref{fig:duty-cycle-bench} shows the normalised duty-cycle signals for both
 \label{fig:duty-cycle-bench}
 \end{figure}
 
-The voltage and current spectra for both modulation schemes are depicted in Fig.~\ref{fig:voltage-spectrum-bench} and Fig.~\ref{fig:current-spectrum-bench}, respectively. In order to improve the quality of the FFT, the signals were sampled over a longer period of time, albeit at the cost of sampling resolution. The modulation signal was sampled with an oscilloscope at 10~MS/s and the current signal was sampled by embedded sensors in the inverter with a frequency of 10~kHz. Moreover, a flat top window was implemented to optimise the amplitude accuracy of the FFT \cite{noauthor_understanding_2024}.
+The voltage and current spectra for both modulation schemes are depicted in Fig.~\ref{fig:voltage-spectrum-bench} and Fig.~\ref{fig:current-spectrum-bench}, respectively. To improve the quality of the FFT, the signals were sampled over a longer period of time, albeit at the cost of sampling resolution. The modulation signal was sampled with an oscilloscope at 10~MS/s and the current signal was sampled by embedded sensors in the inverter with a frequency of 10~kHz. Moreover, a flat top window was implemented to optimise the amplitude accuracy of the FFT \cite{noauthor_understanding_2024}.
 \begin{figure}[ht]
 \begin{minipage}{0.45\textwidth}
 	\centering
@@ -354,7 +355,7 @@ The voltage and current spectra for both modulation schemes are depicted in Fig.
 
 Here, the outcome is similar to simulation. For the same speed reference, the voltage amplitude at the fundamental frequency of 33~Hz is practically equal: 140~V for SVPWM and 142~V for STPWM. Once again, SVPWM has a clearly visible third harmonic component that is not present in the STPWM spectrum.
 
-As for the current, both modulation strategies share an almost identical amplitude value at the fundamental frequency of 33~Hz: 1.94~A for SVPWM and 1.97~A for STPWM. The difference, as explained above, could be related to changes in the effect of friction given temperature alterations during the measurements. Like before, the absence of a third harmonic component in SVPWM and STPWM alike is also noted.
+As for the current, both modulation strategies share an almost identical amplitude value at the fundamental frequency of 33~Hz: 1.94~A for SVPWM and 1.97~A for STPWM. Like before, the absence of a third harmonic component in SVPWM and STPWM is also noted.
 \begin{figure}[ht]
 \begin{minipage}{0.45\textwidth}
 	\centering

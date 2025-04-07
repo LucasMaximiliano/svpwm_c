@@ -6,9 +6,9 @@
 
 
 
-Electric motors are everywhere, from household appliances all the way to industrial machinery and, more recently, personal transportation systems. As this technology becomes more popular, improving its performance has a great impact on society at large. Due to recent developments in environmental research and the arising concerns about limited energy resources, efficiency has become a crucial performance target for such applications \cite{saber_plug-vehicles_2011}.
+Electric motors are everywhere, from household appliances all the way to industrial machinery and, more recently, personal transportation systems. As this technology becomes more popular, improving its performance has a significant impact on society at large. Due to recent developments in environmental research and the arising concerns about limited energy resources, efficiency has become a crucial performance target for such applications \cite{saber_plug-vehicles_2011}.
 
-A typical electric motor drive system is depicted in Fig. \ref{fig:systemBlockDiagram}. The global drive efficiency depends on many factors \cite{estima_efficiency_2012} \cite{mohanraj_critical_2022}, such as
+Fig. \ref{fig:systemBlockDiagram} depicts a typical electric motor drive system. The total drive efficiency depends on many factors \cite{estima_efficiency_2012} \cite{mohanraj_critical_2022}, such as
 \begin{itemize}
 	\item Drive system topology
 	\item Individual component efficiency e.g., the motor and power electronics
@@ -16,14 +16,14 @@ A typical electric motor drive system is depicted in Fig. \ref{fig:systemBlockDi
 	\item Modulation scheme
 \end{itemize}
 
-This work focuses mainly on the modulation, particularly on the space vector pulse-width modulation (SVPWM) strategy and how to implement it in C for execution in a real-time capable controller. The SVPWM method has advantages such as generating less harmonic content and allowing the motor to reach higher speeds by fully utilising the available power supply voltage \cite{holmes_pulse_2003}.
+This work focuses mainly on modulation, particularly on the space vector pulse-width modulation (SVPWM) strategy and how to implement it in C for execution in a real-time capable controller. The SVPWM method has advantages such as generating less harmonic content and allowing the motor to reach higher speeds by fully utilising the available power supply voltage \cite{holmes_pulse_2003}.
 \begin{figure}
     \centering
-    \includegraphics[width=.9\textwidth]{Chapter_1/Graphics/Images/baSystemBlockDiagram.drawio.png}
+    \includegraphics[width=.9\textwidth]{Chapter_1/Graphics/Images/baSystemBlockDiagram.drawio.pdf}
     \caption{Typical system block diagram of an electrical drive}
     \label{fig:systemBlockDiagram}
 \end{figure}
 
-The thesis is organised as follows: The next chapter gives a brief introduction to the actuator (inverter) and plant (motor) modelling. Chapter 3 describes the controller design and implementation of the SVPWM algorithm. Chapter 4 discusses the simulation and experimental results. Finally, conclusions and an outlook are given in Chapter 5.
+The thesis is organised as follows: The next chapter briefly introduces the inverter and motor modelling. Chapter 3 describes the controller design and implementation of the SVPWM algorithm. Chapter 4 discusses the simulation and experimental results. Finally, conclusions and an outlook are given in Chapter 5.
 
 \cleardoublepage

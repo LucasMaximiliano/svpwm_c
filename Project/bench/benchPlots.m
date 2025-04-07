@@ -5,7 +5,7 @@ close all;
 clear;
 
 %% Settings
-logging = false;
+logging = true;
 
 %% Extract data from .csv files
 %%% Extract SVPWM data
@@ -79,7 +79,7 @@ f_s_ctrl_stpwm              = 1 / (time_ctrl_stpwm(100,1) - time_ctrl_stpwm(99,1
 %% Create plots
 osci_pwm_plots
 osci_pwm_fft_plots
-% osci_current_fft_plots
+osci_current_fft_plots
 ctrl_current_plots
 ctrl_current_fft_plots
 ctrl_current_dq_plots

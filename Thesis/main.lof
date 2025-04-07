@@ -23,17 +23,17 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {4.1}{\ignorespaces Mechanical speed analysis (1st operating point)\relax }}{25}{figure.caption.24}%
 \contentsline {figure}{\numberline {4.2}{\ignorespaces dq-Current analysis (1st operating point)\relax }}{25}{figure.caption.25}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Duty-cycle analysis (1st operating point)\relax }}{26}{figure.caption.26}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Modulation signal analysis (1st operating point)\relax }}{26}{figure.caption.26}%
 \contentsline {figure}{\numberline {4.4}{\ignorespaces Mechanical speed analysis (2nd operating point)\relax }}{26}{figure.caption.27}%
 \contentsline {figure}{\numberline {4.5}{\ignorespaces dq-Current analysis (2nd operating point)\relax }}{27}{figure.caption.28}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Duty-cycle analysis (2nd operating point)\relax }}{27}{figure.caption.29}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Modulation signal analysis (2nd operating point)\relax }}{27}{figure.caption.29}%
 \contentsline {figure}{\numberline {4.7}{\ignorespaces Phase voltage spectral analysis (1st operating point)\relax }}{28}{figure.4.7}%
 \contentsline {figure}{\numberline {4.8}{\ignorespaces Phase current spectral analysis (1st operating point)\relax }}{28}{figure.4.8}%
 \contentsline {figure}{\numberline {4.9}{\ignorespaces Phase voltage spectral analysis (2nd operating point)\relax }}{28}{figure.4.9}%
 \contentsline {figure}{\numberline {4.10}{\ignorespaces Phase current spectral analysis (2nd operating point)\relax }}{28}{figure.4.10}%
 \contentsline {figure}{\numberline {4.11}{\ignorespaces Test bench setup\relax }}{29}{figure.caption.30}%
 \contentsline {figure}{\numberline {4.12}{\ignorespaces PWM analysis on the test bench\relax }}{30}{figure.caption.32}%
-\contentsline {figure}{\numberline {4.13}{\ignorespaces Circuit diagram of a 2-level voltage source inverter with star-connected inductive load\relax }}{31}{figure.caption.33}%
+\contentsline {figure}{\numberline {4.13}{\ignorespaces Circuit diagram of a 2-level voltage source inverter with star-connected ohmic-inductive load\relax }}{31}{figure.caption.33}%
 \contentsline {figure}{\numberline {4.14}{\ignorespaces Speed analysis on the test bench\relax }}{31}{figure.caption.34}%
 \contentsline {figure}{\numberline {4.15}{\ignorespaces q-Current analysis on the test bench\relax }}{32}{figure.caption.35}%
 \contentsline {figure}{\numberline {4.16}{\ignorespaces Duty-cycle analysis on the test bench\relax }}{32}{figure.caption.36}%

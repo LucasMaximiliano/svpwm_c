@@ -11,7 +11,7 @@
 \contentsline {subsection}{\numberline {3.2.1}Current control loop}{10}{subsection.3.2.1}%
 \contentsline {subsection}{\numberline {3.2.2}Speed control loop}{14}{subsection.3.2.2}%
 \contentsline {section}{\numberline {3.3}Space vector pulse-width modulation algorithm}{16}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Derivation of modulation signal}{17}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.1}Derivation of the modulation signal}{17}{subsection.3.3.1}%
 \contentsline {subsection}{\numberline {3.3.2}Pseudocode}{21}{subsection.3.3.2}%
 \contentsline {chapter}{\numberline {4}Discussion}{23}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Simulation results}{23}{section.4.1}%
