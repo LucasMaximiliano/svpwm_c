@@ -14,7 +14,7 @@ After cloning the repo in your machine, don't delete the [bin](/Project/bin/) di
 
 ## Project status
 
-Ongoing
+Finished
 
 ## Support
 
